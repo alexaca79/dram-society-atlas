@@ -1,6 +1,7 @@
 import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs';
+import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs';
 
-const defaults={query:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:''};
+const defaults={query:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
 const empty=s=>`<p class="empty">${s}</p>`;
 const card=(over,title,sub,body)=>`<article class="card chart-card"><div class="eyebrow accent">${over}</div><h3>${title}</h3><p class="sub">${sub}</p>${body}</article>`;
@@ -43,13 +44,24 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     <label>Maximum score <output data-read="high">100</output><input name="high" type="range" min="0" max="100" value="100" step="0.1"></label>
     ${choices('votes','Votes per tasting',[0,3,5,10,15].map(n=>`<option value="${n}">${n?n+'+ votes':'Any vote count'}</option>`).join(''))}
     ${choices('sample','Group ranking minimum',[1,2,3,5,10].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n}+ tasting${n===1?'':'s'}</option>`).join(''))}
-    ${choices('band','Score band','<option value="">All score bands</option>'+Array.from({length:10},(_,i)=>`<option value="${i}">${i*10} to ${i===9?'100':'under '+(i+1)*10}</option>`).join(''))}</div></form>
+    ${choices('band','Score band','<option value="">All score bands</option>'+Array.from({length:10},(_,i)=>`<option value="${i}">${i*10} to ${i===9?'100':'under '+(i+1)*10}</option>`).join(''))}</div>
+    <details class="more-controls" open><summary>Favourites &amp; tasting details</summary><div class="lens-grid">
+    ${choices('scope','Which ratings?','<option value="all">All filtered ratings</option><option value="top">Favourite quarter</option><option value="top10">Top 10 (with ties)</option><option value="bottom">Lowest quarter</option>')}
+    ${choices('order','Bottle order','<option value="highest">Highest first</option><option value="lowest">Lowest first</option><option value="recent">Newest first</option>'+(mine?'<option value="above">Most above club</option><option value="below">Most below club</option>':''))}
+    ${choices('term','Tasting descriptor',opts([...new Set(base.flatMap(r=>Object.values(r.profile).flat()))].sort(),'All descriptors'))}
+    ${choices('source','Flavour evidence',opts(sourceKinds,'Any evidence'))}
+    ${choices('date','Specific meeting',opts(unique(r=>r.date).reverse(),'All meetings'))}
+    ${mine?choices('vs','Compared with club','<option value="">All comparisons</option><option value="above">I rated higher</option><option value="below">I rated lower</option><option value="same">Same score</option>'):''}
+    </div></details></form>
     <div class="lens-summary" role="status"></div><div class="lens-output"></div>`;
   const form=root.querySelector('form'), output=root.querySelector('.lens-output');
   let page=0, ref='', current=[];
-  const set=(key,v)=>{f[key]=v; form.elements.namedItem(key).value=String(v);};
+  const set=(key,v)=>{f[key]=v; const control=form.elements.namedItem(key); if(control) control.value=String(v);};
   function draw() {
-    current=selection(base,field,f).sort((a,b)=>b[field]-a[field] || b.votes-a.votes || a.name.localeCompare(b.name));
+    const filtered=selection(base,field,f).filter(r=>(!f.date||r.date===f.date)&&(!f.source||sourceKind(r)===f.source)&&
+      (!f.term||Object.values(r.profile).some(terms=>terms.includes(f.term)))&&(!f.vs||(gap(r)!=null&&
+        (f.vs==='above'?gap(r)>0:f.vs==='below'?gap(r)<0:gap(r)===0))));
+    current=compareRows(rankedSlice(filtered,field,f.scope),field,'highest');
     const s=scoreSummary(current,field), profiles=current.filter(r=>Object.keys(r.profile).length);
     const label=mine?'Your mean score':'Club mean score', n=current.length;
     root.querySelector('.lens-summary').textContent=`${n.toLocaleString()} of ${base.filter(r=>Number.isFinite(r[field])).length.toLocaleString()} scored tastings · ${profiles.length} with a sourced flavour profile`;
@@ -62,14 +74,22 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     function bars(list,key) {
       return list.length?`<div class="bar-list">${list.slice(0,8).map(g=>`<button data-set="${key}" data-value="${esc(g.name)}"><span>${esc(g.name)} <small>n=${g.count}</small></span><i><em style="width:${g.mean}%"></em></i><b>${tick(g.mean)}</b></button>`).join('')}</div>`:empty('No groups meet the ranking minimum. Lower it to include smaller samples.');
     }
-    const seedGroup=topQuarter(current.map(r=>({...r,mine:r[field]})));
+    const selectedScope=f.scope!=='all';
+    const seedGroup=selectedScope?current:topQuarter(current.map(r=>({...r,mine:r[field]})));
+    const seedLabel=selectedScope?'Selected rating group':'Top quarter of this selection';
+    const pairs=mine?current.filter(r=>gap(r)!=null):[];
+    if (pairs.length) {
+      const gaps=pairs.map(gap),mean=gaps.reduce((a,b)=>a+b)/pairs.length;
+      html+=`<div class="meeting-story"><strong>You versus the table</strong><p>On ${pairs.length} comparable tasting${pairs.length===1?'':'s'}, your average difference was <b>${signed(mean)} points</b>. Higher on ${gaps.filter(d=>d>0).length}, lower on ${gaps.filter(d=>d<0).length}, tied on ${gaps.filter(d=>d===0).length}. The club average includes your score.</p></div>`;
+    }
     html+=`<div class="chart-grid">${card('By year','Score over time','Annual mean / 100, with one vote per scored tasting.',trend(current,field))}
       ${card('By score band','Score distribution','Number of scored tastings in each ten-point band.',histogram(current,field))}
       ${card('Rank and drill down','Highest-rated distilleries','Mean score / 100 · select a distillery to filter all charts.',bars(ranks,'distillery'))}
       ${card('Rank and drill down','Highest-rated flavours','Mean score / 100 · select a family to find the bottles behind it.',bars(flav,'family'))}
-      ${card('Palate map',mine?'Your favourite flavours':'Flavours of the favourites',`Top quarter of the filtered scores, ties included: ${seedGroup.length} tasting${seedGroup.length===1?'':'s'}.`,wheel(seedGroup,false))}
-      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'}</p><label>Match flavours from<select class="reference"><option value="">Top quarter of this selection</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article></div>`;
-    html+=`<div class="section-title"><div><div class="eyebrow accent">${mine?'Your scores':'Club averages'} · highest first</div><h2>${mine?'Your favourite whiskies':'Whiskies in this selection'}</h2></div></div>${table(current.slice(page*20,(page+1)*20),mine)}${n>20?`<div class="pager"><button data-turn="-1" ${page?'':'disabled'}>Previous</button><span>Page ${page+1} of ${Math.ceil(n/20)}</span><button data-turn="1" ${(page+1)*20>=n?'disabled':''}>Next</button></div>`:''}`;
+      ${card('Palate map',f.scope==='bottom'?'Flavours of the lowest quarter':mine?'Your favourite flavours':'Flavours of the favourites',`${seedLabel}, ties included: ${seedGroup.length} tasting${seedGroup.length===1?'':'s'}.`,wheel(seedGroup,false))}
+      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'} Matches reflect the selected reference, even if it is low-rated.</p><label>Match flavours from<select class="reference"><option value="">${seedLabel}</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article></div>`;
+    const ordered=compareRows(current,field,f.order);
+    html+=`<div class="section-title"><div><div class="eyebrow accent">${mine?'Your scores':'Club averages'} · ${esc(form.elements.namedItem('order').selectedOptions[0].text)}</div><h2>${mine?'Your whisky ratings':'Whiskies in this selection'}</h2></div>${mine?'<a class="quiet" data-download download="my-filtered-ratings.csv" href="#">Download these ratings (CSV)</a>':''}</div>${table(ordered.slice(page*20,(page+1)*20),mine)}${n>20?`<div class="pager"><button data-turn="-1" ${page?'':'disabled'}>Previous</button><span>Page ${page+1} of ${Math.ceil(n/20)}</span><button data-turn="1" ${(page+1)*20>=n?'disabled':''}>Next</button></div>`:''}`;
     output.innerHTML=html;
     const reference=output.querySelector('.reference');
     if (!profiles.some(r=>String(r.index)===ref)) ref='';
@@ -95,6 +115,11 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
   };
   form.onreset=e=>{e.preventDefault(); for (const [k,v] of Object.entries(defaults)) set(k,v); ref=''; page=0; sync();};
   output.onclick=e=>{
+    const link=e.target.closest('a[data-download]');
+    if (link&&mine) {
+      const url=URL.createObjectURL(new Blob([ratingsCSV(compareRows(current,field,f.order))],{type:'text/csv;charset=utf-8'}));
+      link.href=url; setTimeout(()=>URL.revokeObjectURL(url),30000); return;
+    }
     const b=e.target.closest('button'); if (!b) return;
     if (b.dataset.set) {set(b.dataset.set,b.dataset.value); page=0; sync(); form.elements.namedItem(b.dataset.set).focus();}
     else if (b.dataset.bin!==undefined) {

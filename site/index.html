@@ -24,9 +24,11 @@
         <div class="hero-copy"><div class="eyebrow gold"><span class="rule"></span> The society archive</div><h1>The Dram Ledger<span>.</span></h1>
           <p>Every pour, every score. Explore the whiskies and flavours that shaped the club’s tasting table.</p>
         </div>
-        <aside class="latest"><div class="eyebrow">Latest flight <span class="dot"></span></div><strong id="last-date"></strong><p id="last-flight"></p><a id="latest-link" href="#archive">Explore the flight <span aria-hidden="true">→</span></a></aside>
+        <aside class="latest"><div class="eyebrow">Latest flight <span class="dot"></span></div><strong id="last-date"></strong><p id="last-flight"></p><a id="latest-link" href="#recap">Explore the flight <span aria-hidden="true">→</span></a></aside>
       </div>
       <div class="stats" id="stats"></div>
+      <div class="section-title"><div><div class="eyebrow accent">The meeting notebook</div><h2>At the last meeting</h2></div><label class="period">Meeting <select id="meeting"></select></label></div>
+      <div id="recap" aria-live="polite" tabindex="-1"></div>
       <div class="section-title"><div><div class="eyebrow accent">01 &nbsp; / &nbsp; Club insights</div><h2>At the tasting table</h2></div><label class="period">Period <select id="year"><option value="">All years</option></select></label></div>
       <div class="panels">
         <article class="card"><div class="eyebrow accent">Tasting notes</div><h3>The flavour wheel</h3><p class="sub">Which flavour families turn up in the archive?</p><div id="club-wheel"></div></article>
@@ -35,7 +37,8 @@
     </section>
     <section id="analytics" hidden>
       <div class="page-head"><div class="eyebrow accent">The tasting lab &nbsp; / &nbsp; Club edition</div><h1>Whisky analytics<span>.</span></h1><p>Find the distilleries and flavours the club rates highest. Adjust the controls to compare scores, then open a bottle or find a similar pour.</p></div>
-      <div id="club-explorer"></div>
+      <button class="quiet" id="coverage-jump">Explore historical flavour coverage ↓</button><div id="club-explorer"></div>
+      <article class="card coverage-card"><div class="eyebrow accent">Archive audit · all tastings</div><h2>Flavour coverage through the years</h2><p class="sub">What we know about each year’s pours, including unscored bottles. Select a count to see the records.</p><div id="coverage"></div></article>
     </section>
     <section id="archive" hidden>
       <div class="page-head"><div class="eyebrow accent">02 &nbsp; / &nbsp; The catalogue</div><h1>Whisky archive<span>.</span></h1><p>Search every recorded pour, including repeat tastings. Select a whisky to open its tasting card.</p></div>

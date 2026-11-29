@@ -8,12 +8,22 @@ Dram Society Canada’s tasting archive, served as static HTML, CSS, ES modules,
 
 ## Explore
 
-- **Overview:** latest flight, club totals, flavour wheel and top-rated tastings.
+- **Overview:** opens on the latest dated flight. Each pour gets a score, vote count and a flavour wheel (or an explicit missing-note state). Select any recorded meeting to replay the flight; its mean gives equal weight to its scored pours, regardless of turnout.
 - **Whisky analytics:** filter by whisky, distillery, flavour, origin/style, year, score range/band or minimum vote count. See score dials, annual trends, histogram, distillery/flavour rankings and a favourite-flavour wheel. Select a chart bar to filter, or pick a reference whisky for similar pours.
 - **Whisky archive:** browse all dated pours, even those without a club average. Tasting cards show votes, scores, descriptors and provenance.
 - **My favourites:** load the public worksheet and choose a member. The same explorer uses that member’s scores and compares their mean with the club’s mean for the same filtered records. “What to try next” excludes bottle names already scored by the selected member. Matching uses flavour families, not a prediction of enjoyment.
 
 ## Source and methodology
+
+The analytics and member explorers also support exact tasting descriptors, meeting dates, source types, top ten and highest/lowest quarters with ties. Members can sort or filter on their difference from the club and download only their filtered ratings as a local CSV. The club average includes the selected member's vote. The historical coverage table counts *all* dated pours, even unscored ones, with drill-downs by year and source.
+
+### Historical flavour cache
+
+The importer reprocesses **the entire archive** on each refresh. This tasting’s notes take precedence. [Reviewed historical matches](sources/historical.json) retain the expression, source category, short sensory keywords and original URL; [original producer matches](sources/expressions.json) remain supported. Three reviewed repeat expressions can use another tasting’s notes when otherwise missing, with the donor date shown. Distillery peers are only suggestions, never substitutes for bottle-specific evidence.
+
+The initial backfill checked public Craft Cellars and Abbey Whisky product feeds plus individual supplier, producer and review pages. Similar titles, unspecified batches and descriptions of maturation alone were not accepted as tasting profiles. The weekly/manual workflow checks up to two pages of each public JSON feed against unresolved names in the previous snapshot, then refreshes the worksheet. [The catalogue connector](scripts/catalogue.py) requires a unique normalized title within the checked records, preserves numbers, and only extracts explicit sensory text. New automatic results are labelled `Catalogue match` and saved in [a tiny incremental cache](sources/catalogue.json). Feeds are optional: an outage is flagged without discarding previous matches or blocking ratings updates. No catalogue requests run in a visitor’s browser.
+
+To run a wider discovery pass locally: `python scripts/catalogue.py --pages 40` followed by `python scripts/refresh.py`. Review the JSON diff before publishing. To resolve an ambiguous bottle, add a reviewed historical entry or add actual tasting notes to the sheet. No raw supplier descriptions are republished.
 
 The [club worksheet](https://docs.google.com/spreadsheets/d/1NylWfaHPKyWlShZL-EkZbwJhJSW2wBkuvBN2q2wr0Ok/edit?gid=0) is the source of truth. A tasting is one dated, named whisky row; repeat pours are separate observations. The published club score is the unadjusted `AVG` column. The dial averages those scores **per tasting**, not weighted by attendance. Real zeros count; empty ballots, `DNR`, `x` and worksheet division errors do not. Blank scheduled rows and the summary footer are excluded. The sheet switched from day-first to month-first dates in 2025.
 
@@ -35,7 +45,7 @@ From the repository root with Python 3.12 and a current Node.js:
 
 ```sh
 python -m unittest discover -s tests
-node --test tests/analytics.test.mjs
+node --test tests/*.test.mjs
 python scripts/refresh.py
 python -m http.server 8000 --directory site
 ```

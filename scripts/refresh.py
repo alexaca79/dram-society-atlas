@@ -41,6 +41,12 @@ ALIASES = {
 MATCHES = {**{name.lower(): name for name in DISTILLERIES}, **ALIASES}
 DISTILLERY_PATTERN = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(MATCHES, key=len, reverse=True))) + r")\b")
 EXPRESSIONS = json.loads((ROOT / "sources" / "expressions.json").read_text(encoding="utf-8"))
+HISTORY = json.loads((ROOT / "sources" / "historical.json").read_text(encoding="utf-8"))
+CATALOGUE = json.loads((ROOT / "sources" / "catalogue.json").read_text(encoding="utf-8"))
+BACKFILL = {**CATALOGUE, **HISTORY}
+WORDS.update({"mint":"Floral", "pecan":"Malt & nut", "pecans":"Malt & nut"})
+# These specific expressions recur in the ledger. A distillery name alone is not a match.
+REPEAT_EXPRESSIONS = {"Glenmorangie Nectar D'Or", "Glenlivet Master Dist. Reserve", "Yamazaki 12"}
 
 
 def tasting_date(value: str) -> str:
@@ -80,10 +86,15 @@ def profile(notes: str, name: str) -> tuple[dict, str | None]:
         return terms
 
     tags = extract(notes)
-    if tags or name not in EXPRESSIONS:
+    if tags:
         return tags, None
-    source = EXPRESSIONS[name]
-    return extract(source["descriptors"]), source["url"]
+    if name in EXPRESSIONS:
+        source = EXPRESSIONS[name]
+        return extract(source["descriptors"]), source["url"]
+    if name in BACKFILL:
+        _, descriptors, url = BACKFILL[name]
+        return extract(descriptors), url
+    return {}, None
 
 
 def build(text: str) -> dict:
@@ -117,9 +128,16 @@ def build(text: str) -> dict:
                 "distillery": distillery(name), "avg": avg, "votes": votes, "profile": tags}
         if url:
             item["source"] = url
+            item["sourceKind"] = BACKFILL[name][0] if name not in EXPRESSIONS else "Producer"
         rows.append(item)
     if not rows or not any(r["avg"] is not None for r in rows) or not any(r["votes"] for r in rows):
         raise ValueError("No usable ratings in export; refusing to publish.")
+    donors = {r["name"]: r for r in sorted(rows, key=lambda x: x["date"])
+              if r["name"] in REPEAT_EXPRESSIONS and r["profile"] and "source" not in r}
+    for r in rows:
+        if not r["profile"] and r["name"] in donors:
+            donor = donors[r["name"]]
+            r.update(profile=donor["profile"], sourceKind="Other club tasting", sourceDate=donor["date"])
     return {"schema": 1, "sheet": SHEET, "families": list(FAMILIES), "tastings": rows}
 
 

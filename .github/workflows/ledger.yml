@@ -29,15 +29,23 @@ jobs:
       - name: Run importer and browser-analytics tests
         run: |
           python -m unittest discover -s tests
-          node --test tests/analytics.test.mjs
+          node --test tests/*.test.mjs
+      - name: Check public product feeds for matches to outstanding bottle labels
+        if: github.event_name != 'push'
+        id: catalogue
+        continue-on-error: true
+        run: python scripts/catalogue.py --pages 2
+      - name: Report unavailable optional feeds
+        if: steps.catalogue.outcome == 'failure'
+        run: echo "::warning::Product lookup unavailable. Retaining cached profiles and refreshing club ratings."
       - name: Fetch and validate the worksheet
         run: python scripts/refresh.py
       - name: Save only changed public aggregates
         run: |
-          if ! git diff --quiet -- site/data/ledger.json; then
+          if ! git diff --quiet -- site/data/ledger.json sources/catalogue.json; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -- site/data/ledger.json
+            git add -- site/data/ledger.json sources/catalogue.json
             git commit -m "Refresh club tasting aggregates"
             git push origin HEAD:main
           fi

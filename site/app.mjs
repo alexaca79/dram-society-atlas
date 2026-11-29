@@ -1,5 +1,6 @@
 import {ballots, matchSheet, profileCounts} from './analytics.mjs';
 import {mountExplorer} from './explorer.mjs';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -45,6 +46,26 @@ function point(r, angle) {
 function sector(r1,r2,a,b) {
   return `M${point(r1,a)} L${point(r2,a)} A${r2},${r2} 0 0,1 ${point(r2,b)} L${point(r1,b)} A${r1},${r1} 0 0,0 ${point(r1,a)} Z`;
 }
+function drawMeeting() {
+  const date=$('meeting').value, m=meetingRecap(rows,date);
+  $('meeting').closest('.section-title').querySelector('h2').textContent=date===dates.at(-1)?'At the last meeting':'From the meeting notebook';
+  const cards=m.pours.map((r,i)=>{
+    const familiesHere=families.filter(f=>r.profile[f]);
+    const wedges=families.map((f,j)=>`<path d="${sector(54,108,j*45-22.5+1,j*45+22.5-1)}" fill="${r.profile[f]?colours[j]:'#e4e6dc'}"><title>${esc(f)}: ${r.profile[f]?'mentioned':'not tagged'}</title></path>`).join('');
+    return `<article class="card pour"><div class="eyebrow accent">Pour ${String(i+1).padStart(2,'0')} · ${esc(r.origin || 'Origin not listed')}</div><h3>${named(r)}</h3><div class="pour-score"><b>${avg(r.avg)}</b> ${r.avg==null?'':'/ 100 · '}${tally(r.votes,'vote')}</div>${familiesHere.length?`<svg viewBox="0 0 240 240" role="img" aria-label="Flavour families: ${esc(familiesHere.join(', '))}">${wedges}<text x="120" y="130" text-anchor="middle" font-size="31" font-family="Georgia,serif">${familiesHere.length}/8</text></svg><div class="tags">${familiesHere.map(f=>`<span class="tag"><i style="background:${colours[families.indexOf(f)]}"></i>${esc(f)}: ${r.profile[f].map(esc).join(', ')}</span>`).join('')}</div>`:'<p class="empty">No sourced flavour notes for this pour.</p>'}<p class="fine">${esc(sourceKind(r))}</p></article>`;
+  }).join('');
+  $('recap').innerHTML=`<div class="meeting-story"><strong>${day(date)}</strong> · ${tally(m.pours.length,'pour')} · ${tally(m.votes,'individual rating')}<p>${m.scored?`Flight average: <b>${avg(m.mean)}/100</b> across ${tally(m.scored,'scored pour')}. ${m.leaders.length===1?'Highest rated':'Joint highest'}: ${m.leaders.map(r=>`${named(r)} (${avg(r.avg)})`).join(', ')}.`:'No club averages recorded.'}</p></div><div class="pour-grid">${cards}</div><p class="help">Coloured sectors mark flavour families mentioned for each bottle, not their strength. Select a bottle for its source.</p>`;
+}
+function drawCoverage() {
+  const history=historicalCoverage(rows), missing=history.reduce((s,y)=>s+y.Missing,0);
+  const summary=`<p><b>${rows.length-missing} of ${rows.length}</b> dated tastings have a sourced profile; ${missing} are still unprofiled.</p>`;
+  $('coverage').innerHTML=summary+`<div class="table-wrap"><table><thead><tr><th>Year</th>${sourceKinds.map(k=>`<th>${esc(k)}</th>`).join('')}<th>Coverage</th></tr></thead><tbody>${history.map(y=>`<tr><th scope="row">${y.year}</th>${sourceKinds.map((k,i)=>`<td>${y[k]?`<button class="quiet" data-audit="${y.year}:${i}" aria-label="${y.year}: ${y[k]} ${esc(k)}">${y[k]}</button>`:'0'}</td>`).join('')}<td>${Math.round(100*(y.total-y.Missing)/y.total)}%</td></tr>`).join('')}</tbody></table></div>`;
+  $('coverage').onclick=e=>{
+    const b=e.target.closest('[data-audit]'); if (!b) return;
+    const [year,index]=b.dataset.audit.split(':'), kind=sourceKinds[Number(index)], matches=rows.filter(r=>r.date.startsWith(year)&&sourceKind(r)===kind);
+    showDialog('Archive audit',`<h2>${year} · ${esc(kind)}</h2><p>${tally(matches.length,'tasting')}</p><ul>${matches.map(r=>`<li>${named(r)} · ${day(r.date)}</li>`).join('')}</ul>`);
+  };
+}
 function wheel(group, interactive) {
   const {total, counts} = profileCounts(group,families);
   if (!total) return `<p class="empty">No sourced flavour profiles for ${interactive?'this period':'these favourites'} yet.</p>`;
@@ -69,7 +90,7 @@ function openArchive({year='',family='',order='recent',flight=''} = {}) {
   location.hash = 'archive'; archive();
 }
 function table(records, personal = false) {
-  return `<div class="table-wrap"><table><thead><tr><th>Whisky / distillery</th><th>Tasted</th>${personal?'<th>Your score</th>':''}<th>Club avg.</th><th class="secondary">Votes</th></tr></thead><tbody>${records.map(r => `<tr><td>${named(r)}<small>${esc(r.distillery || 'Distillery unconfirmed')} · ${esc(r.origin || 'Origin not listed')}</small></td><td class="nowrap">${day(r.date)}</td>${personal?`<td><span class="score">${avg(r.mine)}</span></td>`:''}<td>${avg(r.avg)}</td><td class="secondary">${r.votes}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>Whisky / distillery</th><th>Tasted</th>${personal?'<th>Your score</th>':''}<th>Club avg.</th>${personal?'<th>You − club</th>':''}<th class="secondary">Votes</th></tr></thead><tbody>${records.map(r => `<tr><td>${named(r)}<small>${esc(r.distillery || 'Distillery unconfirmed')} · ${esc(r.origin || 'Origin not listed')}</small></td><td class="nowrap">${day(r.date)}</td>${personal?`<td><span class="score">${avg(r.mine)}</span></td>`:''}<td>${avg(r.avg)}</td>${personal?`<td>${signed(gap(r))}</td>`:''}<td class="secondary">${r.votes}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function pagination(current,n,prefix) {
   const pages = Math.ceil(n/pageSize);
@@ -89,15 +110,19 @@ function archive() {
 }
 
 function showDialog(title, html) {
-  $('dialog-label').textContent=title; $('detail-body').innerHTML=html; $('detail').showModal();
+  $('dialog-label').textContent=title; $('detail-body').innerHTML=html; if (!$('detail').open) $('detail').showModal();
 }
 function tastingCard(r) {
   const entries = Object.entries(r.profile);
   const mine = personalRows.find(p=>p.index===r.index);
-  showDialog('From the tasting ledger', `<h2>${esc(r.name)}</h2><p>${day(r.date)} · ${esc(r.origin || 'Origin not listed')}</p><dl><div><dt>Club average / 100</dt><dd>${avg(r.avg)}</dd></div><div><dt>Member votes</dt><dd>${r.votes}</dd></div><div><dt>Distillery</dt><dd>${esc(r.distillery || 'Not confirmed')}</dd></div>${mine?`<div><dt>Selected member / 100</dt><dd>${avg(mine.mine)}</dd></div>`:''}</dl><h3 class="profile-title">Flavour profile</h3>${entries.length ? `<div class="tags">${entries.map(([f,terms])=>`<span class="tag"><i style="background:${colours[families.indexOf(f)]}"></i>${esc(f)}: ${terms.map(esc).join(', ')}</span>`).join('')}</div><p class="fine">${r.source ? `Source: <a href="${esc(r.source)}">producer’s expression notes ↗</a>. Not a club tasting note.` : `Source: tasting descriptors in the <a href="${ledger.sheet}/edit?gid=0">club worksheet ↗</a>. Tags are keyword matches, not intensity measurements.`}</p>` : '<p class="empty">No sourced descriptors for this tasting. It is not counted in the flavour wheel.</p>'}`);
+  const source=r.source?`<a href="${esc(r.source)}">${esc(sourceKind(r))} · bottle notes ↗</a>`:
+    `<a href="${ledger.sheet}/edit?gid=0">${r.sourceDate?`Other club tasting of this expression, ${day(r.sourceDate)}`:'Club worksheet · this tasting'} ↗</a>`;
+  const neighbours=!entries.length && r.distillery?rows.filter(x=>x.distillery===r.distillery && x.name!==r.name && Object.keys(x.profile).length):[];
+  const peers=neighbours.length?`<h3 class="profile-title">Explore the distillery instead</h3><p>These are different pours from ${esc(r.distillery)} with sourced notes. Their flavours are <b>not</b> assigned to this bottle.</p><ul>${neighbours.slice(0,4).map(n=>`<li>${named(n)} · ${esc(Object.keys(n.profile).join(', '))}</li>`).join('')}</ul>`:'';
+  showDialog('From the tasting ledger', `<h2>${esc(r.name)}</h2><p>${day(r.date)} · ${esc(r.origin || 'Origin not listed')}</p><dl><div><dt>Club average / 100</dt><dd>${avg(r.avg)}</dd></div><div><dt>Member votes</dt><dd>${r.votes}</dd></div><div><dt>Distillery</dt><dd>${esc(r.distillery || 'Not confirmed')}</dd></div>${mine?`<div><dt>Selected member / 100</dt><dd>${avg(mine.mine)}</dd></div>`:''}</dl><h3 class="profile-title">Flavour profile</h3>${entries.length ? `<div class="tags">${entries.map(([f,terms])=>`<span class="tag"><i style="background:${colours[families.indexOf(f)]}"></i>${esc(f)}: ${terms.map(esc).join(', ')}</span>`).join('')}</div><p class="fine">Source: ${source}. Tags indicate mentions, not intensity.</p>` : `<p class="empty">No sourced descriptors for this tasting. It is not counted in the flavour wheel.</p>${peers}`}`);
 }
 function methodology() {
-  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting, not necessarily a unique bottle. The archive uses the sheet’s unadjusted <b>AVG</b> out of 100. Blank scores, formula errors and “did not rate” cells aren’t zeroes. A recorded zero is a score.</p><p><b>Flavour wheel:</b> the radius of each coloured sector shows how often that family occurs among profiled pours. One whisky can have several families; the percentages need not total 100. Vocabulary is matched in club notes first, then in curated producer notes for the exact expression. No source means no profile.</p><p><b>My favourites:</b> your highest-scoring quarter of tastings, including ties at the cutoff, feeds your wheel. Distilleries are ranked by your mean score with the sample size shown. Blends and unidentified distilleries remain unassigned.</p><p><b>Updates:</b> GitHub Actions checks the public worksheet weekly. Named ballots are fetched separately, on request, from the public sheet and are not stored in this site’s repository. Anyone with access to that sheet can read them.</p><p><a href="${ledger.sheet}/edit?gid=0">Open the source worksheet ↗</a></p>`);
+  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting. The archive uses the unadjusted <b>AVG</b> out of 100. A meeting’s score is the mean of its scored pours, not of all ballots. Missing scores never count as zero.</p><p><b>Flavour wheels:</b> coloured sectors on a bottle mark families mentioned. On group wheels, radius shows the share of profiled pours mentioning a family. Multiple families can occur together. Notes from the tasting take precedence over a reviewed external expression match. A note from a repeat club tasting is explicitly dated. No source means no profile.</p><p><b>Favourites:</b> by default your top quarter, including ties, feeds the wheel. Use the rating group and order controls to explore your top ten, lowest quarter or differences from the club. The club score includes your vote; comparisons omit missing club scores.</p><p><b>Updates:</b> GitHub Actions checks the public worksheet weekly. Named ballots are fetched separately, on request, into this tab, not stored in the repository. Anyone with access to the underlying public worksheet can read them.</p><p><a href="${ledger.sheet}/edit?gid=0">Open the source worksheet ↗</a></p>`);
 }
 
 function setSheet(text) {
@@ -143,10 +168,13 @@ async function init() {
   const years=[...new Set(dates.map(d=>d.slice(0,4)))].reverse(), latest=dates.at(-1), flight=rows.filter(r=>r.date===latest);
   sourceCSV=`${ledger.sheet}/export?format=csv&gid=0`; $('csv-source').href=sourceCSV;
   $('last-date').textContent=day(latest); $('last-flight').textContent=`${tally(flight.length,'pour')} recorded at the table`;
+  [...dates].reverse().forEach(d=>$('meeting').add(new Option(day(d),d)));
+  $('meeting').onchange=drawMeeting; drawMeeting(); drawCoverage();
   const stats=[[rows.length,'Tastings logged'],[rows.reduce((n,r)=>n+r.votes,0),'Individual ratings'],[dates.length,'Tasting dates'],[new Set(rows.map(r=>r.distillery).filter(Boolean)).size,'Identified distilleries']];
   $('stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${fmt(v)}</strong><span>${l}</span></div>`).join('');
   addOptions($('year'),years); addOptions($('archive-year'),years); addOptions($('origin'),[...new Set(rows.map(r=>r.origin).filter(Boolean))].sort()); addOptions($('family'),families);
-  $('latest-link').onclick=e=>{e.preventDefault();openArchive({flight:latest});};
+  $('latest-link').onclick=e=>{e.preventDefault();$('meeting').value=latest;drawMeeting();$('recap').focus();};
+  $('coverage-jump').onclick=()=>{const heading=$('coverage').closest('article').querySelector('h2'); heading.tabIndex=-1; heading.focus();};
   $('all-scores').onclick=e=>{e.preventDefault();openArchive({year:$('year').value,order:'score'});};
   $('year').onchange=overview;
   for (const id of ['search','family','origin','archive-year','order']) $(id).addEventListener(id==='search'?'input':'change',()=>{page=0;archive();});
