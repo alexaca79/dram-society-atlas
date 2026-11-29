@@ -29,7 +29,7 @@ function histogram(records,field) {
   return `<div class="histogram">${bins.map((n,i)=>`<button title="${i*10} to ${i===9?'100':'under '+(i+1)*10}: ${n} tastings" aria-label="Filter scores ${i*10} to ${i===9?'100':'under '+(i+1)*10}, ${n} tastings" data-bin="${i}" ${n?'':'disabled'}><span class="hist-num">${n}</span><i style="height:${Math.round(88*n/max)}px"></i><small>${i*10}+</small></button>`).join('')}</div><p class="fine">Select a bar to isolate its score band. The last includes 100.</p>`;
 }
 
-export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel}) {
+export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel,onSelection}) {
   const mine=field==='mine', f={...defaults};
   const opts=(items,all)=>`<option value="">${all}</option>${items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
   const unique=fn=>[...new Set(base.map(fn).filter(Boolean))].sort();
@@ -62,6 +62,7 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
       (!f.term||Object.values(r.profile).some(terms=>terms.includes(f.term)))&&(!f.vs||(gap(r)!=null&&
         (f.vs==='above'?gap(r)>0:f.vs==='below'?gap(r)<0:gap(r)===0))));
     current=compareRows(rankedSlice(filtered,field,f.scope),field,'highest');
+    onSelection?.(current);
     const s=scoreSummary(current,field), profiles=current.filter(r=>Object.keys(r.profile).length);
     const label=mine?'Your mean score':'Club mean score', n=current.length;
     root.querySelector('.lens-summary').textContent=`${n.toLocaleString()} of ${base.filter(r=>Number.isFinite(r[field])).length.toLocaleString()} scored tastings · ${profiles.length} with a sourced flavour profile`;

@@ -1,5 +1,6 @@
 import {ballots, matchSheet, profileCounts} from './analytics.mjs';
 import {mountExplorer} from './explorer.mjs';
+import {mountChartBuilder} from './chart-builder.mjs';
 import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +15,7 @@ const addOptions = (el, values) => values.forEach(v => el.add(new Option(v, v)))
 const named = r => `<button class="name" data-detail="${r.index}">${esc(r.name)}</button>`;
 let ledger, rows, families, dates, sourceCSV, memberSheet, personalRows = [];
 let page = 0, flightDate = '';
+let updateChartSelection;
 const pageSize = 20;
 
 function route() {
@@ -26,7 +28,7 @@ function route() {
   });
   if (view === 'archive') archive();
   if (view === 'analytics' && !$('club-explorer').hasChildNodes())
-    mountExplorer($('club-explorer'),rows,rows,'avg',{families,esc,named,table,wheel});
+    mountExplorer($('club-explorer'),rows,rows,'avg',{families,esc,named,table,wheel,onSelection:updateChartSelection});
   document.title = `${{overview:'The Dram Ledger', analytics:'Whisky analytics', archive:'Whisky archive', members:'My favourites'}[view]} · Dram Society Canada`;
   window.scrollTo(0,0);
 }
@@ -165,6 +167,7 @@ async function init() {
   ledger=await res.json();
   if (ledger.schema !== 1 || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
   families=ledger.families; rows=ledger.tastings.map((r,index)=>({...r,index})); dates=[...new Set(rows.map(r=>r.date))].sort();
+  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named});
   const years=[...new Set(dates.map(d=>d.slice(0,4)))].reverse(), latest=dates.at(-1), flight=rows.filter(r=>r.date===latest);
   sourceCSV=`${ledger.sheet}/export?format=csv&gid=0`; $('csv-source').href=sourceCSV;
   $('last-date').textContent=day(latest); $('last-flight').textContent=`${tally(flight.length,'pour')} recorded at the table`;
