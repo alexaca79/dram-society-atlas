@@ -1,7 +1,7 @@
-import {ballots, matchSheet, profileCounts} from './analytics.mjs?v=3803330384f1134ac2b54d4a8ec11e243240d94b';
-import {mountExplorer} from './explorer.mjs?v=3803330384f1134ac2b54d4a8ec11e243240d94b';
-import {mountChartBuilder} from './chart-builder.mjs?v=3803330384f1134ac2b54d4a8ec11e243240d94b';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=3803330384f1134ac2b54d4a8ec11e243240d94b';
+import {ballots, matchSheet, profileCounts} from './analytics.mjs?v=a285633ce8a34f03b1b392607fe4be556d61b907';
+import {mountExplorer} from './explorer.mjs?v=a285633ce8a34f03b1b392607fe4be556d61b907';
+import {mountChartBuilder} from './chart-builder.mjs?v=a285633ce8a34f03b1b392607fe4be556d61b907';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=a285633ce8a34f03b1b392607fe4be556d61b907';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,7 +162,7 @@ function personal() {
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=3803330384f1134ac2b54d4a8ec11e243240d94b');
+  const res=await fetch('./data/ledger.json?v=a285633ce8a34f03b1b392607fe4be556d61b907');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (ledger.schema !== 1 || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
