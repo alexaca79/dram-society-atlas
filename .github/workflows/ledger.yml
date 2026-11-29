@@ -57,7 +57,7 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           publish=true
-          if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             # Compare to the live artifact, not just git, so a failed deploy is retried.
             if curl -fsSL --retry 2 --max-time 30 "$BASE_URL/data/ledger.json?run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/live.json" &&
                cmp -s "$RUNNER_TEMP/live.json" site/data/ledger.json; then
@@ -69,6 +69,30 @@ jobs:
       - name: Keep browser modules, styles and data on the same release
         if: steps.decide.outputs.publish == 'true'
         run: python scripts/stamp.py site "$(git rev-parse HEAD)"
+      - name: Save the generated website to gh-pages
+        if: steps.decide.outputs.publish == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          previous=$(git ls-remote origin refs/heads/gh-pages)
+          parent=()
+          if [[ -n "$previous" ]]; then
+            git fetch origin refs/heads/gh-pages
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          touch site/.nojekyll
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pages.index"
+          git read-tree --empty
+          git --work-tree=site add --all
+          tree=$(git write-tree)
+          if [[ -n "$previous" ]] && [[ "$tree" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]; then
+            echo "gh-pages already contains this release." >> "$GITHUB_STEP_SUMMARY"
+          else
+            revision=$(git rev-parse HEAD)
+            commit=$(git commit-tree "$tree" "${parent[@]}" -m "Publish website from $revision")
+            git push origin "$commit:refs/heads/gh-pages"
+            echo "Updated gh-pages from $revision." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: steps.decide.outputs.publish == 'true'
         with:
