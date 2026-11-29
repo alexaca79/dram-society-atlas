@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c35">
+  <meta name="description" content="Explore Dram Society Canada's whisky tastings, member favourites, distilleries and flavour profiles.">
+  <title>The Dram Ledger · Dram Society Canada</title>
+  <link rel="icon" href="./assets/club-crest.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="shell mast">
+    <a class="brand" href="#overview"><img src="./assets/club-crest.png" width="48" height="48" alt=""><span>Dram Society Canada<small>TORONTO &nbsp; / &nbsp; EST. 2011</small></span></a>
+    <nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#analytics">Whisky analytics</a><a href="#archive">Whisky archive</a><a href="#members">My favourites</a></nav>
+  </div></header>
+  <main id="main" class="shell" tabindex="-1">
+    <div id="status" role="status">Opening the tasting ledger…</div>
+    <noscript>Enable JavaScript to explore the archive, or <a href="https://docs.google.com/spreadsheets/d/1NylWfaHPKyWlShZL-EkZbwJhJSW2wBkuvBN2q2wr0Ok/edit?gid=0">open the original worksheet</a>.</noscript>
+    <section id="overview" hidden>
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow gold"><span class="rule"></span> The society archive</div><h1>The Dram Ledger<span>.</span></h1>
+          <p>Every pour, every score. Explore the whiskies and flavours that shaped the club’s tasting table.</p>
+        </div>
+        <aside class="latest"><div class="eyebrow">Latest flight <span class="dot"></span></div><strong id="last-date"></strong><p id="last-flight"></p><a id="latest-link" href="#archive">Explore the flight <span aria-hidden="true">→</span></a></aside>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="section-title"><div><div class="eyebrow accent">01 &nbsp; / &nbsp; Club insights</div><h2>At the tasting table</h2></div><label class="period">Period <select id="year"><option value="">All years</option></select></label></div>
+      <div class="panels">
+        <article class="card"><div class="eyebrow accent">Tasting notes</div><h3>The flavour wheel</h3><p class="sub">Which flavour families turn up in the archive?</p><div id="club-wheel"></div></article>
+        <article class="card"><div class="eyebrow accent">Leaderboard</div><h3>The top shelf</h3><p class="sub">Highest-rated tastings by club average.</p><div id="top"></div><a class="text-link" id="all-scores" href="#archive">Browse all scores <span aria-hidden="true">→</span></a></article>
+      </div>
+    </section>
+    <section id="analytics" hidden>
+      <div class="page-head"><div class="eyebrow accent">The tasting lab &nbsp; / &nbsp; Club edition</div><h1>Whisky analytics<span>.</span></h1><p>Find the distilleries and flavours the club rates highest. Adjust the controls to compare scores, then open a bottle or find a similar pour.</p></div>
+      <div id="club-explorer"></div>
+    </section>
+    <section id="archive" hidden>
+      <div class="page-head"><div class="eyebrow accent">02 &nbsp; / &nbsp; The catalogue</div><h1>Whisky archive<span>.</span></h1><p>Search every recorded pour, including repeat tastings. Select a whisky to open its tasting card.</p></div>
+      <div class="filters">
+        <label>Whisky or distillery<input id="search" type="search" placeholder="e.g. Glenmorangie"></label>
+        <label>Origin / style<select id="origin"><option value="">All origins</option></select></label>
+        <label>Flavour<select id="family"><option value="">All flavours</option></select></label>
+        <label>Year<select id="archive-year"><option value="">All years</option></select></label>
+        <label>Sort by<select id="order"><option value="recent">Newest first</option><option value="score">Highest score</option><option value="name">Name A–Z</option></select></label>
+      </div>
+      <div class="list-meta"><span id="results" role="status"></span><button type="button" class="quiet" id="reset">Reset filters</button></div>
+      <div id="catalogue"></div><div class="pager" id="pager"></div>
+    </section>
+    <section id="members" hidden>
+      <div class="page-head"><div class="eyebrow accent">03 &nbsp; / &nbsp; Member notebook</div><h1>My favourites<span>.</span></h1><p>Your top pours, the distilleries you rate most highly, and a flavour wheel built from your own favourites.</p></div>
+      <div class="card member-input">
+        <div><h3>Find your tasting record</h3><p class="sub">Load the club’s public worksheet, then choose your column. The selection stays in this tab; it’s not a sign-in.</p></div>
+        <button id="load" class="primary">Load member list</button>
+        <label id="member-wrap" hidden>Member column<select id="member"><option value="">Choose your name</option></select></label>
+        <p id="member-status" role="status"></p>
+        <details id="offline"><summary>Use a downloaded CSV instead</summary><p>Download the <a id="csv-source" href="#">original CSV</a> and choose it here. It is read on this device, not uploaded.</p><label>Club CSV file<input type="file" id="csv-file" accept=".csv,text/csv"></label></details>
+      </div>
+      <div id="personal" hidden></div>
+    </section>
+  </main>
+  <footer class="shell"><div class="footer-line"><strong>Dram Society Canada</strong><span>Toronto &nbsp;·&nbsp; Established 2011</span></div><div class="footer-links"><a id="method" href="#method-notes">How to read the ledger</a><a href="https://www.facebook.com/groups/dramsocietytoronto">Club Facebook group ↗</a></div></footer>
+  <dialog id="detail"><div class="dialog-top"><span class="eyebrow accent" id="dialog-label">Tasting card</span><button id="close" class="quiet">Close ×</button></div><div id="detail-body"></div></dialog>
+</body>
+</html>

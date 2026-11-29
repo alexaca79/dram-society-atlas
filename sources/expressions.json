@@ -1,0 +1,34 @@
+{
+  "Pappy Van Winkle 20": {
+    "descriptors": "citrus vanilla dried fruit sherry",
+    "url": "https://www.buffalotracedistillery.com/our-brands/van-winkle/pappy-van-winkle-20-year/"
+  },
+  "Glen Scotia Victoriana": {
+    "descriptors": "caramel berries smoke spice chocolate",
+    "url": "https://www.glenscotia.com/products/victoriana-single-malt-scotch-whisky"
+  },
+  "Glenmorangie Signet Reserve": {
+    "descriptors": "coffee chocolate hazelnut orange cinnamon toffee raspberry",
+    "url": "https://www.glenmorangie.com/en-us/products/glenmorangie-signet-reserve"
+  },
+  "GlenAllachie 25": {
+    "descriptors": "sultanas pineapple chocolate spice",
+    "url": "https://theglenallachie.com/whisky/glenallachie-25-year-old/"
+  },
+  "Highland Park Valfather": {
+    "descriptors": "apple pear sweet cedar peat",
+    "url": "https://www.highlandparkwhisky.com/valfather"
+  },
+  "Pokeno Origin": {
+    "descriptors": "citrus honey grapefruit toffee",
+    "url": "https://pokenowhisky.com/product/pokeno-origin/"
+  },
+  "Pokeno Discovery": {
+    "descriptors": "chocolate cherries citrus",
+    "url": "https://pokenowhisky.com/product/pokeno-discovery/"
+  },
+  "Pokeno Totara cask": {
+    "descriptors": "wood peach lemon chocolate",
+    "url": "https://pokenowhisky.com/product/pokeno-totara-cask/"
+  }
+}
