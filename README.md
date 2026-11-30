@@ -18,6 +18,10 @@ The [approved historical archive](docs/history-archive.md) contains normalized C
 
 The [annotated version](archive/annotated) adds reviewed flavour tags and source attribution without changing rating keys or values: **210 samples have profiles; 198 remain explicitly unprofiled**. Unknown bottle details and missing flavour evidence are not invented. Run `python scripts/export_history.py --check` to verify the complete frozen archive.
 
+**One-file export:** [`site/data/history.csv`](site/data/history.csv) (linked in the site footer) holds every approved ballot, plus a row for each unrated tasting, in a single spreadsheet-safe file. It is rebuilt on each publication, so it also includes meetings added after the archive was frozen.
+
+**Reviewed whisky details:** the frozen archive keeps the club's original bottle details, so a separate review cleans them without touching a ballot. [`sources/history-decisions.json`](sources/history-decisions.json) holds each researched value with its source URL and quote, the club's original value and every owner decision; the [review report](docs/history-review.md) lists what was filled, corrected, kept on purpose or could not be proven. Nothing unprovable is guessed. `python scripts/history_audit.py check` fails on an unresolved item or a changed ballot, and each publication layers the review over the portal's snapshot, so new meetings cannot reintroduce the original spellings. The [architecture diagrams](docs/architecture.md) show the whole flow, and [`infra/`](infra/README.md) holds the Terraform plan for the Cloudflare D1 database and the GitHub Actions variables and tokens.
+
 ### Evidence-backed bottle research
 
 The meeting editor supports optional background research using Cloudflare Workers AI and Tavily. A deterministic verifier, not the model, decides whether a sourced field may fill a blank. Exact release matching, verbatim evidence, source agreement and numeric checks are required; manual values and explicitly cleared fields remain protected. Quotes stay private in D1; public data contains only accepted fields, vocabulary tags and attribution URLs.

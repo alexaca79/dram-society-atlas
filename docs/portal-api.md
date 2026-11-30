@@ -152,6 +152,21 @@ Python generates:
   request; reject mismatched ledger/member revisions.
 - `sources/archive.json`: a portable, public schema-2 snapshot of approved history,
   with notes replaced by derived short profiles and secrets/drafts excluded.
+- `site/data/history.csv`: the whole approved history in one flat, spreadsheet-safe
+  file (UTF-8 with BOM; one row per ballot, plus one row per unrated tasting; text
+  that a spreadsheet could run as a formula is prefixed with an apostrophe). It is
+  linked from the site footer and, like the other read models, includes meetings
+  added after the archive was frozen.
+
+Every publication is built from `reviewed(snapshot)`: `sources/history-decisions.json`
+is layered over whatever snapshot the pipeline received, whether the Worker's export
+or the committed file. Ballots, scores, whisky IDs and the revision are never
+changed, and the build fails if an unedited reviewed meeting's ballots have moved.
+Whiskies the review never saw (new ones Steve enters) pass through unchanged. D1
+therefore keeps the club's original values, while `archive.json`, `ledger.json` and
+`history.csv` carry the reviewed ones. Because the cleaned snapshot would no longer
+match the portal's ballot signature, `publish.py status` omits the enriched snapshot
+from its acknowledgement whenever a decisions file exists.
 
 Public pages do not call D1. Source imports and historical conflict reports are
 not deployed. GitHub snapshots are a published-history restore source, not a

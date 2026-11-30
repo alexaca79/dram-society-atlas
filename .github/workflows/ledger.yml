@@ -61,12 +61,12 @@ jobs:
         run: python scripts/publish.py build --source "$LEDGER_DATA_SOURCE" --publication-id "$PUBLICATION_ID" --input "$RUNNER_TEMP/approved.json"
       - name: Save only changed public aggregates
         run: |
-          if [[ -n "$(git status --porcelain -- site/data/ledger.json site/data/members.json sources/archive.json sources/catalogue.json)" ]]; then
+          if [[ -n "$(git status --porcelain -- site/data/ledger.json site/data/members.json site/data/history.csv sources/archive.json sources/catalogue.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- site/data/ledger.json sources/catalogue.json
             if [[ -f sources/archive.json ]]; then
-              git add -- sources/archive.json site/data/members.json
+              git add -- sources/archive.json site/data/members.json site/data/history.csv
             fi
             git commit -m "Refresh club tasting aggregates"
             git push origin HEAD:main

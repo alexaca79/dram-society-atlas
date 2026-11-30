@@ -1,0 +1,12 @@
+{
+ "approved": true,
+ "counts": {
+  "ACKED": 31,
+  "INFO": 9,
+  "UNPROVABLE": 108
+ },
+ "revision": "1fa4cd04-7f47-4357-ab8d-17587966b985",
+ "schema": 1,
+ "snapshotSha256": "63853560a7ef6fdfc150d4a68b658d3e5d12347a5d5d956d74f432c942326cc7",
+ "unresolved": 0
+}
