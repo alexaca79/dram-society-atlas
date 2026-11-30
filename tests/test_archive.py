@@ -1,0 +1,64 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from scripts.archive import public_snapshot, read_models, validate
+
+
+def fixture():
+    return json.loads((Path(__file__).parent / "fixtures" / "archive.json").read_text())
+
+
+class ArchiveTests(unittest.TestCase):
+    def test_members_are_separate_and_zero_counts(self):
+        ledger, members = read_models(fixture())
+        row = ledger["tastings"][0]
+        self.assertEqual((row["avg"], row["votes"]), (45, 2))
+        self.assertNotIn("Example A", json.dumps(ledger))
+        self.assertEqual(members["revision"], ledger["revision"])
+        self.assertEqual(members["ratings"][0]["score"], 0)
+        self.assertEqual(row["id"], "sample-example")
+
+    def test_explicitly_retained_legacy_average(self):
+        data = fixture()
+        sample = data["meetings"][0]["samples"][0]
+        sample.update(averagePolicy="legacy", legacyAvg=44.9)
+        self.assertEqual(read_models(data)[0]["tastings"][0]["avg"], 44.9)
+
+    def test_invalid_ballots_and_references(self):
+        for value in (True, -1, 101, float("nan"), "80"):
+            data = fixture()
+            data["meetings"][0]["samples"][0]["ratings"][0]["score"] = value
+            with self.assertRaises(ValueError):
+                validate(data)
+        for change in ("member", "sample", "date", "age"):
+            data = fixture()
+            meeting = data["meetings"][0]
+            sample = meeting["samples"][0]
+            if change == "member":
+                sample["ratings"].append(copy.deepcopy(sample["ratings"][0]))
+            elif change == "sample":
+                meeting["samples"].append(copy.deepcopy(sample))
+            elif change == "date":
+                meeting["date"] = "2026-02-30"
+            else:
+                sample["bottle"]["ageYears"] = None
+            with self.assertRaises(ValueError):
+                validate(data)
+
+    def test_public_archive_omits_notes_and_arbitrary_fields(self):
+        data = fixture()
+        data["password"] = "not-a-real-credential"
+        data["members"][0]["secret"] = "private"
+        data["meetings"][0]["draft"] = True
+        clean = public_snapshot(data)
+        text = json.dumps(clean)
+        for omitted in ("not-a-real-credential", "private", "Pear and honey", '"draft"'):
+            self.assertNotIn(omitted, text)
+        self.assertEqual(clean["meetings"][0]["samples"][0]["bottle"]["profile"], {"Fruit": ["pear"], "Sweet": ["honey"]})
+        self.assertEqual(read_models(clean), read_models(data))
+
+
+if __name__ == "__main__":
+    unittest.main()

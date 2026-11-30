@@ -1,0 +1,49 @@
+name: Validate and deploy the meeting portal
+on:
+  push:
+    branches: [main]
+    paths: ["portal/**", "tests/portal-*.test.mjs", "tests/entities.test.mjs", "scripts/configure_worker.py", ".github/workflows/portal.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dram-ledger-portal
+  cancel-in-progress: false
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Install declared deployment tooling
+        working-directory: portal
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: npm ci
+      - name: Test the editor and database API
+        run: node --test tests/portal-*.test.mjs tests/entities.test.mjs
+      - name: Validate the Worker bundle without deploying
+        working-directory: portal
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: npm run check
+      - name: Configure the existing free D1 database
+        if: vars.PORTAL_ENABLED == 'true'
+        env:
+          PORTAL_D1_DATABASE_ID: ${{ vars.PORTAL_D1_DATABASE_ID }}
+        run: python scripts/configure_worker.py
+      - name: Apply schema and deploy to the configured free account
+        if: vars.PORTAL_ENABLED == 'true'
+        working-directory: portal
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx wrangler d1 migrations apply dram-ledger --remote
+          npm run deploy

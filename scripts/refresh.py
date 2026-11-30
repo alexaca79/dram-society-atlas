@@ -7,12 +7,15 @@ import json
 import math
 import os
 import re
+import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(ROOT))
 SHEET = "https://docs.google.com/spreadsheets/d/1NylWfaHPKyWlShZL-EkZbwJhJSW2wBkuvBN2q2wr0Ok"
 EXPORT = SHEET + "/export?format=csv&gid=0"
 OUTPUT = ROOT / "site" / "data" / "ledger.json"
@@ -98,6 +101,10 @@ def profile(notes: str, name: str) -> tuple[dict, str | None]:
 
 
 def build(text: str) -> dict:
+    from scripts.entities import Entities, PRODUCT_FIELDS, public_entities
+    from scripts.migrate import bottle as make_bottle
+
+    entities, products = Entities(), []
     reader = csv.reader(io.StringIO(text.lstrip("\ufeff"), newline=""), strict=True)
     header = [s.strip() for s in next(reader, [])]
     required = ("WHISKY", "DATE", "NOTES", "ORIGIN", "AVG", "STD DEV")
@@ -129,16 +136,37 @@ def build(text: str) -> dict:
         if url:
             item["source"] = url
             item["sourceKind"] = BACKFILL[name][0] if name not in EXPRESSIONS else "Producer"
+        product = entities.bottle(make_bottle(name, raw=fields), reidentify=True)
+        if not item["profile"] and product["name"] != name:
+            tags, url = profile(fields["NOTES"], product["name"])
+            item["profile"] = tags
+            if url:
+                item["source"] = url
+                item["sourceKind"] = BACKFILL[product["name"]][0] if product["name"] not in EXPRESSIONS else "Producer"
+        products.append(product)
+        item.update({field: product[field] for field in PRODUCT_FIELDS if field in product})
+        item.update(whiskyId=product["id"], sourceLabel=name, identityIssues=product["identityIssues"])
+        item["_product"] = product
         rows.append(item)
     if not rows or not any(r["avg"] is not None for r in rows) or not any(r["votes"] for r in rows):
         raise ValueError("No usable ratings in export; refusing to publish.")
-    donors = {r["name"]: r for r in sorted(rows, key=lambda x: x["date"])
-              if r["name"] in REPEAT_EXPRESSIONS and r["profile"] and "source" not in r}
+    donors = {r["sourceLabel"]: r for r in sorted(rows, key=lambda x: x["date"])
+              if r["sourceLabel"] in REPEAT_EXPRESSIONS and r["profile"] and "source" not in r}
     for r in rows:
-        if not r["profile"] and r["name"] in donors:
-            donor = donors[r["name"]]
+        if not r["profile"] and r["sourceLabel"] in donors:
+            donor = donors[r["sourceLabel"]]
             r.update(profile=donor["profile"], sourceKind="Other club tasting", sourceDate=donor["date"])
-    return {"schema": 1, "sheet": SHEET, "families": list(FAMILIES), "tastings": rows}
+    catalogs = entities.rows()
+    names = {collection: {row["id"]: row["name"] for row in values} for collection, values in catalogs.items()}
+    for row in rows:
+        product = row.pop("_product")
+        row["distillery"] = names["distilleries"].get(product.get("distilleryId"))
+        row["distilleries"] = [names["distilleries"][value] for value in product["distilleryIds"]]
+        row["brand"] = names["brands"].get(product["brandId"])
+        row["bottler"] = names["organizations"].get(product["bottlerId"], product.get("bottler", ""))
+        row["bottledFor"] = names["organizations"].get(product["bottledForId"])
+    return {"schema": 1, "sheet": SHEET, "families": list(FAMILIES), "tastings": rows,
+            "entities": public_entities(catalogs, products)}
 
 
 def save(data: dict, output: Path, allow_shrink: bool = False) -> bool:
@@ -162,9 +190,25 @@ def save(data: dict, output: Path, allow_shrink: bool = False) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="Local worksheet export for offline validation")
+    parser.add_argument("--archive", type=Path, help="Approved schema-2 snapshot (defaults to the migrated archive when present)")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--allow-shrink", action="store_true")
     args = parser.parse_args()
+    if args.csv and args.archive:
+        parser.error("Choose --csv or --archive, not both")
+    canonical = args.archive or (ROOT / "sources" / "archive.json" if not args.csv and (ROOT / "sources" / "archive.json").exists() else None)
+    if canonical:
+        sys.path.insert(0, str(ROOT))
+        from scripts.archive import read_models
+        from scripts.publish import build_snapshot
+        snapshot = json.loads(canonical.read_text(encoding="utf-8"))
+        if args.output == OUTPUT:
+            data = build_snapshot(snapshot, ROOT, args.allow_shrink)
+        else:
+            data = read_models(snapshot)[0]
+            save(data, args.output, args.allow_shrink)
+        print(f"Validated canonical archive: {len(data['tastings'])} tastings.")
+        return
     if args.csv:
         text = args.csv.read_text(encoding="utf-8-sig")
     else:

@@ -5,3 +5,7 @@ __pycache__/
 *.tmp
 .venv/
 .DS_Store
+node_modules/
+.wrangler/
+.dev.vars
+.env

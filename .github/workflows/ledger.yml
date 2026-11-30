@@ -5,6 +5,12 @@ on:
   schedule:
     - cron: "17 10 * * 1"
   workflow_dispatch:
+    inputs:
+      publication_id:
+        description: Approved portal publication ID (leave empty for latest)
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
 concurrency:
@@ -21,15 +27,27 @@ jobs:
       pages: read
     outputs:
       publish: ${{ steps.decide.outputs.publish }}
+      revision: ${{ steps.build.outputs.revision }}
+      snapshot_commit: ${{ steps.snapshot.outputs.commit }}
+    env:
+      LEDGER_DATA_SOURCE: ${{ vars.LEDGER_DATA_SOURCE || 'legacy' }}
+      PORTAL_URL: ${{ vars.PORTAL_URL }}
+      PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+      PUBLICATION_ID: ${{ inputs.publication_id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
       - name: Run importer and browser-analytics tests
         run: |
           python -m unittest discover -s tests
           node --test tests/*.test.mjs
+      - name: Fetch and validate approved source data
+        run: python scripts/publish.py build --source "$LEDGER_DATA_SOURCE" --publication-id "$PUBLICATION_ID" --save-input "$RUNNER_TEMP/approved.json"
       - name: Check public product feeds for matches to outstanding bottle labels
         if: github.event_name != 'push'
         id: catalogue
@@ -38,17 +56,24 @@ jobs:
       - name: Report unavailable optional feeds
         if: steps.catalogue.outcome == 'failure'
         run: echo "::warning::Product lookup unavailable. Retaining cached profiles and refreshing club ratings."
-      - name: Fetch and validate the worksheet
-        run: python scripts/refresh.py
+      - name: Build matching public read models with refreshed profiles
+        id: build
+        run: python scripts/publish.py build --source "$LEDGER_DATA_SOURCE" --publication-id "$PUBLICATION_ID" --input "$RUNNER_TEMP/approved.json"
       - name: Save only changed public aggregates
         run: |
-          if ! git diff --quiet -- site/data/ledger.json sources/catalogue.json; then
+          if [[ -n "$(git status --porcelain -- site/data/ledger.json site/data/members.json sources/archive.json sources/catalogue.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- site/data/ledger.json sources/catalogue.json
+            if [[ -f sources/archive.json ]]; then
+              git add -- sources/archive.json site/data/members.json
+            fi
             git commit -m "Refresh club tasting aggregates"
             git push origin HEAD:main
           fi
+      - name: Record the exact published snapshot commit
+        id: snapshot
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         id: pages
       - name: Decide whether a deployment is needed
@@ -68,7 +93,13 @@ jobs:
           echo "Deploy needed: $publish" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep browser modules, styles and data on the same release
         if: steps.decide.outputs.publish == 'true'
-        run: python scripts/stamp.py site "$(git rev-parse HEAD)"
+        env:
+          REVISION: ${{ steps.build.outputs.revision }}
+        run: |
+          if [[ "$LEDGER_DATA_SOURCE" == worker ]]; then
+            python scripts/publish.py check --revision "$REVISION"
+          fi
+          python scripts/stamp.py site "$(git rev-parse HEAD)" --portal-url "$PORTAL_URL"
       - name: Save the generated website to gh-pages
         if: steps.decide.outputs.publish == 'true'
         run: |
@@ -97,17 +128,51 @@ jobs:
         if: steps.decide.outputs.publish == 'true'
         with:
           path: site
+          retention-days: 1
   deploy:
     needs: refresh
     if: needs.refresh.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.refresh.outputs.snapshot_commit }}
+      - name: Reject a superseded publication before deploying
+        if: vars.LEDGER_DATA_SOURCE == 'worker'
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+          PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          REVISION: ${{ needs.refresh.outputs.revision }}
+        run: python scripts/publish.py check --revision "$REVISION"
       - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify live data and acknowledge the portal publication
+        if: needs.refresh.outputs.revision != '' && vars.LEDGER_DATA_SOURCE == 'worker'
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+          PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          REVISION: ${{ needs.refresh.outputs.revision }}
+          PAGE_URL: ${{ steps.publish.outputs.page_url }}
+        run: python scripts/publish.py status --revision "$REVISION" --state published --verify-url "$PAGE_URL" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+  report-failure:
+    needs: [refresh, deploy]
+    if: always() && inputs.publication_id != '' && (needs.refresh.result == 'failure' || needs.deploy.result == 'failure')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Preserve failed publication status for safe retry
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+          PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          PUBLICATION_ID: ${{ inputs.publication_id }}
+        run: python scripts/publish.py status --revision "$PUBLICATION_ID" --state failed --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

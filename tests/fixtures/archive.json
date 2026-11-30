@@ -1,0 +1,41 @@
+{
+  "schema": 2,
+  "revision": "fixture-publication",
+  "members": [
+    {"id": "member-a", "name": "Example A", "aliases": ["example a"]},
+    {"id": "member-b", "name": "Example B", "aliases": []}
+  ],
+  "distilleries": [
+    {"id": "distillery-example", "name": "Example Distillery", "aliases": []}
+  ],
+  "meetings": [
+    {
+      "id": "meeting-example",
+      "date": "2026-11-27",
+      "revision": 1,
+      "samples": [
+        {
+          "id": "sample-example",
+          "number": 1,
+          "bottle": {
+            "id": "bottle-example",
+            "name": "Example 12",
+            "distilleryId": "distillery-example",
+            "ageStatement": "years",
+            "ageYears": 12,
+            "abv": 46,
+            "origin": "Scotland",
+            "bottler": "",
+            "cask": "",
+            "notes": "Pear and honey"
+          },
+          "ratings": [
+            {"memberId": "member-a", "score": 0},
+            {"memberId": "member-b", "score": 90}
+          ],
+          "averagePolicy": "ballots"
+        }
+      ]
+    }
+  ]
+}

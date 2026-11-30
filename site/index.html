@@ -14,7 +14,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="shell mast">
     <a class="brand" href="#overview"><img src="./assets/club-crest.png" width="48" height="48" alt=""><span>Dram Society Canada<small>TORONTO &nbsp; / &nbsp; EST. 2011</small></span></a>
-    <nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#analytics">Whisky analytics</a><a href="#archive">Whisky archive</a><a href="#members">My favourites</a></nav>
+    <nav aria-label="Main"><a href="#overview" aria-current="page">Overview</a><a href="#analytics">Whisky analytics</a><a href="#archive">Whisky archive</a><a href="#members">My favourites</a><a id="portal-link" href="#" hidden>Steve portal</a></nav>
   </div></header>
   <main id="main" class="shell" tabindex="-1">
     <div id="status" role="status">Opening the tasting ledger…</div>
@@ -56,9 +56,9 @@
     <section id="members" hidden>
       <div class="page-head"><div class="eyebrow accent">03 &nbsp; / &nbsp; Member notebook</div><h1>My favourites<span>.</span></h1><p>Your top pours, the distilleries you rate most highly, and a flavour wheel built from your own favourites.</p></div>
       <div class="card member-input">
-        <div><h3>Find your tasting record</h3><p class="sub">Load the club’s public worksheet, then choose your column. The selection stays in this tab; it’s not a sign-in.</p></div>
+        <div><h3>Find your tasting record</h3><p class="sub">Load the club’s public member ratings, then choose your name. The selection stays in this tab; it’s not a sign-in.</p></div>
         <button id="load" class="primary">Load member list</button>
-        <label id="member-wrap" hidden>Member column<select id="member"><option value="">Choose your name</option></select></label>
+        <label id="member-wrap" hidden>Member<select id="member"><option value="">Choose your name</option></select></label>
         <p id="member-status" role="status"></p>
         <details id="offline"><summary>Use a downloaded CSV instead</summary><p>Download the <a id="csv-source" href="#">original CSV</a> and choose it here. It is read on this device, not uploaded.</p><label>Club CSV file<input type="file" id="csv-file" accept=".csv,text/csv"></label></details>
       </div>

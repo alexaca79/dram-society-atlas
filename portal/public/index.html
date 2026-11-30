@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Meeting desk · The Dram Ledger</title>
+  <link rel="stylesheet" href="/portal.css">
+  <script type="module" src="/portal.mjs"></script>
+</head>
+<body>
+  <header><a href="https://alexaca79.github.io/dram-society-atlas/">The Dram Ledger</a><span>Meeting desk</span><button id="logout" hidden>Sign out</button></header>
+  <main>
+    <h1>A good flight. No spreadsheets.</h1>
+    <p class="intro">Add the members, score the numbered pours, then reveal the bottles. Publish when you are ready.</p>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="login-panel" class="card">
+      <h2>Steve's portal</h2>
+      <form id="login-form"><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button></form>
+      <p class="muted">Your password is checked by the server, never stored on your phone.</p>
+    </section>
+    <section id="desk" hidden>
+      <div class="card meeting-picker">
+        <label>Resume a meeting<select id="meeting-picker"><option value="">Choose a meeting</option></select></label>
+        <form id="new-meeting"><label>New meeting date<input id="meeting-date" type="date" required></label><button>Create meeting</button></form>
+      </div>
+      <section id="editor" hidden>
+        <div class="editor-heading"><h2 id="meeting-title"></h2><button id="reload" class="secondary">Reload saved copy</button></div>
+        <div class="card">
+          <h3>1. Members</h3>
+          <form id="add-member"><label>Find an existing member or enter a new name<input id="member-name" list="member-options" autocomplete="off" placeholder="Start typing a name"></label><datalist id="member-options"></datalist><button>Add member</button></form>
+          <p class="muted">Existing names and reviewed spelling variants use the same member. New members need confirmation.</p>
+        </div>
+        <div class="card">
+          <div class="editor-heading"><h3>2. Scores</h3><button id="add-sample" class="secondary">Add sample</button></div>
+          <div id="sample-tabs" class="sample-tabs" role="group" aria-label="Select sample"></div>
+          <p id="scores-hint" class="muted">Scores are 0–100. Leave an empty box for a member who did not rate that pour. Zero is a real score.</p>
+          <div id="scores"></div>
+        </div>
+        <div class="card">
+          <h3 id="reveal-heading">3. Reveal the bottle</h3>
+          <div id="bottle-editor"></div>
+        </div>
+        <div class="publish-bar">
+          <div><strong id="save-status">Saved</strong><p id="publish-status" role="status"></p></div>
+          <button id="save" class="secondary">Save draft</button><button id="publish">Review &amp; publish</button>
+        </div>
+        <div id="job-actions" hidden><button id="check-job" class="secondary">Check publication</button><button id="retry-job" class="secondary" hidden>Retry publication</button><a href="https://alexaca79.github.io/dram-society-atlas/#overview" target="_blank" rel="noopener">Open the public ledger</a></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from scripts.refresh import build, distillery, profile, save, score, tasting_date
+from scripts.entities import PRODUCT_FIELDS
 
 
 def example(*rows):
@@ -30,7 +31,8 @@ class RefreshTests(unittest.TestCase):
                                ["", "8/28/2026", "", "", "#DIV/0!", "", "", ""],
                                ["PERSONAL AVERAGE", "", "", "", "", "", "55", "99"]))
         a, b = result["tastings"]
-        self.assertEqual(set(a), {"name", "date", "origin", "avg", "votes", "distillery", "profile"})
+        self.assertEqual(set(a), {"name", "date", "origin", "avg", "votes", "distillery", "profile",
+                                 "whiskyId", "sourceLabel", "identityIssues", "distilleries", "brand", "bottler", "bottledFor"} | set(PRODUCT_FIELDS))
         self.assertEqual((a["votes"], a["avg"], a["profile"]), (2, 47.5, {"Fruit": ["pear"], "Sweet": ["honey"]}))
         self.assertEqual((b["votes"], b["avg"], b["profile"]), (0, None, {}))
         self.assertNotIn("Sample A", json.dumps(result))

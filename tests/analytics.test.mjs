@@ -1,10 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {ballots, byYear, distilleryRanks, isoDate, matchSheet, profileCounts, scoreBins, scoreSummary, selection, splitCSV, suggestions, topQuarter} from '../site/analytics.mjs';
+import {ballots, byYear, distilleryRanks, isoDate, matchSheet, productSearchText, profileCounts, scoreBins, scoreSummary, selection, splitCSV, suggestions, topQuarter} from '../site/analytics.mjs';
 
 test('CSV preserves quoted punctuation, multiline notes and blank final cells',()=>{
   assert.deepEqual(splitCSV('\uFEFF"a,b","a""b\r\nc",\r\n'),[['a,b','a"b\r\nc','']]);
   assert.throws(()=>splitCSV('"dangling'));
+});
+test('clean display names retain original worksheet matching',()=>{
+  const tastings=[{name:'Ardbeg Wee Beastie',sourceLabel:'Arbeg Wee Beastie',date:'2026-07-25'}];
+  const sheet=matchSheet('WHISKY,DATE,STD DEV,First\nArbeg Wee Beastie,7/25/2026,,88',tastings);
+  assert.equal(sheet.newer,0);
+  assert.equal(ballots(sheet,0,tastings)[0].mine,88);
+});
+test('product search includes bottlers, brands, original labels and contributors',()=>{
+  const row={name:'Clean',sourceLabel:'Typo',brand:'Range',bottler:'Independent',bottledFor:'Club',distilleries:['One','Two']};
+  assert.equal(productSearchText(row),'clean typo one two range independent club');
 });
 test('mixed day/month conventions match the Python importer',()=>{
   assert.equal(isoDate('9/7/2020'),'2020-07-09');

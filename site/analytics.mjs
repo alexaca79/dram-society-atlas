@@ -28,6 +28,11 @@ export function isoDate(raw) {
   return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
 }
 
+export function productSearchText(row) {
+  return [row.name, row.sourceLabel, row.distillery, ...(row.distilleries || []),
+    row.brand, row.bottler, row.bottledFor].filter(Boolean).join(' ').toLowerCase();
+}
+
 export function matchSheet(text, tastings) {
   const [rawHeader, ...rows] = splitCSV(text);
   const header = (rawHeader || []).map(s => s.trim());
@@ -37,7 +42,7 @@ export function matchSheet(text, tastings) {
   if (members.includes('') || new Set(members).size !== members.length) throw new Error('Ambiguous member columns.');
   const keys = new Map();
   for (const [i, t] of tastings.entries()) {
-    const key = `${t.date}\0${t.name}`;
+    const key = `${t.date}\0${t.sourceLabel ?? t.name}`;
     if (!keys.has(key)) keys.set(key, []);
     keys.get(key).push(i);
   }
@@ -102,7 +107,7 @@ export function selection(records, field, f) {
       (f.band==='' || f.band==null || Math.min(9,Math.floor(r[field]/10))===Number(f.band)) &&
       r.votes>=f.votes && (!f.year || r.date.startsWith(f.year)) && (!f.origin || r.origin===f.origin) &&
       (!f.distillery || r.distillery===f.distillery) && (!f.family || Object.hasOwn(r.profile,f.family)) &&
-      (!f.query || `${r.name} ${r.distillery || ''}`.toLowerCase().includes(f.query.trim().toLowerCase())));
+      (!f.query || productSearchText(r).includes(f.query.trim().toLowerCase())));
   }
 
 export function scoreBins(records, field) {

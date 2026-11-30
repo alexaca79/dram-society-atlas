@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "sourceHashes": {
+    "legacy": "0f741435bbc33fde85be36e51f8d77440ded4f38e8fbc935922f32475d31c894",
+    "responses": "56a59cd268d1c65322bde73a749dc2e600204714b8cd925243f80b6d22c2cd0d"
+  },
+  "aliases": {"alex": "Alex C."},
+  "rolloverDates": ["2024-06-22", "2024-07-27", "2024-10-26", "2025-07-26"],
+  "sampleRows": {},
+  "responses": {},
+  "newSamples": [
+    {"date":"2026-09-25","number":1,"name":"Springbank 100 Proof 5 Year","distillery":"Springbank","ageYears":5},
+    {"date":"2026-09-25","number":2,"name":"Longrow 100 Proof","distillery":"Springbank"},
+    {"date":"2026-09-25","number":3,"name":"Teeling Wonders of Wood #4","distillery":"Teeling","cask":"Carpathian Oak"},
+    {"date":"2026-10-30","number":1,"name":"Glenallachie Sinteis - French Virgin Oak and Oloroso","distillery":"Glenallachie","cask":"French Virgin Oak and Oloroso"},
+    {"date":"2026-10-30","number":2,"name":"Glenallachie Sinteis - Scottish Virgin Oak and Oloroso","distillery":"Glenallachie","cask":"Scottish Virgin Oak and Oloroso"},
+    {"date":"2026-10-30","number":3,"name":"Glenallachie Sinteis - Chinquapin and PX","distillery":"Glenallachie","cask":"Chinquapin and PX"},
+    {"date":"2026-10-30","number":4,"name":"Yamazakura Asaka Sakura Cask","source":"https://dekanta.com/products/yamazakura-asaka-sakura-cask"},
+    {"date":"2026-11-27","number":1,"name":"Cadenhead Malt Festival Glenlossie 17 Year Bourbon Hogshead","distillery":"Glenlossie","ageYears":17,"bottler":"Cadenhead","cask":"Bourbon Hogshead"},
+    {"date":"2026-11-27","number":2,"name":"Ardbeg 10 Cask Strength","distillery":"Ardbeg","ageYears":10}
+  ]
+}
