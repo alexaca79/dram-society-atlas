@@ -6,6 +6,7 @@ export const bottlingTypes = ["unknown", "official", "independent", "private-lab
 export const productSignature = bottle => JSON.stringify(productFields.map(field => bottle[field] ?? null));
 export function catalogProduct(bottle) {
   const product = structuredClone(bottle);
+  delete product.manualFields;
   product.notes = "";
   if (!product.source && !product.sourceDate) {
     delete product.profile; delete product.sourceKind;
@@ -18,6 +19,6 @@ export function forkChangedProduct(bottle, catalog, uuid = () => crypto.randomUU
     bottle.id = `whisky-${uuid()}`;
     bottle.aliases = [];
     bottle.evidence = {};
-    for (const field of ["profile", "source", "sourceKind", "sourceDate"]) delete bottle[field];
+    for (const field of ["profile", "source", "sourceKind", "sourceDate", "flavourTags", "flavourSources", "fieldSources"]) delete bottle[field];
   }
 }

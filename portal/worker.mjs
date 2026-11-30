@@ -1,5 +1,6 @@
 import {HttpError, check, text, nameKey, meetingDate, validateMeeting, validateSnapshot, ballotSignature} from "./validation.mjs";
 import {catalogProduct} from "./public/entities.mjs";
+import {saveDraftResearch, researchStatus, runResearch, stripPrivate} from "./research.mjs";
 
 const encoder = new TextEncoder();
 const now = () => Math.floor(Date.now() / 1000);
@@ -98,8 +99,9 @@ async function dispatch(env, id) {
 }
 async function importArchive(env, data) {
   check(data.review?.approved === true && data.review?.unresolved === 0, "Historical review must be approved with zero unresolved items.");
-  validateSnapshot(data.snapshot);
-  const serialized = JSON.stringify(data.snapshot), hash = await digest(serialized);
+  const reviewed = stripPrivate(data.snapshot);
+  validateSnapshot(reviewed);
+  const serialized = JSON.stringify(reviewed), hash = await digest(serialized);
   const prior = await one(env, "SELECT value FROM settings WHERE key='import_hash'");
   if (prior) {
     check(prior.value === hash, "A different archive was already imported.", 409, "conflict");
@@ -107,7 +109,7 @@ async function importArchive(env, data) {
   }
   const occupied = await one(env, "SELECT (SELECT COUNT(*) FROM meetings)+(SELECT COUNT(*) FROM catalog)+(SELECT COUNT(*) FROM jobs) AS count");
   check(occupied.count === 0, "Import requires an empty database.", 409, "conflict");
-  const snapshot = {...data.snapshot, revision: `import-${hash}`};
+  const snapshot = {...reviewed, revision: `import-${hash}`};
   const statements = [query(env, "INSERT INTO settings(key,value) VALUES ('import_hash',?)", hash)];
   for (const [collection, kind] of [["members", "member"], ["distilleries", "distillery"], ["brands", "brand"], ["organizations", "organization"]]) {
     for (const item of snapshot[collection] ?? []) statements.push(query(env, "INSERT INTO catalog(kind,id,name_key,data) VALUES (?,?,?,?)", kind, item.id, nameKey(item.name), JSON.stringify(item)));
@@ -132,7 +134,7 @@ async function route(request, env, ctx) {
       const revision = url.searchParams.get("revision");
       const job = revision ? await getJob(env, revision) : await one(env, "SELECT * FROM jobs ORDER BY version DESC LIMIT 1");
       check(job, "No approved snapshot is available.", 404, "not_found");
-      return json(JSON.parse(job.snapshot));
+      return json(stripPrivate(JSON.parse(job.snapshot)));
     }
     const statusPath = path.match(/^\/api\/automation\/jobs\/([^/]+)\/status$/);
     if (statusPath && method === "POST") {
@@ -145,7 +147,7 @@ async function route(request, env, ctx) {
       if (data.snapshot) {
         validateSnapshot(data.snapshot);
         check(data.snapshot.revision === job.id && ballotSignature(data.snapshot) === ballotSignature(snapshot), "Enrichment changed historical identities or ballots.");
-        snapshot = data.snapshot;
+        snapshot = stripPrivate(data.snapshot);
       }
       const statements = [query(env, "UPDATE jobs SET status=?,error=?,run_url=?,snapshot=?,next_attempt=NULL WHERE id=? AND status!='published'",
         data.status, data.status === "failed" ? data.error || "Publication failed. See the workflow run." : null, data.runUrl || null, JSON.stringify(snapshot), job.id)];
@@ -198,7 +200,8 @@ async function route(request, env, ctx) {
         for (const rating of sample.ratings) frequencies.set(rating.memberId, (frequencies.get(rating.memberId) ?? 0) + 1);
       }
     }
-    return json({...result, members: result.members.map(member => ({...member, frequency: frequencies.get(member.id) ?? 0})), bottles: [...bottles.values()]});
+    return json({...result, members: result.members.map(member => ({...member, frequency: frequencies.get(member.id) ?? 0})), bottles: [...bottles.values()],
+      capabilities: {publishingConfigured: Boolean(env.GITHUB_TOKEN), researchConfigured: Boolean(env.AI && env.TAVILY_API_KEY)}});
   }
   const catalogKinds = {"/api/members": "member", "/api/distilleries": "distillery", "/api/brands": "brand", "/api/organizations": "organization"};
   if (Object.hasOwn(catalogKinds, path) && method === "POST") {
@@ -227,6 +230,12 @@ async function route(request, env, ctx) {
     await run(env, "INSERT INTO meetings(id,date,revision,data) VALUES (?,?,0,?)", meeting.id, meeting.date, JSON.stringify(meeting));
     return json(meeting, 201);
   }
+  const researchPath = path.match(/^\/api\/meetings\/([^/]+)\/research$/);
+  if (researchPath && method === "GET") {
+    const row = await one(env, "SELECT data FROM meetings WHERE id=?", researchPath[1]);
+    check(row, "Meeting not found.", 404, "not_found");
+    return json(await researchStatus(env, JSON.parse(row.data)));
+  }
   const meetingPath = path.match(/^\/api\/meetings\/([^/]+)(\/publish)?$/);
   if (meetingPath) {
     const id = meetingPath[1], row = await one(env, "SELECT * FROM meetings WHERE id=?", id);
@@ -235,12 +244,11 @@ async function route(request, env, ctx) {
     if (!meetingPath[2] && method === "PUT") {
       const data = await body(request);
       check(Number.isInteger(data.expectedRevision) && data.meeting?.id === id, "Invalid edit request.");
-      const meeting = {...data.meeting, revision: data.expectedRevision + 1};
-      validateMeeting(meeting, await catalog(env));
-      const changed = await run(env, "UPDATE meetings SET data=?,date=?,revision=? WHERE id=? AND revision=?",
-        JSON.stringify(meeting), meeting.date, meeting.revision, id, data.expectedRevision);
-      check(changed.meta.changes === 1, "This meeting changed elsewhere. Reload before saving.", 409, "revision_conflict");
-      return json(meeting);
+      const meeting = {...data.meeting, revision: data.expectedRevision + 1}, catalogs = await catalog(env);
+      validateMeeting(meeting, catalogs);
+      const saved = await saveDraftResearch(env, row, meeting, data.expectedRevision, catalogs);
+      ctx.waitUntil(runResearch(env, id));
+      return json(saved);
     }
     if (meetingPath[2] && method === "POST") {
       const data = await body(request); text(data.idempotencyKey, "publication key");
@@ -250,13 +258,13 @@ async function route(request, env, ctx) {
         return json(jobView(previous));
       }
       check(row.revision === data.expectedRevision, "Save the current meeting before publishing.", 409, "revision_conflict");
-      const meeting = JSON.parse(row.data), catalogs = await catalog(env);
+      const meeting = stripPrivate(JSON.parse(row.data)), catalogs = await catalog(env);
       validateMeeting(meeting, catalogs, true);
       check(meeting.samples.some(sample => sample.ratings.length > 0), "Enter at least one rating.");
       const others = (await all(env, "SELECT published_data FROM meetings WHERE published_data IS NOT NULL AND id!=?", id)).map(item => JSON.parse(item.published_data));
       const version = Number((await one(env, "SELECT value FROM settings WHERE key='publication_version'")).value);
       const jobId = crypto.randomUUID();
-      const snapshot = {schema: 2, revision: jobId, ...catalogs, meetings: [...others, meeting]};
+      const snapshot = stripPrivate({schema: 2, revision: jobId, ...catalogs, meetings: [...others, meeting]});
       const used = new Set(snapshot.meetings.flatMap(item => [...(item.attendeeIds ?? []), ...item.samples.flatMap(sample => sample.ratings.map(rating => rating.memberId))]));
       snapshot.members = snapshot.members.filter(member => used.has(member.id));
       validateSnapshot(snapshot);
@@ -298,6 +306,7 @@ export default {
     }
   },
   async scheduled(_event, env, ctx) {
+    ctx.waitUntil(runResearch(env));
     for (const job of await all(env, "SELECT id FROM jobs WHERE status IN ('queued','failed') AND next_attempt<=? AND attempts<5 ORDER BY version LIMIT 3", now())) {
       await run(env, "UPDATE jobs SET status='queued' WHERE id=? AND status='failed'", job.id);
       ctx.waitUntil(dispatch(env, job.id));

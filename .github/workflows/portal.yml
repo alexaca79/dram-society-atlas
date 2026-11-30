@@ -2,7 +2,7 @@ name: Validate and deploy the meeting portal
 on:
   push:
     branches: [main]
-    paths: ["portal/**", "tests/portal-*.test.mjs", "tests/entities.test.mjs", "scripts/configure_worker.py", ".github/workflows/portal.yml"]
+    paths: ["portal/**", "tests/portal-*.test.mjs", "tests/portal-browser.e2e.mjs", "tests/entities.test.mjs", "scripts/configure_worker.py", ".github/workflows/portal.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +25,11 @@ jobs:
         run: npm ci
       - name: Test the editor and database API
         run: node --test tests/portal-*.test.mjs tests/entities.test.mjs
+      - name: Install the declared browser test runtime
+        working-directory: portal
+        run: npx playwright install --with-deps chromium
+      - name: Test Steve's complete editor flow on mobile and desktop
+        run: node tests/portal-browser.e2e.mjs
       - name: Validate the Worker bundle without deploying
         working-directory: portal
         env:

@@ -1,0 +1,32 @@
+{
+  "revision": "migration-9f623d48f4dac516758c",
+  "july": "alex",
+  "meetings": {
+    "2023-03-03": "published",
+    "2023-03-31": "published",
+    "2023-07-28": "published",
+    "2023-08-24": "published",
+    "2023-09-22": "published",
+    "2023-11-24": "published",
+    "2023-12-15": "published",
+    "2024-01-26": "published",
+    "2024-03-22": "published",
+    "2024-04-26": "published",
+    "2024-05-31": "published",
+    "2024-06-21": "published",
+    "2024-07-26": "published",
+    "2024-08-23": "published",
+    "2024-09-20": "published",
+    "2024-10-25": "published",
+    "2024-12-20": "published",
+    "2025-03-28": "published",
+    "2025-07-25": "published",
+    "2026-05-29": "published",
+    "2026-07-25": "published"
+  },
+  "identities": {},
+  "sample": {},
+  "additions": "add",
+  "pending": 0,
+  "manualFollowUp": []
+}

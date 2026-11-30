@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-11-30",
+  "reviewedRevision": "migration-9f623d48f4dac516758c",
+  "reviewedUnresolved": 113,
+  "revision": "migration-42aed7d25d239f6e7bf0",
+  "snapshotSha256": "d863aebe0d8366a62d04e0c0a8db3a2491db2ad0c0692e7c332d75b032ef8993",
+  "reportSha256": "e94fd1b8c90dda8c65fede0749f5e93897a9b3d9a23dd849345b8769b0599f74",
+  "pairSha256": "aea4241870160dfcc340a7a7d7a32ed299cda84e40fc9928f56115b1072e5c51",
+  "pairEncoding": "SHA-256 of scripts.archive.dumps(snapshot) UTF-8 bytes followed by scripts.archive.dumps(report) UTF-8 bytes; each includes one LF.",
+  "counts": {
+    "sourceResponses": 1495,
+    "legacyBallots": 3907,
+    "acceptedBallots": 4057,
+    "tastings": 408
+  },
+  "inputSha256": {
+    "review-answers.json": "acc2e4ec88e0c279de8446998db33e77ef3aa168bdc6162b93047c73894af231",
+    "reconciliation.json": "24c7b5f5e2231ebfa4319b2fbdae61181e924db874d3ce7e265af283877c3755",
+    "sources/legacy.csv": "0f741435bbc33fde85be36e51f8d77440ded4f38e8fbc935922f32475d31c894",
+    "sources/responses.csv": "56a59cd268d1c65322bde73a749dc2e600204714b8cd925243f80b6d22c2cd0d",
+    "sources/reconciliation-before-review.json": "38a15d1a2471001aaa6a54e4674d6e70d55691d599046fcbc4f9494da84b873d",
+    "sources/reviewed-context.json": "0124fc5cde0a10de7f6fbc2860f23ac1689f60b8dd18e42963481d3d2d8c36bb"
+  },
+  "authority": "Owner review-answers.json: July Alex C.; all 21 meetings published; blank identities and unmatched pour omitted; additions add; pending 0. Exact source data retained."
+}

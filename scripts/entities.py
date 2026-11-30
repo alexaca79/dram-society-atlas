@@ -239,6 +239,11 @@ def entity_report(snapshot):
     } for meeting in snapshot["meetings"] for sample in meeting["samples"] for bottle in [sample["bottle"]]]
 
 
+def public_evidence(evidence):
+    return {field: {key: copy.deepcopy(item[key]) for key in ("value", "kind", "source") if key in item}
+            for field, item in evidence.items()}
+
+
 def public_entities(catalogs, bottles):
     result = {}
     for collection in ("distilleries", "brands", "organizations"):
@@ -247,6 +252,8 @@ def public_entities(catalogs, bottles):
     products = {}
     for bottle in bottles:
         product = {key: copy.deepcopy(bottle[key]) for key in ("id", *PRODUCT_FIELDS, "aliases", "evidence", "identityIssues") if key in bottle}
+        if "evidence" in product:
+            product["evidence"] = public_evidence(product["evidence"])
         previous = products.get(bottle["id"])
         if previous:
             if any(previous.get(field) != product.get(field) for field in PRODUCT_FIELDS):

@@ -19,6 +19,7 @@ function database() {
   const db = new DatabaseSync(":memory:");
   db.exec(readFileSync(new URL("../portal/migrations/0001_portal.sql", import.meta.url), "utf8"));
   db.exec(readFileSync(new URL("../portal/migrations/0002_entities.sql", import.meta.url), "utf8"));
+  db.exec(readFileSync(new URL("../portal/migrations/0003_research.sql", import.meta.url), "utf8"));
   const prepare = (sql, params = []) => ({
     bind: (...args) => prepare(sql, args),
     first: async () => db.prepare(sql).get(...params) ?? null,

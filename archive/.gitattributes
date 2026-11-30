@@ -1,0 +1,5 @@
+# Frozen exports retain original CRLFs and embedded newlines; generated files use LF.
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# CSV text fields intentionally retain original whitespace, including multiline notes.
+*.csv -whitespace
+*.zip binary

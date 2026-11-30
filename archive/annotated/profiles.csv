@@ -1,0 +1,409 @@
+sample_id,whisky_id,status,method,has_source_notes,descriptor_count,source_kind,source_url,source_date,donor_sample_id,cache_section,cache_key,missing_reason
+sample-0079011001827e8c0591,whisky-c3927ebd0e529b316cf9,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-02236d30eb1c416187ae,whisky-41a6756d77705b76bb79,covered,source-notes-vocabulary,1,15,Club source notes,,,,,,
+sample-027328a1f22fee497a15,whisky-240d29bded061712a0cb,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-042c73bb0eaa20a58783,whisky-79b17b37bc5216899015,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-0572dd29885b3de91d01,whisky-79853eaf1f1f249613b3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-05e07353ec2e9fafc279,whisky-60ce71ed920dcbdb01f7,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-06f6f22d7759019532f8,whisky-aa862261975f3893d575,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-07004c9322254a74f187,whisky-df0e65b6615b03df6792,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-0720366aae7fcca47e1d,whisky-d0de3ac01391f2fbdb8c,covered,reviewed-expression-cache,0,7,Producer,https://www.ardbeg.com/en-int/products/ardbeg-an-oa,,,historical,Ardbeg An Oa,
+sample-07b0973d73bc0f028051,whisky-88d8fea9ba5a083d9cc6,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-09489d2aa0d0a7a3af60,whisky-8032a52ab5c38a6562a6,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-0a6a3b5e441e458a0efa,whisky-b00e7c82fae20590555b,covered,reviewed-expression-cache,0,4,Producer,https://theglenallachie.com/whisky/glenallachie-25-year-old/,,,expressions,GlenAllachie 25,
+sample-0ba6b30acd36679e5893,whisky-a153efedebe0136c3a82,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-0d0b9831b8e9ad10afd6,whisky-daf14dbb0b504fb776eb,covered,source-notes-vocabulary,1,13,Club source notes,,,,,,
+sample-0d29c0f56e3ff1cc2026,whisky-9878460f1ae434fa7e24,covered,reviewed-expression-cache,0,7,Retailer,https://craftcellars.ca/products/bunnahabhain-feis-ile-2023-canasta-cask-51-2-abv,,,historical,Bunnahabhain Feis Ile 2023 Canasta Cask,
+sample-100547a4e64c015bb2c7,whisky-9bd01f6605a7d8a3d8a6,covered,source-notes-vocabulary,1,14,Club source notes,,,,,,
+sample-1027bab48b6b97a56a2d,whisky-dd40be120ed0a4aca08a,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-112f575a826013288119,whisky-9764bce9f861e00befe1,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/writers-tears-japanese-mizunara-cask-55-abv,,,historical,Writer's Tears Mizunara,
+sample-115098f922a76d4b36f1,whisky-7ddb1b16c8e4674071fc,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1293483c0f5ffa109623,whisky-fadafd73e7e03089fa57,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-133ef73b3ed809dc9839,whisky-0f047af409bc6c389eaa,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-136eb6a86fa6f0a49de6,whisky-32042bd02df2d547984b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-147c1833bd33daef660f,whisky-a82d395b46ce24d75280,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-14894682d7b51931d6e6,whisky-29bfe2dd2b0f150a96c3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-15290dc36310e9b0442b,whisky-f4d718a26a273ef33029,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-162490f4b6a7e1532805,whisky-1113b6794ba223770b79,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-16394734087c16983fd6,whisky-1c5e782a72c5a5c31a1b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-16447b261fb2001bb2b3,whisky-2c5dade630a6a4d9552a,covered,reviewed-expression-cache,0,7,Producer,https://www.harrisdistillery.com/pages/the-hearach-core,,,historical,Isle of Harris The Hearach,
+sample-164db01ef366d8fc22e7,whisky-769831e124170d4fca74,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1671b4380be096d875fb,whisky-7482a0d7dcc400de2445,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-176543b8ff7a54dc7c64,whisky-f2c664e1b2ad38d5742d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-17cc80672c375317fb30,whisky-e866f3ea52b9d8eb9c52,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-17d8cdfbdae9cae6fc69,whisky-dd537abf209308acb8da,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1913da1f487c147855c3,whisky-707d0f283e5aaf14a0e8,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-198de054849b8857172f,whisky-77a02fd9d1f524e0eb74,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1a1d4e8ad30a92c30c31,whisky-0f6f25785609b12d3895,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-1acffde6c04b3fab1d29,whisky-dcd9047f2b422713dcfc,covered,reviewed-expression-cache,0,5,Producer,https://www.highlandparkwhisky.com/valfather,,,expressions,Highland Park Valfather,
+sample-1c297f56aeae0847e56e,whisky-ec6d8c575573c0a34328,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-1d03be4b9fcff32a164d,whisky-8e21d78c2e54caa37e89,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1d1510b8e3b0a4b19780,whisky-9aae11076b609af50e4f,covered,reviewed-expression-cache,0,2,Producer,https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process,,,historical,Dewar’s 32 year px,
+sample-1d23ae9bf9728ae6bf74,whisky-9949919a9e09d016d699,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-1e718ac5720cd5ec3d7d,whisky-5030a05634eed5450d3e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-201f8db9b5da802488d5,whisky-8391cde1a3468d676811,covered,reviewed-expression-cache,0,7,Retailer,https://www.abbeywhisky.com/products/glenallachie-future-edition-billy-walker-50th-anniversary,,,historical,Glen Allachie 50th anniversary future edition,
+sample-207e917d8b3da741cf52,whisky-2b20ee976e4b26992019,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-219277c858a178f4c1f8,whisky-98d598c14f5381650681,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-21b6a7c72fed60a73ad9,whisky-1fb914a0bdbe4461d9d2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-226728e68cd963bf55cb,whisky-85b663a02a0b188f7ed9,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-23ff9fbbc713a2ffe21f,whisky-ccad9d0741d0908f8991,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-242f9cdcde58bc8abd7d,whisky-cb893fcb8dd5374de7bf,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/blue-spot-irish-whiskey-58-9-abv,,,historical,Blue Spot,
+sample-2491103c20bd85073229,whisky-825ac024a44f7c0628de,covered,reviewed-expression-cache,0,6,Independent review,https://maltspedia.com/whiskies/glenfiddich-project-xx/,,,historical,Glenfiddich Project XX Experimental Series,
+sample-2685cd159d441e8bf2c3,whisky-6ded96c772b2810cee33,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-277d478ff01674dd39c1,whisky-0006b9f150d4a6ccb003,covered,reviewed-expression-cache,0,7,Producer,https://www.laphroaig.com/whiskies/laphroaig-select-single-malt-scotch-whisky,,,historical,Laphroaig Select,
+sample-282ad0ea02d7b2f81d36,whisky-8441f05873e653adf245,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-2884869b0e7cd2c7362e,whisky-d1390578d0bf4d548e7a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2900e33cb54c39565fdd,whisky-3b49faffb3cd079a00b7,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-293016e4d375c2d23582,whisky-0a2dec9210a7221e4beb,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-295247cef4403135118e,whisky-ebd5871844efed12fbba,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-29abc54ceee9c8d8098a,whisky-92dfeef576f0a87cca1d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2b5fe489123226a55d77,whisky-8ce20cf09db70bd0d1d0,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2bfcdfb32b0e9ecbb9aa,whisky-78d671c37576218f8205,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-2d34662d747335ea383e,whisky-3560a832e80994bb9fd3,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-2dcbf5d6483fd3935f17,whisky-0acbe4f19354848f50f1,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2e5a9b50f6cd7dec57cd,whisky-97f6f71d395605cefd2c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2e74fa8e957b5a31b2e5,whisky-2a685e134619fa308a51,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2e9e705f65d4c91e7d1c,whisky-498a00c6cb625270a77b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2ed270a5e4efcb3e6756,whisky-aee0134f87f4a11c01cb,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-2efd021d7ad1e698ca13,whisky-b924ba79e82c91f91c4e,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-31cc8d806fad61029ff4,whisky-28b644498d347d6ed085,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3254e53fbc64cac38ce9,whisky-2b2ccc823b0952b1c333,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-32577baaa0efadd26ac2,whisky-c018ce82c503b396adef,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3320b75d6fc64b7e806e,whisky-d8d18a77b0ea7871b4a8,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-333e29ea11f4f6200e14,whisky-9cfa95976fb7f2ab6078,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-3413d571883239a3873b,whisky-7bcf40b8b8b8b46027ca,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/still-austin-cask-strength-bourbon-59-abv,,,historical,Still Austin cask strength bourbon,
+sample-3434dd301bf918054bb9,whisky-94f8c7045266f18cdebd,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-348ebbf56283fac49012,whisky-0d8582567158c3f80492,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-34b0dece4e2d7bec583c,whisky-83e7cfab389bc02c0ca6,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-3538d286535608035246,whisky-42a6c3e8f91a91d1830b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-35ef1100f18cae5c3cc1,whisky-baf143fc6cf92c805508,covered,source-notes-vocabulary,1,1,Club source notes,,,,,,
+sample-36e6a70c9049e3fa3ded,whisky-91b5ac22073d2c3194b3,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-37073797636517551194,whisky-84ee6351e36fc0058392,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/laphroaig-cairdeas-2025,,,historical,Laphroaig Cardeas Lore Cask Strength,
+sample-37441f5776a3d9ed599c,whisky-5ed3c4166b6b24a70f7a,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-37a5fba909d21c528959,whisky-ceec5324659ab2f955fa,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-37ef08fb8fefc17842d1,whisky-9a4a35708f07fe567993,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-37f91b6930e2afc36602,whisky-5f4cc7a11c01c0df9e4e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-384780f4327a4f312042,whisky-5dae0f9a6eb8c1f66e27,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-38adccf4a7551fdd8f69,whisky-9f3fb4a05405def17180,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-3a95bf5038f186a43701,whisky-d60876c98a8f72e968cc,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-3ae09ecb942b1f123aec,whisky-4df0c0366dcaa142b747,covered,source-notes-vocabulary,1,3,Club source notes,,,,,,
+sample-3b45bd6b97887e2cf027,whisky-8b143f9407da17b4e4a3,covered,reviewed-expression-cache,0,4,Producer,https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process,,,historical,Dewar’s 27 year Palo Cortado,
+sample-3b4f85458364d7fadb04,whisky-0134e9e3f63393c42b53,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-3b88a05fe9360bb20f95,whisky-254d59afab45eb02b452,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3bb94c4b8c4635a556e1,whisky-d8fead56537007998837,covered,reviewed-expression-cache,0,3,Retailer,https://craftcellars.ca/products/glen-grant-12-year-old-scotch-whisky-43-abv,,,historical,Glen Grant 12,
+sample-3c362fb6ae50fe6699b3,whisky-4ca1958e7d42fb992795,covered,reviewed-expression-cache,0,6,Retailer,https://www.masterofmalt.com/whiskies/laphroaig/laphroaig-cairdeas-fino-cask-finish-feis-ile-2018-whisky/,,,historical,Laphroaig Cardeas Fino Cask Finish,
+sample-3d7098a8094a6ce77684,whisky-7bcbc8e0afe605d00b61,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3deba3bc0372f1883597,whisky-26ee965862f924e1013c,covered,source-notes-vocabulary,1,3,Club source notes,,,,,,
+sample-3e8644c7d6e2a7ab73b8,whisky-1434681ea3be36cfd341,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3e8c2534cb1ff13a10f6,whisky-3ac3598e008eb53e7493,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3ed829171e592bba2d3e,whisky-767844a19e271b9b2630,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3ef7ad9c2a77b7190a3d,whisky-a66db14e90f1dc3d901a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-3f7225c8c6d524784310,whisky-29b188c24f121e07a55e,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-40179ad2b511ad55978f,whisky-862fb90739cec81de33c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-401f8d297ff6dc53945b,whisky-25b04a60109a8f34e33d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-410642340e06879d5603,whisky-10398cbda9b86dc0ce6f,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-410dc01a15a10fee1177,whisky-a54b0615d9cac9582059,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-41a6c2e56979a7ff2e42,whisky-5ef0ec39f2817425113b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-41b9c3c400aa9bf9d32b,whisky-6d1ef1c06c7840c4b947,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-4398ef46a2ba94dbb471,whisky-538c93f6e416440e4435,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-43efbb4083e8f346c470,whisky-6700f8e81d9ecf8139c7,covered,reviewed-expression-cache,0,1,Retailer,https://craftcellars.ca/products/johnnie-walker-blue-label-750ml,,,historical,Johnnie Walker Blue,
+sample-441b2a133d8c783d4dce,whisky-e81a292adeb2b8f6648f,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-458fe2dc0c1e689a2dfe,whisky-9abffc92757673ebbc19,covered,reviewed-expression-cache,0,6,Producer,https://www.laphroaig.com/whiskies/laphroaig-lore-single-malt-scotch-whisky,,,historical,Laphroaig Lore,
+sample-45b4c606ad28f9906c96,whisky-87b507eb718745d6db60,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-460f3e0e8280d61302d1,whisky-a929a579ba6e85e92bd7,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-461c95c4f7e35bd8cbcb,whisky-ce3c6c7af1e5f267f8bc,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-46bf7a1fd0ca01b4b380,whisky-288128e389c146b71864,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-46d16403414a106c16e1,whisky-98f5468ec41e77502ec7,covered,reviewed-expression-cache,0,8,Producer,https://www.kilchomandistillery.com/our-whisky/machir-bay/,,,historical,Kilchoman Machir Bay,
+sample-46fbe6c645941b6041f7,whisky-b5e736a81c353da8dad2,covered,reviewed-expression-cache,0,3,Retailer,https://craftcellars.ca/products/johnnie-walker-black-label-750ml,,,historical,Johnnie Walker Black,
+sample-47f6e7f8005ac03e9c8d,whisky-69abfe9f7573f4c769d7,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-4842f1f19cc45cef29c2,whisky-9f8fa39c2484439eb457,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-497965aced9d7b07c76f,whisky-2db0a3b4e44ece02af3d,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-49ae74c578b6de699688,whisky-613c05b96c52216c5061,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-4bd69913691059fbe37b,whisky-38ec90a1688f74c3cbcf,covered,reviewed-expression-cache,0,3,Retailer,https://craftcellars.ca/products/two-brewers-yukon-single-malt-release-41-43-abv,,,historical,Two Brewers Release 41 PX finish,
+sample-4c78ffbcd7ac59609a20,whisky-70f8a26c6decb9d0e2c5,covered,reviewed-expression-cache,0,4,Retailer,https://craftcellars.ca/products/glenmorangie-a-tale-of-the-forest-46-abv,,,historical,Glnemorangie A tale of the Forest,
+sample-4c7f52df656d7b102956,whisky-d47a2eed0aa913c45026,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-4d65903197275b7ca01f,whisky-2c661da86c183cd1ad39,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-4de31e396375b886f1ee,whisky-41592e49781b66a0edb5,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-4e60783f517f527cd06e,whisky-efd897ae032c8a13625e,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-4eeb0ca1f71ff872bfd1,whisky-78510198136aff89f6df,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-4f24f653af8b2a34898c,whisky-c259a1847eca42fabad3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-4fb0046abe2812a984fe,whisky-f6b4d83521a3416864b5,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-4fe40bf9d08e08ed7696,whisky-df14f8dd0817211f46c0,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-505131f1d1b52f78186a,whisky-3061077cad7c803e230f,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-50941616fe35c0fcb8d9,whisky-8594a149c4afdff4f632,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-51481045cf8390f7f47f,whisky-17bc9c17b8083f6f87f8,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-517d8da24f183da723bc,whisky-9b67b5c494e8395c61eb,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-53e228e84a27c9eda6fc,whisky-1e1e419b78f01f389ad1,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-54698a02edde305be55e,whisky-33e466b20907cf9aa756,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-5498fdd0413ea009dcf0,whisky-47a178c8e4e60f2873bd,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-553543bcd95bcb57c51c,whisky-a53d9c00b73435949e00,covered,reviewed-expression-cache,0,4,Producer,https://pokenowhisky.com/product/pokeno-origin/,,,expressions,Pokeno Origin,
+sample-557321f69e3266571a9e,whisky-4cfdcb99fcaf982f3e06,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-56383ea6de25ae09f3d4,whisky-10c01a57229802c0a437,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-563ef701852d7dad69a6,whisky-594ff242a9ca29713123,covered,same-expression-club-notes,0,8,Other club tasting,,2016-11-24,sample-a4f7542ced1688cd3a44,,,
+sample-565780ec42a4e2aa7898,whisky-7466ef50706a685668ad,covered,reviewed-expression-cache,0,7,Retailer,https://craftcellars.ca/products/laphroaig-cairdeas-2023-52-3-abv,,,historical,Laphroaig Cairdeas white port and madeiras cask,
+sample-567eafca2b1fe6fd4ff8,whisky-d54d11632464acdf3004,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-57b8270fec434f32a09f,whisky-f62da92aee469b7c95a4,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5899cdf7d692200b9c50,whisky-1e83f0aac1fdd4d3e3e4,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-5904f8ae8b0fd3f7e5a3,whisky-0d5569b667ae800234b9,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-5989bb6119ff506b3051,whisky-3b511310b412a0b3df5b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-59be7b3d82894af04df0,whisky-e599e7d213beb725d9ea,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5b0b56ec6ac3d6a40ced,whisky-f1a5616fef062227d8b3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5b78e13879a735941607,whisky-b07c87161877dbe79a3a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5bab590c954a43b89c67,whisky-8b1b6877fd4e76807e72,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5cb8c7f311d4f386f3bd,whisky-612b2ed088d6b4eeda32,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5d4233410cb27fb9dff9,whisky-c20d3581398c2028eb84,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5df30c860b00a5859fc2,whisky-6d92782370636afeb743,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-5ea549183c4bc80a8eb7,whisky-2945bc32625842b4d4ee,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-5efb7f254c53dcd07a45,whisky-6f99a70f98b5a5ee2487,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-5fd5ba82272f73c2f354,whisky-3c6becf46f414e4411ab,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-607286228b5a83449627,whisky-0d52c6d98f0bbf541203,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-60f8fffdb927e3b642cf,whisky-6edc4b4fce92f6aba8ba,covered,source-notes-vocabulary,1,14,Club source notes,,,,,,
+sample-62402393cf8007ec087c,whisky-d7b9d6f03f5e8cd65c23,covered,reviewed-expression-cache,0,6,Producer,https://www.twobrewerswhisky.com/bottles/release-37,,,historical,Two Brewers Release 37,
+sample-62478185be1698d6bd2c,whisky-8cfeb30a60b2d2a1c13e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6288658161ef64bc1501,whisky-2d7c1be8b73083ee4780,covered,reviewed-expression-cache,0,7,Producer,https://www.buffalotracedistillery.com/our-brands/van-winkle/old-rip-van-winkle-10-year/,,,historical,Old Rip Van Winkle 10 yr,
+sample-631e4b477d4e872cc806,whisky-37235c3e82b965c29d45,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-636c1a21d2d9282b47c5,whisky-29e4e7cc602e56de7768,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-63717c181f3c7ab77c9e,whisky-306f0b214901c015e6f5,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-63780870d735cdb11dd5,whisky-b9c2e3e1814c9036b212,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-64934df296cb74b5dc86,whisky-46e8108c69ef9ee3a7f0,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-657e5aaca6d3598c189f,whisky-1cf14c63921973b6c854,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-65a9eab7b5adf9d7df53,whisky-7957da5e062e97720297,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-65f141e76bbce9c8722b,whisky-c5bbc23ea62c2c50122c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-66a3954d085dafef7af9,whisky-4c4453c035a42cd23e9f,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6751dfc4f0973933d32b,whisky-9cd54be1d9188079d66d,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-6a3a4d8d62a1222b6783,whisky-c0b6b31061b92f75971f,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-6a93604ad81c5977ccd6,whisky-c9f4bbe8ce78179da0e8,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6a9a44ebeb44f9b21d8a,whisky-3957553c03bd725bc1fd,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6b1fe8fe82612af52646,whisky-0f047af409bc6c389eaa,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6b8c18b7807f7d22413b,whisky-d2cadd150ceb9201e52f,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6bddab62b7342529e85b,whisky-2cad186ffd34c4e44f2a,covered,reviewed-expression-cache,0,6,Retailer,https://www.abbeywhisky.com/products/glendronach-parliament-21-year-old,,,historical,Glendronach 21 Parliament,
+sample-6be1195255e2b7df1702,whisky-180c0df868a9e99887a2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6d1a195bd87dbec598bf,whisky-cb8f7fb8c15f57545902,covered,source-notes-vocabulary,1,15,Club source notes,,,,,,
+sample-6d7f735c3d165005a283,whisky-a258bd04d1bf69ac1024,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6da8d9d8fbce3ee6b754,whisky-141464164ad667cc1d57,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6e1b558c669795bff791,whisky-b02630af69b84c73644c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-6eda646669750c4c51b0,whisky-26b3e2565d2b9a158b1d,covered,source-notes-vocabulary,1,15,Club source notes,,,,,,
+sample-6f6a84842641e4ddeefc,whisky-8866c2d900af3dd56cfa,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-702633bc6030d4cfd7d3,whisky-4a59c642c0e9f056d19c,covered,reviewed-expression-cache,0,1,Retailer,https://craftcellars.ca/products/ardbeg-wee-beastie-47-4-abv,,,historical,Arbeg Wee Beastie,
+sample-704a6baf26c70b2786b1,whisky-3b63ad78a5d05aeffa5f,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-71088e1747005535b98d,whisky-be460e0b804a743c0bd5,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/glen-scotia-15-year-old-46-abv,,,historical,Glen Scotia 15,
+sample-71c690ff14c57c42b64f,whisky-43bfdeffa334742ee961,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-727d911a44dac5d88971,whisky-c19581e412b03061e00a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-72c405bd108ab97970d8,whisky-b90155ff2d6ab724753c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-73b3a54b3ab587992376,whisky-a3d15754efa82658be8b,covered,reviewed-expression-cache,0,5,Producer,https://www.arranwhisky.com/signature-series,,,historical,Arran Signature Series Edition 3 Duero Discovery,
+sample-753cf03f815ed8054bdf,whisky-11cb8ef895603ba2395a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-756601160cc40f06ceec,whisky-973eaad93b7263a386c6,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-7601678f2788c9e10edb,whisky-f6afae579a2ab1b2e367,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-76360fa54dbce01aa6d7,whisky-ba15a928e53e77ad4c2c,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-765b2c41a952d24d3ccb,whisky-4e41cd0c04d083d8de44,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-771ee98c55a224909f9a,whisky-d922347b584979794239,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-7801169ed4b78c494564,whisky-b61c5192bdd6d5530fc0,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-78c3679970b96b4801f8,whisky-17ccb8d307306dfc4291,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-78fb902b32ec630a800b,whisky-63d35c2e4d6abd546510,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-799fba39460a5cf642b4,whisky-2db2fc9260238f2abe78,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-79a736f657b9d23f3708,whisky-a8c4b20089005841c9b3,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-79b8e2ad2a051af97b31,whisky-c3340a08319b81f82ecc,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-7aa6fa1175da29ff5b9b,whisky-ce6c5e305fe48e5db165,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-7ab988027f228c5c1164,whisky-b287ad0a9b00f939b648,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-7b54029e4bb29146b6a6,whisky-dd747ecabcbbec0054d4,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-7bd5db77f7295d9e41ee,whisky-ee2c607dc74667efbb1a,covered,reviewed-expression-cache,0,8,Retailer,https://www.abbeywhisky.com/products/port-charlotte-olc-01-2010-aw02934,,,historical,Bruichladdich OLC:01,
+sample-7c439fe2f5d9348af7d2,whisky-ee06f5257f2cf993bc2a,covered,reviewed-expression-cache,0,5,Retailer,https://www.abbeywhisky.com/products/glendronach-12-year-old-original,,,historical,Glendronach 12 Original,
+sample-7d6ebe1ba2c20bd51cfa,whisky-67ff207433de5bbcfa57,covered,reviewed-expression-cache,0,3,Independent review,https://fosm.de/tasting-glenfiddich-winter-storm-experimental-series-3/,,,historical,Glenfiddich Winter Storm,
+sample-7db766810423cd67d743,whisky-ccc8dc774fd5ed77139e,covered,reviewed-expression-cache,0,5,Producer,https://www.malts.com/en-us/products/lagavulin-16-year-old-single-malt-scotch-whisky-750ml,,,historical,Lagavulin 16,
+sample-7e13871ad9354ba59c1d,whisky-3f779c8b543ae6c25cfd,covered,reviewed-expression-cache,0,6,Retailer,https://www.htfw.com/glenmorangie-a-tale-of-cake-limited-edition-single-malt-scotch-whisky,,,historical,Glenmorangie Tale of Cake,
+sample-7e54312166c646053475,whisky-9c7525521071f51d904e,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-7ec89e6948872aa80816,whisky-9af21a5110d6f16b45b8,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-7f6b79da6df088325c5b,whisky-166f5d4e9e4453cb262c,covered,reviewed-expression-cache,0,7,Producer,https://www.glenmorangie.com/en-us/products/glenmorangie-signet-reserve,,,expressions,Glenmorangie Signet Reserve,
+sample-7f7c962dcc260c6f1009,whisky-d2f28a21ae3de6e6a32b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-80b3a06562cc16381c6b,whisky-e5af212f719b79bee214,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-80d5f67ba3888ff0905e,whisky-2928dbb058118590cd25,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-81fb7e8aaf70dbc0a05f,whisky-a8147a3cf12ddbfa3608,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-82888fe7805bb221a883,whisky-05e48ca7384c79fdeb53,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-83d675ff97acbf5e72b4,whisky-0f33b799ac616e324750,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-8412e075c20e9959d33d,whisky-50df579fcb377353ceaa,covered,reviewed-expression-cache,0,5,Retailer,https://www.abbeywhisky.com/products/dalmore-port-wood-reserve-aw02320,,,historical,Dalmore Port Wood Reserve,
+sample-86e73a1a36bcb0d0a94e,whisky-501df0d6a91eba8648e1,covered,source-notes-vocabulary,1,17,Club source notes,,,,,,
+sample-878c22b1b574e761ed91,whisky-0b11804f5d91648bf1a6,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-87de9503118bdbd31ca9,whisky-fbc4fa77b5494d148d07,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-87deac60fccd0d49e677,whisky-3615f4d954a7f3558b7a,covered,source-notes-vocabulary,1,13,Club source notes,,,,,,
+sample-88765eb92f086db98f4c,whisky-3eca603d2f02a46647f8,covered,source-notes-vocabulary,1,12,Club source notes,,,,,,
+sample-88bb529dbb5a602a546e,whisky-5e780c8fc8666c0eaeb3,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-8929a5098038f1bf16c9,whisky-446fd1dbb2e125730d9a,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-8a75caf35d3338fd6d69,whisky-d6f06328689f146e70de,covered,reviewed-expression-cache,0,6,Retailer,https://craftcellars.ca/products/nikka-yoichi-single-malt,,,historical,Nikka Yoichi,
+sample-8acd330d50f3ed90cd78,whisky-866053729a257606fccb,covered,reviewed-expression-cache,0,3,Producer,https://pokenowhisky.com/product/pokeno-discovery/,,,expressions,Pokeno Discovery,
+sample-8adc28f615d136b58ab7,whisky-0c31fa2d7733c050c217,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-8bfe75b57887738491fc,whisky-fe6dcf213b96313025d3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-8e15e9bd7dcbe77cdae4,whisky-7bd6aa0e7df7bba2178a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-8f38efb09c51f71aceec,whisky-9d8bd89fd310a697e6f9,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-905e6bbd1f43dbd27d72,whisky-e712d8b03aa18c9f8b51,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-909ef238816822d93825,whisky-a76baf1ea8dc213662d2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-91c73872bcf9413d8922,whisky-d21c0fb6746656d091f6,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-91cbe67fc5180172e2d3,whisky-43800d221c55816aadae,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-93285ac1e6ecd4104717,whisky-8885b900464cf06c6148,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-939c2050f959267e8eba,whisky-58afb455db2485c22493,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-93c041ea91a75eab33bd,whisky-0e6013c451b3940466e4,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-93f52b39b4878e4a166b,whisky-2d4685b21ea410a16041,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-944dd847052b5ac9490f,whisky-61db344574facb27a4a7,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-94d54bdebcabd9fb7115,whisky-c6f98fff372820ebaa2a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-94d97b89ec320747d0af,whisky-7a04e9b8f6323f55d816,covered,reviewed-expression-cache,0,2,Producer,https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process,,,historical,Dewar’s 21 year Oloroso cask,
+sample-952110c1517b93f6ee0b,whisky-6e0669253ba74878cd4a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-9900fe12587dad494022,whisky-0d9aa62e13a36e2a6ed0,covered,source-notes-vocabulary,1,12,Club source notes,,,,,,
+sample-993ad0138d9ee49568ef,whisky-f547895e8f975fb84f46,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-9a10661e8b7987346578,whisky-97784a30815108962546,covered,reviewed-expression-cache,0,4,Retailer,https://craftcellars.ca/products/chivas-regal-750ml,,,historical,Chivas Regal 12,
+sample-9bfd5b1af00b90fa613a,whisky-e5741cd9f92b140dbdf5,covered,reviewed-expression-cache,0,6,Retailer,https://craftcellars.ca/products/online-only-blanton-s-original,,,historical,Blanton's Original,
+sample-9d2dab6a83782a93007d,whisky-0ecf9bb977bfdd940c53,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-9e1f4ee5de5f68e30941,whisky-eb37a9d9a974c22ebf4c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-9fe77e17e692c150e9a5,whisky-5bf0a4ae866373075ff8,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a092073472e58874d52d,whisky-637b4a8d25134270e32d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a1f3b699d0c577701962,whisky-538c93f6e416440e4435,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-a22ed786fe3f2adf0b2d,whisky-eb0262b184a65fabe3be,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a2435e53ca7271b4cacd,whisky-f1d9a3f39fe5ae4d73ee,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-a2cf0203411caa082cb0,whisky-85e66753347ddae39cb9,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a478749bc6c699456c1b,whisky-d3fd1ee89a2c995a6227,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a4b4d6ad9dc423557ce3,whisky-be4e62a176b92ea4ca25,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a4e02e0b021c355c388f,whisky-017fa12fe5644866de75,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a4f7542ced1688cd3a44,whisky-594ff242a9ca29713123,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-a5efff66083de280a0b4,whisky-7583cbfa4efab1b85d23,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-a71ff4c053940757ed55,whisky-9cd9602b97b1de80ec12,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-a735edbc38b9d13ca33b,whisky-02370afd081cf1308f9d,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-a870160fecf361eff7dc,whisky-090f3038cab8ef30d5f3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a95009aa2dfd5fbe2393,whisky-c7173e5720cbb78760d2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a96a170b1a93621b8b75,whisky-d1b1463dabb809aac585,covered,reviewed-expression-cache,0,2,Retailer,https://craftcellars.ca/products/isle-of-raasay-single-malt-whisky-46-4-abv,,,historical,Isle of Raasay Hebridean single malt,
+sample-a978d9391210b1968aeb,whisky-127c355867ea7cda9205,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a97b9445e708b67b9b2f,whisky-850b5b72b408eadc18aa,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-a9c07a487eca610cc1bc,whisky-fc6c14e97da795cc4542,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-aa1f2311e27046e5ae1b,whisky-47d6fccfa850488ae2b1,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-aa75f23b657bad3136bc,whisky-6b44f9f32042be6a6ee5,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-aa7e132b612bb63375be,whisky-d2221ea3c90753414a42,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-aada6bc0e3f188aec54d,whisky-7c558a00c0a3d0200e76,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-ab24cbc789eef27c1285,whisky-89eb6f8fed243689989a,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-ac5a2ba46a80bbc4a181,whisky-6f7ee9f39801de5528e8,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-ad3a5d90b14349c77c83,whisky-12fbae5086b98ba2a660,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ae497aef4b5feab61050,whisky-953b2912870f97ab25ce,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ae89e0cb8cd36c13731e,whisky-ccb3d11919feff8ad319,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-aedee407615cb184c4cd,whisky-4ae332c7196147578c44,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-aef4cf99c65e21370cfa,whisky-ffe6226f0a608d3b114a,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-afca9181715edff401fe,whisky-755de5bf7247d7342f81,covered,reviewed-expression-cache,0,4,Producer,https://www.buffalotracedistillery.com/our-brands/van-winkle/pappy-van-winkle-20-year/,,,expressions,Pappy Van Winkle 20,
+sample-b049296828cedf0e5746,whisky-6114710588351bb56cae,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-b0e3eeff3cc5da314372,whisky-559fca3dc36811deeb2d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b2272578f8ff0ce8b1c0,whisky-dd33983d4cb2e045f9df,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-b2bd88706c663fadd216,whisky-48f556a098a75f0af3c8,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-b317692f1ce475083dcc,whisky-04b9bf2c5cb592f5984e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b358e0f47f1f1ebfd456,whisky-b9206dbe046a0a34e7ef,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b36ac7bc913598d40bfc,whisky-bb61fde276f0ebe48eba,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b392b2dc9b68431b19d8,whisky-0dc8d4975c381348c67a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b453349d263d8b16f983,whisky-617925e5f7908201f20f,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b49a6b73b89dd5cad745,whisky-199d25225e49ce7150fe,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-b4c2b1766c8a484e5526,whisky-ba562171aa110ef9d273,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b4cd1aef181020942e1f,whisky-0507ea464b7b10dac634,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-b510ae73dad16331beac,whisky-02370afd081cf1308f9d,covered,same-expression-club-notes,0,7,Other club tasting,,2015-04-30,sample-a735edbc38b9d13ca33b,,,
+sample-b55f297de2cd7284ab7c,whisky-aefe9a9a9f64a7b7ffbb,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b57b0ef767d3a4964e6b,whisky-ccd4b9d408504b0390fc,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b6de56c763cf3682a7dc,whisky-436c10d90630772bdc7b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b84b9081e4e6a7f90c4d,whisky-34860ccbc1c32018bfc0,covered,source-notes-vocabulary,1,18,Club source notes,,,,,,
+sample-b8700f51af8b1acea681,whisky-3841b24e6afea412855b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b8718b302b9acc496d57,whisky-503303efb0f3c6cb3886,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b8822630f8ef2f0d3076,whisky-e52f78468601e8cc934d,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-b9a1077617df24b508e0,whisky-1aee9b23d4a9a3bdd99e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-b9eb12370b108e2e76e6,whisky-283b9524eeaff7af4573,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-bb6a54a2eb1e704cead4,whisky-e47db9557916a74775af,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-bbd3f9e2776aae1b5606,whisky-bcf0481ecaf57d82fe55,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-be4ffd4765f91583515a,whisky-0aee395c4ca6e1b1e76b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-be95dd9b8e3198e4a2fe,whisky-16a50075f9bda34a26c3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-be960a4f7125e1ad7894,whisky-81ed60b57bc92662f0bf,covered,reviewed-expression-cache,0,7,Producer,https://www.buffalotracedistillery.com/our-brands/blantons-single-barrel/blantons-gold-edition/,,,historical,Blanton's Gold,
+sample-c05523bda8f3d0008ac9,whisky-ae4e024a679ac298708d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-c0f796f1cef88523fd9d,whisky-aa207d33a9bcfd43c149,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-c1056f5ee7abc06ef4f7,whisky-ce5f780a573b290d8dc0,covered,source-notes-vocabulary,1,13,Club source notes,,,,,,
+sample-c2c4c60cbc7bf3ea220a,whisky-49996f8cbaa261769912,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-c4f11162e452a11638c3,whisky-3a53eaa51a83a1845dc9,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-c52cadfabf43cc6b5e1b,whisky-b5b7441215a69bc30109,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-c536d40559f6013307a4,whisky-2b130d261aecbed0bd67,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-c5515d6262f18ee7c888,whisky-677f0c19196f08a5a137,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-c5a715dfd00d1284b131,whisky-98cac4c358bccc14e17a,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-c62c6278e467c3101643,whisky-b563746fc8648b528f56,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-c65232846c497d03bcfd,whisky-47d74bba522f72fe0c8e,covered,source-notes-vocabulary,1,12,Club source notes,,,,,,
+sample-c7eb604da65f54b2ab90,whisky-39695e22b91f2c2bdcbc,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-c84c0b5f678705fde77c,whisky-d94a69597caa2e2dc268,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-c9042ef7c67cd77dd207,whisky-ca3007f6e89656ba8cb3,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-c9f455504bcdc2e223de,whisky-87b507eb718745d6db60,covered,same-expression-club-notes,0,7,Other club tasting,,2015-01-29,sample-45b4c606ad28f9906c96,,,
+sample-c9f67675fbaca20e1f97,whisky-64d82dfa64d0787a0fe1,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-cb84f9c59a5fddf28755,whisky-59a15bf60c287ff8806f,covered,source-notes-vocabulary,1,4,Club source notes,,,,,,
+sample-cbd67f67a9ef9edcb66e,whisky-9cd9602b97b1de80ec12,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-ccf6de325741685ff2dd,whisky-853354e0f1a68b28fdd9,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-cd7b75846fd1cb58b2b9,whisky-0dfff9d16eca3ca43ca1,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-d03447f94a3c0755a4f5,whisky-c1bb218205f93ef8ad28,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d0d74aa0b9e581785317,whisky-20feb258723efb6492d3,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d1cd4ad26d7fb2ee8179,whisky-b7f76cc9df12521d60f2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d3e57090f888d428ba4a,whisky-309d843dc38d3cb1516b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d42d261429d84a091ceb,whisky-0519e0d329217e24e867,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d4a726576bce9bce0344,whisky-73b425ea790d4020c7fd,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-d57ec9b9d02d30caf2aa,whisky-7277a63fdeda22832246,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-d637c3f4fedbc0f6be05,whisky-3b403906db0f475d3741,covered,reviewed-expression-cache,0,4,Retailer,https://craftcellars.ca/products/laphroaig-quarter-cask-whisky-48-abv,,,historical,Laphroaig Quarter Cask,
+sample-d77b8546bffe3d65dd26,whisky-251287f62f81f001e07a,covered,reviewed-expression-cache,0,1,Retailer,https://craftcellars.ca/products/rittenhouse-rye,,,historical,Rittenhouse Straight Rye,
+sample-d8597e3c2d68882eeff0,whisky-3a0b4350ae14610e2cc2,covered,reviewed-expression-cache,0,4,Retailer,https://craftcellars.ca/products/mac-talla-limited-edition-red-wine-barriques-cask-whisky-53-8-abv,,,historical,Morrison Mac-Talla (red wine barriques),
+sample-d85a21fd1ee49546601a,whisky-f6cb0a605e99710c2567,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d8de02e2074a0c6dc855,whisky-06ab9a6dac22f7d59e05,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d91dd18ed4a62078f5a9,whisky-c3c615f32de99963c91a,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-d97f104e0f4320793e73,whisky-ba772f56be7a25d8e4d1,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-da6943ddcff25744d825,whisky-a81bec74a663bf52a960,covered,source-notes-vocabulary,1,3,Club source notes,,,,,,
+sample-da779f9f8364dcec95f8,whisky-e0cb136f9669d38d1e2b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-da780b5424d1687f31ee,whisky-7df59ab7712e124c0543,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dad2d538aede95290817,whisky-c6583f90954fd1461c23,covered,reviewed-expression-cache,0,4,Producer,https://pokenowhisky.com/product/pokeno-totara-cask/,,,expressions,Pokeno Totara cask,
+sample-dad71297c114c9968deb,whisky-f3edfc0609959e78bec9,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dbd96ce08ff0ed92c6ce,whisky-ce4a55a4e439b388b589,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dcbbd777015213985626,whisky-ddd2344e10147048f941,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dcea8ca524eb945a2093,whisky-3fa77b5b9f042b9802ca,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dd6483e4b09ac7836c57,whisky-8c5276a0cd4e0f6d2868,covered,reviewed-expression-cache,0,6,Retailer,https://www.masterofmalt.com/whiskies/laphroaig/laphroaig-cairdeas-fino-cask-finish-feis-ile-2018-whisky/,,,historical,Laphroaig Cairdeas Fino,
+sample-de474f38b7967c5525f7,whisky-8cccc1ced0a86c473a0b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dec55ac81c5561eea3ee,whisky-46322d0ff54934837397,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-df9aee19bb707f48724b,whisky-55f4af9c386de6afe8e1,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-dfb78ab635ccceaefc8d,whisky-02bf996f24d06b6c59d2,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e192c00c627d653c5e05,whisky-724abf8f6b1d95944688,covered,reviewed-expression-cache,0,5,Retailer,https://craftcellars.ca/products/the-macallan-sherry-oak-12-year-old-110-proof,,,historical,MacAllan 12yr 110 Proof Sherry cask,
+sample-e1a528963145c4383d6a,whisky-0b2ff1e29083bcc476ac,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-e33ce8a8a253a96067cd,whisky-f31e68cb2d98468de760,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e3a6414b620d64233cd6,whisky-481edbafb5f7a9fdecb5,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-e4dec5058aa4e199d67e,whisky-9d78cb05f6247bb41bfa,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e5428e4fce81c6451d4a,whisky-eb275fc79705ed2e5f58,covered,source-notes-vocabulary,1,11,Club source notes,,,,,,
+sample-e56407190c290dae2cf4,whisky-a52debc42e1b2831cf8d,covered,source-notes-vocabulary,1,3,Club source notes,,,,,,
+sample-e574b7a9e015ec3d27e9,whisky-636b6952d46025bef09c,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-e5bb718c9d065d24042b,whisky-696eb6260002ce6a6d1c,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-e60d717f43df7d6c55df,whisky-7a392e5f670548ccd5b5,covered,source-notes-vocabulary,1,9,Club source notes,,,,,,
+sample-e6432d1ff19871901d7f,whisky-984b27a575e86d29a4b9,covered,reviewed-expression-cache,0,7,Retailer,https://craftcellars.ca/products/kavalan-solist-peated-single-malt-whisky-54-abv,,,historical,Kavalan Solist peated whisky,
+sample-e65ca9511313d10560ea,whisky-abc6d62a813ebb7fc794,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e856e8c0c1377e9057d8,whisky-7dc8da81735a94ad4619,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e8a41bd5f5adc2813c15,whisky-8893ec2345b1683f8702,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e95e6c4621ffbaa49789,whisky-1e55b48df3401affef24,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-e9bc6ff9507fc15b0dcb,whisky-fd7bfae1b6da6eabebfa,covered,source-notes-vocabulary,1,12,Club source notes,,,,,,
+sample-ea453d0580f72e25c755,whisky-fddfc0f54a241635db2b,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-ea5adfdc1fb94b2fd20b,whisky-0135a52ebc0fe7753a29,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-eabab2c8f617fbdf7fbf,whisky-c630108107c416d67be8,covered,source-notes-vocabulary,1,8,Club source notes,,,,,,
+sample-ebdb0ebd96c9cd583918,whisky-873c994dc9eb9f9ab41b,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ec905cde27fb18807cae,whisky-06ef1cc251d7441580d4,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ee3907a93b029cb5c5b9,whisky-07f5d7dc9710588c6c43,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ee6d59acd49570868c29,whisky-ef6beae904510313a4e5,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-ef60700ca7e2bea9096f,whisky-978e13291c0e56fcff5e,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ef70b0d990bacf5b8c21,whisky-f88ff07f270f85647393,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f02e10d18af7a33c1a8c,whisky-6a202c8a520eb893bd9d,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-f034bc5278bd6dbdab03,whisky-2e9114b53f35aca13724,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f0e749cce7465dff8349,whisky-f3338146ff310127a93d,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-f15cc1fbf1d65cb604e8,whisky-b5a8c07f0cdcda556ae1,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f164f804535f810a0ece,whisky-34456af5c0c6cb15d899,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f182e71d69cfcf464010,whisky-dc9475e24b870c68162d,covered,reviewed-expression-cache,0,6,Retailer,https://www.abbeywhisky.com/products/glengoyne-21-year-old-aw02165,,,historical,Glengoyne 21,
+sample-f1bb3ac0159cae502ab6,whisky-8b518830b8f63058bc8d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f2669ca6cf17dbb9122c,whisky-0e6e7b9ff8ef57a4ca92,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-f334eb15113c41f0f329,whisky-7472a534af3f32389e6f,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f4ff9f729c3a5f1bafe4,whisky-0dc766d37c9351a0a0c5,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-f5e6438a52cd1c420290,whisky-0742ad830672d1ba1e3b,covered,reviewed-expression-cache,0,7,Producer,https://www.arranwhisky.com/shop-whiskies/arran-limited-editions/154-arran-single-malt-signature-series-edition-2-barrel-bonfire,,,historical,Arran Signature Series Edition 2 - Barrel Bonfire,
+sample-f610f824d1d732670075,whisky-c1eb79b9916573585f4a,covered,reviewed-expression-cache,0,5,Producer,https://www.themacallan.com/en-us/single-malt-scotch-whisky/classic-cut-2022-edition,,,historical,Macallan Classic Cut 2022,
+sample-f6228fccc29e989a0984,whisky-ecbc8bcdb93645e904cd,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f6e8c9ce14a0f5216425,whisky-c41188459a288d440312,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-f77cf465a821f65ebeae,whisky-03af25ff1f705ba35edf,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f8c6545fe500049a964c,whisky-6d198036feae9566a18c,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-f8e184f39cd340ff1bf6,whisky-d7db353f00ece6cd93d2,covered,source-notes-vocabulary,1,6,Club source notes,,,,,,
+sample-f9eaee189ffd1379e6fe,whisky-53b9db46445831f8c16d,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-fa10444b909762f4ce50,whisky-b47325c923e4cb15788a,covered,source-notes-vocabulary,1,5,Club source notes,,,,,,
+sample-fa9bc3c4247238402325,whisky-ad1d7a55b1d530041841,covered,source-notes-vocabulary,1,2,Club source notes,,,,,,
+sample-fe85ce9b760765233327,whisky-f9991f7e8cf47f64da39,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-fea0abc1b69b0e985ff4,whisky-39217c7d3c8ef4bfcaae,covered,source-notes-vocabulary,1,7,Club source notes,,,,,,
+sample-fec250b2bca2ff1a7b60,whisky-b376cb79a90ed0286c09,covered,source-notes-vocabulary,1,10,Club source notes,,,,,,
+sample-fefaa1f4791553b49040,whisky-ba9b6d7df6d63373f242,missing,missing,0,0,,,,,,,No source notes or reviewed exact-expression profile available.
+sample-ff95b4ac27e082eaf06f,whisky-0e22b5aa98fe98d1fe25,covered,reviewed-expression-cache,0,4,Retailer,https://craftcellars.ca/products/glengoyne-white-oak,,,historical,Glengoyne White Oak,
