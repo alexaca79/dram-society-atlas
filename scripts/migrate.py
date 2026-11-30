@@ -271,9 +271,10 @@ def reconcile(legacy_text, response_text, decisions):
         if action == "keep-legacy" and not prior:
             raise ValueError(f"Cannot keep missing legacy ballot at response {entry['row']}")
         value = prior["score"] if action == "keep-legacy" else entry["score"]
-        sample["averagePolicy"] = "ballots"
-        sample["ratings"] = [rating for rating in sample["ratings"] if rating["memberId"] != ballot_key[1]]
-        sample["ratings"].append({"memberId": ballot_key[1], "score": value})
+        if action != "keep-legacy":
+            sample["averagePolicy"] = "ballots"
+            sample["ratings"] = [rating for rating in sample["ratings"] if rating["memberId"] != ballot_key[1]]
+            sample["ratings"].append({"memberId": ballot_key[1], "score": value})
         result["disposition"] = "kept-legacy" if action == "keep-legacy" else "linked" if prior and prior["score"] == value else "corrected" if prior else "added"
         if prior:
             prior["disposition"] = result["disposition"]

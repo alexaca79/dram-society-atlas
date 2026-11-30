@@ -56,6 +56,22 @@ class MigrationTests(unittest.TestCase):
         _, report = reconcile(legacy, responses, decisions)
         self.assertEqual(report["issues"][0]["type"], "identity")
 
+    def test_keep_legacy_leaves_ballots_and_aggregate_policy_untouched(self):
+        legacy, _, decisions = inputs()
+        rows = list(csv.reader(io.StringIO(legacy)))
+        rows[1][2] = "44.9"
+        legacy = csv_text(rows)
+        _, unrated, _ = inputs([["7/25/2026 21:00:00", "Alex", "1", "DNR"]])
+        original, _ = reconcile(legacy, unrated, decisions)
+        _, responses, _ = inputs([["7/25/2026 21:00:00", "Alex", "1", "78"]])
+        decisions["responses"] = {"2": {"action": "keep-legacy", "reason": "Preserve the published record"}}
+        archive, report = reconcile(legacy, responses, decisions)
+        self.assertTrue(report["approved"])
+        self.assertEqual(archive["meetings"], original["meetings"])
+        sample = archive["meetings"][-1]["samples"][0]
+        self.assertEqual(sample["averagePolicy"], "legacy")
+        self.assertEqual(sample["legacyAvg"], 44.9)
+
     def test_new_sample_and_explicit_new_member(self):
         legacy, responses, decisions = inputs([["9/25/2026 21:00:00", "Guest", "1", "88"]])
         decisions["responses"] = {"2": {"member": "Guest"}}

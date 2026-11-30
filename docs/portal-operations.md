@@ -146,6 +146,8 @@ correction replaces that member/sample value. Existing sheet-only historical
 aggregates retain their original average; matched/rebuilt samples average the
 accepted numeric ballots. Real zero counts; blank/DNR responses are recorded as
 not-rated. Repeated bottle tastings remain separate stable sample IDs.
+An explicit `keep-legacy` decision leaves the existing ballot and aggregate
+policy untouched; other accepted form ballots still select the computed mean.
 Original age, ABV, price, size and origin strings remain as legacy metadata.
 New age/ABV interpretations are only accepted where unambiguous.
 
