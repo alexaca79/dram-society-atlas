@@ -1,5 +1,5 @@
-import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=909e92768c0152f27ffd90b100072588c6584b8a';
-import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=909e92768c0152f27ffd90b100072588c6584b8a';
+import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=18dee4f062c4690770c3524f00872e35d0054ac4';
+import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=18dee4f062c4690770c3524f00872e35d0054ac4';
 
 const defaults={query:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
