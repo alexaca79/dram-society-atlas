@@ -164,8 +164,9 @@ def read_models(snapshot):
             if source_name != bottle["name"] and source_name not in bottle.get("aliases", []):
                 source_name = bottle["name"]
             profile_name = source_name
-            tags, source = ({}, None) if not notes.strip() and bottle.get("profile") else profile(notes, source_name)
-            if not tags and source_name != bottle["name"]:
+            stored_profile = not notes.strip() and bool(bottle.get("profile"))
+            tags, source = ({}, None) if stored_profile else profile(notes, source_name)
+            if not tags and not stored_profile and source_name != bottle["name"]:
                 tags, source = profile(notes, bottle["name"])
                 profile_name = bottle["name"]
             if not tags and bottle.get("profile"):
