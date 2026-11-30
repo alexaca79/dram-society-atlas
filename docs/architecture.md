@@ -41,6 +41,7 @@ flowchart LR
   Ledger -->|validate, build, commit| Main
   Ledger -->|deploy| Pages
   Ledger -->|acknowledge the live revision| Worker
+  Ledger -->|write back cleaned facts, PIPELINE_TOKEN| Worker
   Member --> Pages
 ```
 
@@ -80,6 +81,7 @@ sequenceDiagram
   G->>G: validate, build ledger.json, members.json, history.csv
   G->>G: commit and deploy Pages
   G->>W: acknowledge the live revision
+  G->>W: write the cleaned whisky facts back (never ballots)
 ```
 
 Failures never invent data: a field with no literal, matching evidence stays empty and the
@@ -119,8 +121,16 @@ Rules that keep it honest:
   from the Worker or the committed file. The portal may still hold the club's original
   spellings; without the layer, the next publication would copy them back over the cleaned
   files. Whiskies added after the review pass through untouched and are researched live.
-- Because the portal refuses any change to distillery IDs as an "enrichment", the acknowledgement
-  step leaves the approved meetings in D1 exactly as published when a decisions file exists.
+- The acknowledgement step omits the enriched snapshot when a decisions file exists, because the
+  portal's status route (rightly) refuses a distillery-ID change as an "enrichment". A separate
+  `publish.py writeback` step then sends the cleaned facts to `/api/automation/jobs/:id/facts`,
+  which writes them into D1 only if every ballot, score and ID is identical, never overwrites a
+  club-recorded ABV or a hand-edited field, and is idempotent.
+- **The club's recorded numbers win.** Where a source disagrees with a recorded ABV, the club's
+  value is kept and the difference is listed in `docs/history-review.md`. Sources only fill blanks.
+- Owner decisions live in the same ledger: `keepClub` (groups whose recorded values are kept),
+  `rename` (a corrected name, such as Oban 10 to Oban 14) and `mergeInto` (two entries that are the
+  same product; the ballots are re-pinned to the survivor and no score or rating changes).
 - A fact that disagrees with an authoritative source is held back until the owner accepts it.
 - The club's own `origin` label is never overwritten.
 - `sources/reconciliation.json` and `archive/` are frozen and hash-pinned; cleaning writes

@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.publish import build_snapshot, check_current, portal_origin
+from scripts.publish import build_snapshot, check_current, portal_origin, writeback
 from scripts.stamp import portal_link, versioned
 
 
@@ -27,6 +27,25 @@ class PublicationTests(unittest.TestCase):
         with patch("scripts.publish.api", return_value={"revision": "newer"}):
             with self.assertRaisesRegex(ValueError, "newer"):
                 check_current("older")
+
+    def test_writeback_sends_the_cleaned_snapshot_and_only_its_merges(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "sources").mkdir()
+            snapshot = self.fixture()
+            sample = snapshot["meetings"][0]["samples"][0]["id"]
+            (root / "sources" / "archive.json").write_text(json.dumps(snapshot))
+            self.assertIsNone(writeback(snapshot["revision"], root))
+            merges = {sample: {"was": "bottle-old", "into": "bottle-example"}, "sample-elsewhere": {"was": "x", "into": "y"}}
+            (root / "sources" / "history-decisions.json").write_text(json.dumps({"merges": merges}))
+            with patch("scripts.publish.api", return_value={"unchanged": True}) as api:
+                self.assertEqual(writeback(snapshot["revision"], root), {"unchanged": True})
+            path, sent = api.call_args.args
+            self.assertEqual(path, f"jobs/{snapshot['revision']}/facts")
+            self.assertEqual(sent["snapshot"], snapshot)
+            self.assertEqual(sent["merges"], [{"sampleId": sample, "from": "bottle-old", "into": "bottle-example"}])
+            with self.assertRaisesRegex(ValueError, "differs"):
+                writeback("another-revision", root)
 
     def test_portal_origin_and_stamp_are_safe_and_optional(self):
         html = '<a id="portal-link" href="#" hidden>Steve portal</a>'

@@ -112,6 +112,22 @@ def build(args):
     print(f"Validated {len(ledger['tastings'])} tastings and {sum(row['votes'] for row in ledger['tastings'])} ratings.")
 
 
+def writeback(revision, root=ROOT):
+    """Give the portal's database the same cleaned whisky facts the site publishes.
+
+    Only facts travel: the Worker refuses anything that changes a ballot, a score, an ID or a club-recorded ABV."""
+    snapshot = json.loads((root / "sources" / "archive.json").read_text(encoding="utf-8"))
+    if snapshot["revision"] != revision:
+        raise ValueError("Checked-out snapshot differs from publication")
+    path = root / "sources" / "history-decisions.json"
+    if not path.exists():
+        return None
+    samples = {sample["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    merges = [{"sampleId": sample, "from": move["was"], "into": move["into"]}
+              for sample, move in sorted(json.loads(path.read_text(encoding="utf-8")).get("merges", {}).items()) if sample in samples]
+    return api(f"jobs/{revision}/facts", {"snapshot": snapshot, "merges": merges})
+
+
 def verify_deployment(base_url, revision):
     parsed = urlsplit(base_url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
@@ -142,6 +158,8 @@ def main():
     status.add_argument("--state", choices=("published", "failed"), required=True)
     status.add_argument("--verify-url")
     status.add_argument("--run-url", required=True)
+    facts = commands.add_parser("writeback", help="send the cleaned whisky facts back to the portal database")
+    facts.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "build":
         build(args)
@@ -151,6 +169,12 @@ def main():
         return
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,150}", args.revision):
         raise ValueError("Invalid publication revision")
+    if args.command == "writeback":
+        result = writeback(args.revision)
+        print("No decisions file; nothing to write back." if result is None else
+              f"Portal facts written back: {result['meetings']} meetings, {result['samples']} samples, {result['distilleries']} distilleries"
+              + (" (already up to date)." if result["unchanged"] else "."))
+        return
     data = {"status": args.state, "runUrl": args.run_url}
     if args.state == "published":
         if not args.verify_url:

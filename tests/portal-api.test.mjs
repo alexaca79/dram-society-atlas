@@ -155,3 +155,45 @@ test("successful dispatch and acknowledgement preserve later drafts and cannot r
   assert.equal((await request("/api/meetings/meeting-example")).data.samples[0].ratings[0].score, 70);
   assert.equal((await request(`/api/automation/jobs/${publication.data.id}/status`, "POST", {status: "failed", error: "Late callback"}, headers)).data.status, "published");
 });
+
+test("cleaned whisky facts are written back to D1: facts only, published jobs only, ballots untouched, repeatable", async t => {
+  const {request, env} = await setup(t);
+  const importer = {authorization: `Bearer ${env.IMPORT_TOKEN}`}, pipeline = {authorization: `Bearer ${env.PIPELINE_TOKEN}`};
+  const raw = fixture(), second = structuredClone(raw.meetings[0]);
+  Object.assign(second, {id: "meeting-two", date: "2026-12-18"});
+  second.samples[0].id = "sample-two";
+  second.samples[0].bottle = {...structuredClone(raw.meetings[0].samples[0].bottle), id: "bottle-twin", notes: "Second pour"};
+  raw.meetings.push(second);
+  const job = (await request("/api/automation/import", "POST", {snapshot: raw, review: {approved: true, unresolved: 0}}, importer)).data.revision;
+  const exported = async () => (await request(`/api/automation/export?revision=${job}`, "GET", undefined, pipeline)).data;
+  const cleaned = await exported();
+  cleaned.distilleries.push({id: "distillery-new", name: "Brand New", aliases: []});
+  const survivor = cleaned.meetings[0].samples[0].bottle;
+  Object.assign(survivor, {name: "Example 12 Year", category: "single-malt", region: "Speyside", distilleryId: "distillery-new", distilleryIds: ["distillery-new"]});
+  cleaned.meetings[1].samples[0].bottle = {...structuredClone(survivor), notes: "Second pour"};
+  const facts = {snapshot: cleaned, merges: [{sampleId: "sample-two", from: "bottle-twin", into: "bottle-example"}]};
+  const write = (body = facts, headers = pipeline, id = job) => request(`/api/automation/jobs/${id}/facts`, "POST", body, headers);
+
+  assert.equal((await write(facts, importer)).status, 401);
+  assert.equal((await write()).status, 409);
+  await request(`/api/automation/jobs/${job}/status`, "POST", {status: "published"}, pipeline);
+  const tampered = structuredClone(facts);
+  tampered.snapshot.meetings[0].samples[0].ratings[0].score = 1;
+  assert.equal((await write(tampered)).status, 409);
+  assert.equal((await write({...facts, snapshot: {...cleaned, revision: "another"}})).status, 409);
+  await request("/api/login", "POST", {password: "fixture-password"});
+  assert.equal((await request("/api/meetings/meeting-two")).data.samples[0].bottle.id, "bottle-twin");
+
+  const written = await write();
+  assert.deepEqual(written.data, {revision: job, meetings: 2, samples: 2, distilleries: 1, unchanged: false});
+  const meetings = await Promise.all(["meeting-example", "meeting-two"].map(async id => (await request(`/api/meetings/${id}`)).data));
+  assert.deepEqual(meetings.map(meeting => [meeting.revision, meeting.samples[0].bottle.id, meeting.samples[0].bottle.name, meeting.samples[0].bottle.notes]),
+    [[1, "bottle-example", "Example 12 Year", "Pear and honey"], [1, "bottle-example", "Example 12 Year", "Second pour"]]);
+  assert.deepEqual(meetings.map(meeting => meeting.samples[0].ratings), [raw.meetings[0].samples[0].ratings, raw.meetings[1].samples[0].ratings]);
+  const published = JSON.parse((await env.DB.prepare("SELECT published_data FROM meetings WHERE id='meeting-two'").first()).published_data);
+  assert.equal(published.samples[0].bottle.category, "single-malt");
+  assert.ok((await request("/api/catalog")).data.distilleries.some(item => item.name === "Brand New"));
+  assert.equal((await exported()).meetings[1].samples[0].bottle.id, "bottle-example");
+
+  assert.deepEqual((await write()).data, {revision: job, meetings: 0, samples: 0, distilleries: 0, unchanged: true});
+});

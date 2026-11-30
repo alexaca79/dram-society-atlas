@@ -240,7 +240,7 @@ export function stripPrivate(value) {
     .filter(([key]) => !privateKeys.has(key)).map(([key, child]) => [key, stripPrivate(child)]));
   return value;
 }
-function expandManual(fields) {
+export function expandManual(fields) {
   const result = new Set(fields);
   if (result.has("ageStatement") || result.has("ageYears")) { result.add("ageStatement"); result.add("ageYears"); }
   if (result.has("distilleryId") || result.has("distilleryIds")) { result.add("distilleryId"); result.add("distilleryIds"); }

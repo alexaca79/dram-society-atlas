@@ -162,6 +162,13 @@ jobs:
           REVISION: ${{ needs.refresh.outputs.revision }}
           PAGE_URL: ${{ steps.publish.outputs.page_url }}
         run: python scripts/publish.py status --revision "$REVISION" --state published --verify-url "$PAGE_URL" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Write the cleaned whisky facts back to the portal database
+        if: needs.refresh.outputs.revision != '' && vars.LEDGER_DATA_SOURCE == 'worker'
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+          PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          REVISION: ${{ needs.refresh.outputs.revision }}
+        run: python scripts/publish.py writeback --revision "$REVISION"
   report-failure:
     needs: [refresh, deploy]
     if: always() && inputs.publication_id != '' && (needs.refresh.result == 'failure' || needs.deploy.result == 'failure')

@@ -147,7 +147,7 @@ def annotate(bottle, decision, group, value, source):
             bottle.setdefault("evidence", {})["distilleryId"] = {"kind": "manual", "value": reason, "source": source}
 
 
-def settle(snapshot, bottle, decision, group):
+def settle(snapshot, bottle, decision, group, keep=()):
     value = wanted(snapshot, decision, group)
     proof = proof_for(decision, group)
     names = FIELD_NAMES.get(group, (group,))
@@ -159,6 +159,8 @@ def settle(snapshot, bottle, decision, group):
         entry["outcome"] = "confirmed"
     elif blank(group, have):
         entry["outcome"] = "filled"
+    elif group in keep:
+        return {**entry, "outcome": "club-kept"}
     elif group in decision.get("accept", []):
         entry["outcome"] = "corrected"
     else:
@@ -174,20 +176,46 @@ def apply(snapshot, decisions):
     cleaned portal snapshot still names the publication it came from."""
     result = copy.deepcopy(snapshot)
     log, seen = [], set()
+    keep = decisions.get("keepClub", [])
     for meeting in result["meetings"]:
         for sample in meeting["samples"]:
             bottle = sample["bottle"]
             decision = decisions.get("whiskies", {}).get(bottle["id"])
-            if decision is None:
+            if decision is None or decision.get("mergeInto"):
                 continue
             for group in GROUPS:
-                entry = settle(result, bottle, decision, group)
+                entry = settle(result, bottle, decision, group, keep)
                 if entry and bottle["id"] not in seen:
                     log.append(entry)
             for rule in decision.get("resolveIssues", []):
                 bottle["identityIssues"] = [issue for issue in bottle.get("identityIssues", []) if rule["match"] not in issue]
+            if decision.get("rename"):
+                bottle["name"] = decision["rename"]["to"]
             seen.add(bottle["id"])
+    survivors = {sample["bottle"]["id"]: sample["bottle"] for meeting in result["meetings"] for sample in meeting["samples"]}
+    for meeting in result["meetings"]:
+        for sample in meeting["samples"]:
+            target = decisions.get("whiskies", {}).get(sample["bottle"]["id"], {}).get("mergeInto")
+            if target and target["id"] in survivors:
+                sample["bottle"] = copy.deepcopy(survivors[target["id"]])
     return validate(result), log
+
+
+def merge_map(snapshot, decisions):
+    """Which samples point at another whisky ID after the merge decisions, keyed by sample ID.
+    Computed from the snapshot as the club recorded it; the ballot pins use it to see through the merge.
+    An already-merged snapshot no longer shows the old IDs, so recorded merges that still match a decision are kept."""
+    whiskies = decisions.get("whiskies", {})
+    present = {sample["bottle"]["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    samples = {sample["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    merges = {sid: move for sid, move in decisions.get("merges", {}).items()
+              if sid in samples and (whiskies.get(move["was"], {}).get("mergeInto") or {}).get("id") == move["into"]}
+    for meeting in snapshot["meetings"]:
+        for sample in meeting["samples"]:
+            target = whiskies.get(sample["bottle"]["id"], {}).get("mergeInto")
+            if target and target["id"] in present:
+                merges[sample["id"]] = {"was": sample["bottle"]["id"], "into": target["id"]}
+    return merges
 
 
 def clean_published(snapshot, decisions):
@@ -195,14 +223,19 @@ def clean_published(snapshot, decisions):
 
     Whiskies the decisions do not mention (new ones Steve enters) pass through untouched. Meetings edited since
     the review are free to change; an unedited meeting whose ballots moved is a hard error."""
-    drift = [problem for problem in ballot_drift(snapshot, decisions.get("ballots", {})) if not problem.endswith("was removed")]
+    drift = [problem for problem in ballot_drift(snapshot, decisions.get("ballots", {}), decisions.get("merges")) if not problem.endswith("was removed")]
     if drift:
         raise ValueError("Reviewed ballots changed: " + "; ".join(drift[:5]))
     return apply(snapshot, decisions)[0]
 
 
-def ballot_digest(meeting):
-    rows = [[sample["id"], sample["number"], sample["bottle"]["id"], sample.get("averagePolicy", "ballots"), sample.get("legacyAvg"),
+def ballot_digest(meeting, merges=None):
+    """Hash of everything a ballot depends on. A sample merged into another whisky ID counts under the ID the club
+    recorded, so a merge decision is visible here as a mapping and never as a silent change."""
+    def bottle_id(sample):
+        note = (merges or {}).get(sample["id"])
+        return note["was"] if note and sample["bottle"]["id"] == note["into"] else sample["bottle"]["id"]
+    rows = [[sample["id"], sample["number"], bottle_id(sample), sample.get("averagePolicy", "ballots"), sample.get("legacyAvg"),
              sorted([rating["memberId"], rating["score"]] for rating in sample["ratings"])]
             for sample in sorted(meeting["samples"], key=lambda item: item["id"])]
     return hashlib.sha256(json.dumps([meeting["id"], meeting["date"], rows], sort_keys=True).encode()).hexdigest()
@@ -212,14 +245,14 @@ def pin_ballots(snapshot):
     return {meeting["id"]: {"revision": meeting["revision"], "sha256": ballot_digest(meeting)} for meeting in snapshot["meetings"]}
 
 
-def ballot_drift(snapshot, pinned):
+def ballot_drift(snapshot, pinned, merges=None):
     meetings = {meeting["id"]: meeting for meeting in snapshot["meetings"]}
     problems = []
     for meeting_id, pin in sorted(pinned.items()):
         meeting = meetings.get(meeting_id)
         if meeting is None:
             problems.append(f"meeting {meeting_id} was removed")
-        elif meeting["revision"] == pin["revision"] and ballot_digest(meeting) != pin["sha256"]:
+        elif meeting["revision"] == pin["revision"] and ballot_digest(meeting, merges) != pin["sha256"]:
             problems.append(f"meeting {meeting_id} ({meeting['date']}) ballots or scores changed without a new revision")
     return problems
 
@@ -265,7 +298,7 @@ def findings(snapshot, decisions, log=None):
         if decision is None:
             items.append(finding("BLOCKER", "unchecked", bottle, "No research decision recorded for this whisky."))
             continue
-        if decision.get("name") not in (None, bottle["name"]):
+        if decision.get("name") is not None and bottle["name"] not in (decision["name"], (decision.get("rename") or {}).get("to")):
             items.append(finding("WARN", "stale-name", bottle, f"Decision was written for “{decision['name']}”."))
         for issue in bottle.get("identityIssues", []):
             items.append(finding("BLOCKER", "open-issue", bottle, issue, "open-issue"))
@@ -311,11 +344,21 @@ def summarise(items):
 def decision_problems(decisions, snapshot):
     problems = []
     ids = {sample["bottle"]["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    merged_away = {note["was"] for note in decisions.get("merges", {}).values()}
     if decisions.get("schema") != 1:
         problems.append("decisions schema must be 1")
+    if not set(decisions.get("keepClub", [])) <= set(GROUPS):
+        problems.append("keepClub names an unknown field group")
     for wid, decision in decisions.get("whiskies", {}).items():
-        if wid not in ids:
+        if wid not in ids and wid not in merged_away:
             problems.append(f"{wid}: not in the archive")
+        for key in ("rename", "mergeInto"):
+            note = decision.get(key)
+            if note is not None and (len(note.get("why", "")) < 8 or (key == "rename" and not note.get("to", "").strip())):
+                problems.append(f"{wid}: {key} needs a reason" + (" and a new name" if key == "rename" else ""))
+        target = (decision.get("mergeInto") or {}).get("id")
+        if target and (target == wid or target not in decisions["whiskies"] or "mergeInto" in decisions["whiskies"][target]):
+            problems.append(f"{wid}: mergeInto must name a different whisky that is kept")
         if decision.get("status") not in STATUSES:
             problems.append(f"{wid}: invalid status")
         for field, proof in decision.get("evidence", {}).items():
@@ -480,11 +523,13 @@ def report(snapshot, decisions, items, log):
     filled = collections.Counter(row["group"] for row in changes if row["kind"] == "filled")
     corrected = [row for row in changes if row["kind"] == "corrected"]
     verification = collections.Counter(decisions.get("verification", {}).get("results", {}).values())
+    present = {s["bottle"]["id"] for m in snapshot["meetings"] for s in m["samples"]}
+    checked = sum(1 for wid in decisions["whiskies"] if wid in present)
     lines = [
         "# Whisky history review", "",
         "Generated by `python scripts/history_audit.py report`; do not edit by hand. The research ledger is "
         "[`sources/history-decisions.json`](../sources/history-decisions.json).", "",
-        f"- Whiskies checked: **{len(decisions['whiskies'])}** of {len({s['bottle']['id'] for m in snapshot['meetings'] for s in m['samples']})}",
+        f"- Whiskies checked: **{checked}** of {len(present)}",
         f"- Field values backed by a cited source: {outcomes['confirmed'] + outcomes['filled'] + outcomes['corrected']}; "
         f"blanks filled: {sum(filled.values())} ({', '.join(f'{group} {number}' for group, number in sorted(filled.items())) or 'none'}); "
         f"club values corrected: {len(corrected)}",
@@ -503,6 +548,19 @@ def report(snapshot, decisions, items, log):
     lines += ["## Acknowledged by the owner", ""]
     acked = [item for item in items if item["severity"] == "ACKED"]
     lines += table([("Whisky", "Item", "Reason")] + list(dict.fromkeys((item["name"], item["key"], item["acknowledged"]) for item in acked))) if acked else ["None.", ""]
+    kept = [entry for entry in log if entry["outcome"] == "club-kept"]
+    lines += ["## Club values kept where a source differs", "",
+              f"The owner keeps the club's recorded {', '.join(decisions.get('keepClub', [])) or 'values'}; sources only fill blanks. "
+              "The differing source value is listed so it can be checked against the bottle.", ""]
+    lines += table([("Whisky", "Field", "Club value (kept)", "Source says", "Source")] + [
+        (entry["name"], entry["group"], show(entry["before"]), show(entry["after"]), entry["source"]) for entry in kept]) if kept else ["None.", ""]
+    renamed = {wid: decision["rename"] for wid, decision in decisions["whiskies"].items() if decision.get("rename") and wid in present}
+    merged = [decision for decision in decisions["whiskies"].values() if decision.get("mergeInto")]
+    lines += ["## Names and duplicates fixed", "",
+              "Ballots and scores are untouched; the club's original label stays on each tasting as its source label.", ""]
+    rows = [(decisions["whiskies"][wid]["name"], note["to"], note["why"]) for wid, note in renamed.items()]
+    rows += [(decision["name"], "merged into " + decisions["whiskies"][decision["mergeInto"]["id"]]["name"], decision["mergeInto"]["why"]) for decision in merged]
+    lines += table([("Club name", "Now", "Why")] + rows) if rows else ["None.", ""]
     lines += ["## Researched but not provable", ""]
     unprovable = [item for item in items if item["severity"] == "UNPROVABLE"]
     lines += table([("Whisky", "Field", "Why")] + [(item["name"], item["code"].removeprefix("missing-"), item["detail"]) for item in unprovable]) if unprovable else ["None.", ""]
@@ -546,8 +604,9 @@ def main(argv=None):
     if args.command == "apply":
         decisions.setdefault("ballots", pin_ballots(snapshot))
         decisions.setdefault("scope", sorted({sample["bottle"]["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}))
+        decisions["merges"] = merge_map(snapshot, decisions)
         cleaned, log = apply(snapshot, decisions)
-        drift = ballot_drift(cleaned, decisions["ballots"])
+        drift = ballot_drift(cleaned, decisions["ballots"], decisions["merges"])
         if drift:
             print("\n".join(drift))
             return 1
@@ -558,7 +617,7 @@ def main(argv=None):
     cleaned, log = apply(snapshot, decisions)
     items = findings(cleaned, decisions, log)
     counts, unresolved = summarise(items)
-    drift = ballot_drift(snapshot, decisions.get("ballots", {}))
+    drift = ballot_drift(snapshot, decisions.get("ballots", {}), decisions.get("merges"))
     if args.command == "report":
         REPORT.write_text(report(cleaned, decisions, items, log), encoding="utf-8")
         write_json(REVIEW, {"schema": 1, "approved": unresolved == 0 and not drift, "unresolved": unresolved + len(drift), "revision": snapshot["revision"],

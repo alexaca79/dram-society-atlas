@@ -67,7 +67,8 @@ for the ownership diagram.
 - **Rotate the automation tokens**: change `pipeline_token_rotation`, apply, then run the
   portal workflow. Until it runs, the ledger workflow and the Worker hold different tokens.
 - **Switch to the Worker as the data source** after the reviewed history is imported: set
-  `ledger_data_source = "worker"` and apply.
+  `ledger_data_source = "worker"` and apply. The next publication also writes the cleaned whisky
+  facts back to the database (`publish.py writeback`); nothing else is needed.
 
 ## Check it locally
 

@@ -673,6 +673,19 @@
    "sha256": "6686a37d9f89daa8c8b50485de0c4141d932be60c5628e2698c1e5c4b5a5db51"
   }
  },
+ "keepClub": [
+  "abv"
+ ],
+ "merges": {
+  "sample-50941616fe35c0fcb8d9": {
+   "into": "whisky-5bf0a4ae866373075ff8",
+   "was": "whisky-8594a149c4afdff4f632"
+  },
+  "sample-f4ff9f729c3a5f1bafe4": {
+   "into": "whisky-3b403906db0f475d3741",
+   "was": "whisky-0dc766d37c9351a0a0c5"
+  }
+ },
  "schema": 1,
  "scope": [
   "whisky-0006b9f150d4a6ccb003",
@@ -1138,6 +1151,7 @@
    "whisky-0519e0d329217e24e867:country": "http-403",
    "whisky-0519e0d329217e24e867:distillery": "http-403",
    "whisky-0519e0d329217e24e867:region": "http-403",
+   "whisky-05e48ca7384c79fdeb53:bottlingType": "match",
    "whisky-05e48ca7384c79fdeb53:category": "match",
    "whisky-06ab9a6dac22f7d59e05:abv": "match",
    "whisky-06ab9a6dac22f7d59e05:bottlingType": "match",
@@ -1182,6 +1196,7 @@
    "whisky-0aee395c4ca6e1b1e76b:country": "match",
    "whisky-0aee395c4ca6e1b1e76b:distillery": "match",
    "whisky-0aee395c4ca6e1b1e76b:region": "match",
+   "whisky-0b11804f5d91648bf1a6:bottlingType": "match",
    "whisky-0b11804f5d91648bf1a6:category": "match",
    "whisky-0b11804f5d91648bf1a6:country": "match",
    "whisky-0b11804f5d91648bf1a6:region": "match",
@@ -1200,10 +1215,12 @@
    "whisky-0d5569b667ae800234b9:country": "match",
    "whisky-0d5569b667ae800234b9:distillery": "match",
    "whisky-0d5569b667ae800234b9:region": "match",
+   "whisky-0d8582567158c3f80492:bottlingType": "http-403",
    "whisky-0d8582567158c3f80492:category": "match",
    "whisky-0d8582567158c3f80492:country": "match",
    "whisky-0d8582567158c3f80492:distillery": "match",
    "whisky-0d8582567158c3f80492:region": "match",
+   "whisky-0d9aa62e13a36e2a6ed0:bottlingType": "match",
    "whisky-0d9aa62e13a36e2a6ed0:category": "match",
    "whisky-0d9aa62e13a36e2a6ed0:country": "match",
    "whisky-0d9aa62e13a36e2a6ed0:distillery": "match",
@@ -1264,6 +1281,7 @@
    "whisky-0f33b799ac616e324750:region": "match",
    "whisky-0f6f25785609b12d3895:abv": "match",
    "whisky-0f6f25785609b12d3895:ageStatement": "match",
+   "whisky-0f6f25785609b12d3895:bottlingType": "http-403",
    "whisky-0f6f25785609b12d3895:category": "match",
    "whisky-0f6f25785609b12d3895:country": "match",
    "whisky-0f6f25785609b12d3895:distillery": "match",
@@ -1289,6 +1307,7 @@
    "whisky-11cb8ef895603ba2395a:region": "match",
    "whisky-127c355867ea7cda9205:ageStatement": "match",
    "whisky-127c355867ea7cda9205:ageYears": "match",
+   "whisky-127c355867ea7cda9205:bottlingType": "match",
    "whisky-127c355867ea7cda9205:category": "match",
    "whisky-127c355867ea7cda9205:distillery": "match",
    "whisky-12fbae5086b98ba2a660:abv": "match",
@@ -1333,6 +1352,7 @@
    "whisky-17bc9c17b8083f6f87f8:country": "http-403",
    "whisky-17bc9c17b8083f6f87f8:distillery": "http-403",
    "whisky-17bc9c17b8083f6f87f8:region": "match",
+   "whisky-17ccb8d307306dfc4291:bottlingType": "match",
    "whisky-17ccb8d307306dfc4291:category": "match",
    "whisky-17ccb8d307306dfc4291:country": "match",
    "whisky-17ccb8d307306dfc4291:distillery": "match",
@@ -1531,8 +1551,6 @@
    "whisky-2d7c1be8b73083ee4780:country": "match",
    "whisky-2d7c1be8b73083ee4780:distillery": "match",
    "whisky-2db0a3b4e44ece02af3d:bottlingType": "match",
-   "whisky-2db0a3b4e44ece02af3d:category": "match",
-   "whisky-2db0a3b4e44ece02af3d:country": "match",
    "whisky-2db0a3b4e44ece02af3d:distillery": "match",
    "whisky-2db0a3b4e44ece02af3d:region": "match",
    "whisky-2db2fc9260238f2abe78:abv": "match",
@@ -1544,6 +1562,7 @@
    "whisky-2db2fc9260238f2abe78:distillery": "match",
    "whisky-2db2fc9260238f2abe78:region": "match",
    "whisky-2e9114b53f35aca13724:abv": "match",
+   "whisky-2e9114b53f35aca13724:bottlingType": "match",
    "whisky-2e9114b53f35aca13724:category": "match",
    "whisky-2e9114b53f35aca13724:country": "match",
    "whisky-2e9114b53f35aca13724:distillery": "match",
@@ -1570,6 +1589,8 @@
    "whisky-33e466b20907cf9aa756:country": "match",
    "whisky-33e466b20907cf9aa756:distillery": "match",
    "whisky-33e466b20907cf9aa756:region": "match",
+   "whisky-34456af5c0c6cb15d899:bottlingType": "match",
+   "whisky-34456af5c0c6cb15d899:category": "match",
    "whisky-34456af5c0c6cb15d899:distillery": "match",
    "whisky-34860ccbc1c32018bfc0:abv": "match",
    "whisky-34860ccbc1c32018bfc0:ageStatement": "match",
@@ -1592,8 +1613,13 @@
    "whisky-3615f4d954a7f3558b7a:distillery": "match",
    "whisky-37235c3e82b965c29d45:ageStatement": "match",
    "whisky-37235c3e82b965c29d45:ageYears": "match",
+   "whisky-37235c3e82b965c29d45:bottlingType": "match",
+   "whisky-37235c3e82b965c29d45:category": "match",
+   "whisky-37235c3e82b965c29d45:country": "match",
+   "whisky-37235c3e82b965c29d45:distillery": "match",
    "whisky-3841b24e6afea412855b:abv": "match",
    "whisky-3841b24e6afea412855b:ageStatement": "match",
+   "whisky-3841b24e6afea412855b:bottlingType": "match",
    "whisky-3841b24e6afea412855b:category": "match",
    "whisky-3841b24e6afea412855b:country": "match",
    "whisky-3841b24e6afea412855b:distillery": "match",
@@ -1616,8 +1642,10 @@
    "whisky-39695e22b91f2c2bdcbc:distillery": "match",
    "whisky-3a0b4350ae14610e2cc2:abv": "match",
    "whisky-3a0b4350ae14610e2cc2:category": "match",
+   "whisky-3a0b4350ae14610e2cc2:distillery": "match",
    "whisky-3a0b4350ae14610e2cc2:region": "match",
    "whisky-3a53eaa51a83a1845dc9:abv": "match",
+   "whisky-3a53eaa51a83a1845dc9:bottlingType": "match",
    "whisky-3a53eaa51a83a1845dc9:category": "match",
    "whisky-3a53eaa51a83a1845dc9:country": "match",
    "whisky-3a53eaa51a83a1845dc9:distillery": "match",
@@ -1657,6 +1685,8 @@
    "whisky-3f779c8b543ae6c25cfd:category": "match",
    "whisky-3f779c8b543ae6c25cfd:distillery": "match",
    "whisky-3f779c8b543ae6c25cfd:region": "match",
+   "whisky-41592e49781b66a0edb5:bottlingType": "match",
+   "whisky-41592e49781b66a0edb5:distillery": "match",
    "whisky-41a6756d77705b76bb79:abv": "match",
    "whisky-41a6756d77705b76bb79:ageStatement": "match",
    "whisky-41a6756d77705b76bb79:ageYears": "match",
@@ -1670,6 +1700,7 @@
    "whisky-42a6c3e8f91a91d1830b:country": "match",
    "whisky-42a6c3e8f91a91d1830b:distillery": "match",
    "whisky-42a6c3e8f91a91d1830b:region": "match",
+   "whisky-436c10d90630772bdc7b:bottlingType": "match",
    "whisky-436c10d90630772bdc7b:category": "match",
    "whisky-43800d221c55816aadae:abv": "match",
    "whisky-43800d221c55816aadae:bottlingType": "match",
@@ -1703,6 +1734,7 @@
    "whisky-47a178c8e4e60f2873bd:bottlingType": "match",
    "whisky-47a178c8e4e60f2873bd:category": "match",
    "whisky-47a178c8e4e60f2873bd:region": "match",
+   "whisky-47d6fccfa850488ae2b1:abv": "match",
    "whisky-47d6fccfa850488ae2b1:ageStatement": "http-403",
    "whisky-47d6fccfa850488ae2b1:ageYears": "http-403",
    "whisky-47d6fccfa850488ae2b1:bottlingType": "http-403",
@@ -1738,6 +1770,7 @@
    "whisky-498a00c6cb625270a77b:country": "match",
    "whisky-498a00c6cb625270a77b:distillery": "match",
    "whisky-498a00c6cb625270a77b:region": "match",
+   "whisky-49996f8cbaa261769912:bottlingType": "match",
    "whisky-49996f8cbaa261769912:category": "match",
    "whisky-4a59c642c0e9f056d19c:abv": "http-403",
    "whisky-4a59c642c0e9f056d19c:ageStatement": "http-403",
@@ -1785,6 +1818,7 @@
    "whisky-501df0d6a91eba8648e1:country": "match",
    "whisky-501df0d6a91eba8648e1:distillery": "match",
    "whisky-501df0d6a91eba8648e1:region": "match",
+   "whisky-5030a05634eed5450d3e:bottlingType": "match",
    "whisky-503303efb0f3c6cb3886:category": "match",
    "whisky-50df579fcb377353ceaa:abv": "match",
    "whisky-50df579fcb377353ceaa:bottlingType": "match",
@@ -1875,10 +1909,12 @@
    "whisky-613c05b96c52216c5061:abv": "match",
    "whisky-613c05b96c52216c5061:ageStatement": "match",
    "whisky-613c05b96c52216c5061:ageYears": "match",
+   "whisky-613c05b96c52216c5061:bottlingType": "match",
    "whisky-613c05b96c52216c5061:category": "match",
    "whisky-613c05b96c52216c5061:country": "match",
    "whisky-613c05b96c52216c5061:distillery": "match",
    "whisky-613c05b96c52216c5061:region": "match",
+   "whisky-617925e5f7908201f20f:bottlingType": "match",
    "whisky-617925e5f7908201f20f:category": "match",
    "whisky-61db344574facb27a4a7:abv": "match",
    "whisky-61db344574facb27a4a7:ageStatement": "match",
@@ -1937,9 +1973,12 @@
    "whisky-696eb6260002ce6a6d1c:bottlingType": "match",
    "whisky-696eb6260002ce6a6d1c:category": "match",
    "whisky-696eb6260002ce6a6d1c:distillery": "match",
+   "whisky-69abfe9f7573f4c769d7:bottlingType": "match",
    "whisky-69abfe9f7573f4c769d7:category": "match",
    "whisky-6a202c8a520eb893bd9d:abv": "match",
    "whisky-6a202c8a520eb893bd9d:ageStatement": "match",
+   "whisky-6a202c8a520eb893bd9d:bottlingType": "http-403",
+   "whisky-6a202c8a520eb893bd9d:category": "match",
    "whisky-6a202c8a520eb893bd9d:country": "match",
    "whisky-6a202c8a520eb893bd9d:distillery": "match",
    "whisky-6a202c8a520eb893bd9d:region": "match",
@@ -1957,6 +1996,8 @@
    "whisky-6d198036feae9566a18c:country": "match",
    "whisky-6d198036feae9566a18c:distillery": "match",
    "whisky-6d198036feae9566a18c:region": "match",
+   "whisky-6d1ef1c06c7840c4b947:bottlingType": "match",
+   "whisky-6d1ef1c06c7840c4b947:category": "match",
    "whisky-6d1ef1c06c7840c4b947:country": "match",
    "whisky-6d1ef1c06c7840c4b947:distillery": "match",
    "whisky-6d92782370636afeb743:bottlingType": "match",
@@ -1992,6 +2033,7 @@
    "whisky-6f99a70f98b5a5ee2487:country": "match",
    "whisky-6f99a70f98b5a5ee2487:distillery": "match",
    "whisky-6f99a70f98b5a5ee2487:region": "match",
+   "whisky-707d0f283e5aaf14a0e8:bottlingType": "http-403",
    "whisky-707d0f283e5aaf14a0e8:category": "match",
    "whisky-707d0f283e5aaf14a0e8:country": "match",
    "whisky-707d0f283e5aaf14a0e8:distillery": "match",
@@ -2052,12 +2094,15 @@
    "whisky-7583cbfa4efab1b85d23:country": "match",
    "whisky-7583cbfa4efab1b85d23:distillery": "match",
    "whisky-7583cbfa4efab1b85d23:region": "match",
+   "whisky-767844a19e271b9b2630:bottlingType": "match",
    "whisky-767844a19e271b9b2630:category": "match",
    "whisky-767844a19e271b9b2630:country": "match",
    "whisky-767844a19e271b9b2630:distillery": "match",
    "whisky-767844a19e271b9b2630:region": "match",
    "whisky-769831e124170d4fca74:bottlingType": "match",
    "whisky-769831e124170d4fca74:category": "match",
+   "whisky-769831e124170d4fca74:country": "match",
+   "whisky-769831e124170d4fca74:distillery": "match",
    "whisky-77a02fd9d1f524e0eb74:bottlingType": "match",
    "whisky-77a02fd9d1f524e0eb74:category": "match",
    "whisky-77a02fd9d1f524e0eb74:country": "match",
@@ -2104,6 +2149,8 @@
    "whisky-7bcbc8e0afe605d00b61:country": "match",
    "whisky-7bcbc8e0afe605d00b61:distillery": "match",
    "whisky-7bcbc8e0afe605d00b61:region": "match",
+   "whisky-7bcf40b8b8b8b46027ca:ageStatement": "match",
+   "whisky-7bcf40b8b8b8b46027ca:ageYears": "match",
    "whisky-7bcf40b8b8b8b46027ca:bottlingType": "match",
    "whisky-7bcf40b8b8b8b46027ca:category": "match",
    "whisky-7bcf40b8b8b8b46027ca:country": "match",
@@ -2214,6 +2261,8 @@
    "whisky-862fb90739cec81de33c:country": "http-403",
    "whisky-862fb90739cec81de33c:distillery": "http-403",
    "whisky-862fb90739cec81de33c:region": "match",
+   "whisky-866053729a257606fccb:bottlingType": "match",
+   "whisky-866053729a257606fccb:category": "match",
    "whisky-873c994dc9eb9f9ab41b:abv": "match",
    "whisky-873c994dc9eb9f9ab41b:ageStatement": "match",
    "whisky-873c994dc9eb9f9ab41b:ageYears": "match",
@@ -2249,6 +2298,7 @@
    "whisky-88d8fea9ba5a083d9cc6:country": "match",
    "whisky-88d8fea9ba5a083d9cc6:distillery": "match",
    "whisky-88d8fea9ba5a083d9cc6:region": "match",
+   "whisky-89eb6f8fed243689989a:bottlingType": "match",
    "whisky-89eb6f8fed243689989a:category": "match",
    "whisky-8b143f9407da17b4e4a3:bottlingType": "match",
    "whisky-8b143f9407da17b4e4a3:category": "match",
@@ -2264,6 +2314,7 @@
    "whisky-8b518830b8f63058bc8d:category": "match",
    "whisky-8b518830b8f63058bc8d:country": "match",
    "whisky-8b518830b8f63058bc8d:distillery": "match",
+   "whisky-8b518830b8f63058bc8d:region": "match",
    "whisky-8c5276a0cd4e0f6d2868:abv": "match",
    "whisky-8c5276a0cd4e0f6d2868:bottlingType": "match",
    "whisky-8c5276a0cd4e0f6d2868:category": "match",
@@ -2277,6 +2328,8 @@
    "whisky-8cccc1ced0a86c473a0b:country": "match",
    "whisky-8cccc1ced0a86c473a0b:distillery": "match",
    "whisky-8cccc1ced0a86c473a0b:region": "match",
+   "whisky-8ce20cf09db70bd0d1d0:bottlingType": "match",
+   "whisky-8ce20cf09db70bd0d1d0:category": "match",
    "whisky-8ce20cf09db70bd0d1d0:country": "match",
    "whisky-8ce20cf09db70bd0d1d0:distillery": "match",
    "whisky-8cfeb30a60b2d2a1c13e:abv": "match",
@@ -2345,11 +2398,13 @@
    "whisky-984b27a575e86d29a4b9:category": "match",
    "whisky-984b27a575e86d29a4b9:country": "match",
    "whisky-984b27a575e86d29a4b9:distillery": "match",
+   "whisky-9878460f1ae434fa7e24:bottlingType": "match",
    "whisky-9878460f1ae434fa7e24:category": "match",
    "whisky-98cac4c358bccc14e17a:abv": "match",
    "whisky-98cac4c358bccc14e17a:bottlingType": "match",
    "whisky-98cac4c358bccc14e17a:category": "match",
    "whisky-98cac4c358bccc14e17a:country": "match",
+   "whisky-98cac4c358bccc14e17a:distillery": "match",
    "whisky-98d598c14f5381650681:abv": "match",
    "whisky-98d598c14f5381650681:ageStatement": "match",
    "whisky-98d598c14f5381650681:ageYears": "match",
@@ -2389,8 +2444,8 @@
    "whisky-9af21a5110d6f16b45b8:country": "match",
    "whisky-9af21a5110d6f16b45b8:distillery": "match",
    "whisky-9af21a5110d6f16b45b8:region": "match",
-   "whisky-9b67b5c494e8395c61eb:abv": "http-429",
-   "whisky-9b67b5c494e8395c61eb:ageStatement": "http-429",
+   "whisky-9b67b5c494e8395c61eb:abv": "match",
+   "whisky-9b67b5c494e8395c61eb:ageStatement": "match",
    "whisky-9b67b5c494e8395c61eb:bottlingType": "match",
    "whisky-9b67b5c494e8395c61eb:category": "match",
    "whisky-9b67b5c494e8395c61eb:country": "match",
@@ -2427,6 +2482,7 @@
    "whisky-9d78cb05f6247bb41bfa:bottlingType": "match",
    "whisky-9d78cb05f6247bb41bfa:category": "match",
    "whisky-9d78cb05f6247bb41bfa:country": "match",
+   "whisky-9d78cb05f6247bb41bfa:distillery": "match",
    "whisky-9d8bd89fd310a697e6f9:abv": "http-429",
    "whisky-9d8bd89fd310a697e6f9:ageStatement": "http-429",
    "whisky-9d8bd89fd310a697e6f9:ageYears": "http-429",
@@ -2472,16 +2528,21 @@
    "whisky-a52debc42e1b2831cf8d:country": "match",
    "whisky-a52debc42e1b2831cf8d:distillery": "match",
    "whisky-a52debc42e1b2831cf8d:region": "match",
+   "whisky-a53d9c00b73435949e00:bottlingType": "match",
+   "whisky-a53d9c00b73435949e00:category": "match",
    "whisky-a54b0615d9cac9582059:bottlingType": "match",
    "whisky-a54b0615d9cac9582059:category": "match",
    "whisky-a66db14e90f1dc3d901a:abv": "match",
    "whisky-a66db14e90f1dc3d901a:ageStatement": "match",
    "whisky-a66db14e90f1dc3d901a:ageYears": "match",
    "whisky-a66db14e90f1dc3d901a:category": "match",
+   "whisky-a66db14e90f1dc3d901a:country": "match",
+   "whisky-a66db14e90f1dc3d901a:distillery": "match",
    "whisky-a76baf1ea8dc213662d2:bottlingType": "match",
    "whisky-a76baf1ea8dc213662d2:category": "match",
    "whisky-a76baf1ea8dc213662d2:country": "match",
    "whisky-a76baf1ea8dc213662d2:distillery": "match",
+   "whisky-a8147a3cf12ddbfa3608:bottlingType": "match",
    "whisky-a8147a3cf12ddbfa3608:category": "match",
    "whisky-a8147a3cf12ddbfa3608:distillery": "match",
    "whisky-a81bec74a663bf52a960:bottlingType": "match",
@@ -2528,8 +2589,10 @@
    "whisky-abc6d62a813ebb7fc794:ageStatement": "match",
    "whisky-abc6d62a813ebb7fc794:ageYears": "match",
    "whisky-abc6d62a813ebb7fc794:bottlingType": "match",
+   "whisky-abc6d62a813ebb7fc794:category": "match",
    "whisky-abc6d62a813ebb7fc794:country": "match",
    "whisky-abc6d62a813ebb7fc794:distillery": "match",
+   "whisky-ad1d7a55b1d530041841:bottlingType": "match",
    "whisky-ad1d7a55b1d530041841:category": "match",
    "whisky-ad1d7a55b1d530041841:country": "match",
    "whisky-ad1d7a55b1d530041841:distillery": "match",
@@ -2538,6 +2601,7 @@
    "whisky-ae4e024a679ac298708d:country": "match",
    "whisky-ae4e024a679ac298708d:distillery": "match",
    "whisky-ae4e024a679ac298708d:region": "match",
+   "whisky-aee0134f87f4a11c01cb:abv": "match",
    "whisky-aee0134f87f4a11c01cb:category": "match",
    "whisky-aee0134f87f4a11c01cb:country": "match",
    "whisky-aee0134f87f4a11c01cb:distillery": "match",
@@ -2553,9 +2617,11 @@
    "whisky-b00e7c82fae20590555b:country": "match",
    "whisky-b00e7c82fae20590555b:distillery": "match",
    "whisky-b00e7c82fae20590555b:region": "match",
+   "whisky-b02630af69b84c73644c:bottlingType": "match",
    "whisky-b02630af69b84c73644c:category": "match",
    "whisky-b02630af69b84c73644c:country": "match",
    "whisky-b02630af69b84c73644c:distillery": "match",
+   "whisky-b07c87161877dbe79a3a:bottlingType": "match",
    "whisky-b07c87161877dbe79a3a:category": "match",
    "whisky-b287ad0a9b00f939b648:abv": "match",
    "whisky-b287ad0a9b00f939b648:bottlingType": "match",
@@ -2642,6 +2708,7 @@
    "whisky-ba15a928e53e77ad4c2c:abv": "match",
    "whisky-ba15a928e53e77ad4c2c:ageStatement": "match",
    "whisky-ba15a928e53e77ad4c2c:ageYears": "match",
+   "whisky-ba15a928e53e77ad4c2c:bottlingType": "http-403",
    "whisky-ba15a928e53e77ad4c2c:category": "match",
    "whisky-ba15a928e53e77ad4c2c:country": "match",
    "whisky-ba15a928e53e77ad4c2c:distillery": "match",
@@ -2664,6 +2731,7 @@
    "whisky-ba9b6d7df6d63373f242:country": "match",
    "whisky-ba9b6d7df6d63373f242:distillery": "match",
    "whisky-ba9b6d7df6d63373f242:region": "match",
+   "whisky-baf143fc6cf92c805508:bottlingType": "match",
    "whisky-bb61fde276f0ebe48eba:category": "match",
    "whisky-bb61fde276f0ebe48eba:region": "match",
    "whisky-bcf0481ecaf57d82fe55:category": "match",
@@ -2678,6 +2746,7 @@
    "whisky-be460e0b804a743c0bd5:country": "match",
    "whisky-be460e0b804a743c0bd5:distillery": "match",
    "whisky-be460e0b804a743c0bd5:region": "match",
+   "whisky-be4e62a176b92ea4ca25:bottlingType": "match",
    "whisky-be4e62a176b92ea4ca25:category": "match",
    "whisky-c018ce82c503b396adef:bottlingType": "match",
    "whisky-c018ce82c503b396adef:category": "match",
@@ -2705,12 +2774,14 @@
    "whisky-c1bb218205f93ef8ad28:ageYears": "match",
    "whisky-c1bb218205f93ef8ad28:bottlingType": "match",
    "whisky-c1bb218205f93ef8ad28:category": "match",
+   "whisky-c1bb218205f93ef8ad28:country": "match",
    "whisky-c1bb218205f93ef8ad28:distillery": "match",
    "whisky-c1eb79b9916573585f4a:bottlingType": "match",
    "whisky-c1eb79b9916573585f4a:category": "match",
    "whisky-c1eb79b9916573585f4a:country": "match",
    "whisky-c1eb79b9916573585f4a:distillery": "match",
    "whisky-c1eb79b9916573585f4a:region": "match",
+   "whisky-c20d3581398c2028eb84:bottlingType": "match",
    "whisky-c20d3581398c2028eb84:category": "match",
    "whisky-c259a1847eca42fabad3:abv": "match",
    "whisky-c259a1847eca42fabad3:ageStatement": "match",
@@ -2726,6 +2797,7 @@
    "whisky-c3340a08319b81f82ecc:distillery": "match",
    "whisky-c3340a08319b81f82ecc:region": "match",
    "whisky-c3927ebd0e529b316cf9:abv": "match",
+   "whisky-c3927ebd0e529b316cf9:bottlingType": "match",
    "whisky-c3927ebd0e529b316cf9:category": "match",
    "whisky-c3927ebd0e529b316cf9:country": "match",
    "whisky-c3927ebd0e529b316cf9:distillery": "match",
@@ -2747,6 +2819,8 @@
    "whisky-c630108107c416d67be8:country": "http-403",
    "whisky-c630108107c416d67be8:distillery": "http-403",
    "whisky-c630108107c416d67be8:region": "http-403",
+   "whisky-c6583f90954fd1461c23:bottlingType": "match",
+   "whisky-c6583f90954fd1461c23:category": "match",
    "whisky-c6f98fff372820ebaa2a:abv": "http-403",
    "whisky-c6f98fff372820ebaa2a:ageStatement": "http-403",
    "whisky-c6f98fff372820ebaa2a:ageYears": "http-403",
@@ -2822,6 +2896,7 @@
    "whisky-ce3c6c7af1e5f267f8bc:region": "match",
    "whisky-ce4a55a4e439b388b589:bottlingType": "match",
    "whisky-ce4a55a4e439b388b589:category": "match",
+   "whisky-ce5f780a573b290d8dc0:bottlingType": "match",
    "whisky-ce5f780a573b290d8dc0:category": "match",
    "whisky-ce6c5e305fe48e5db165:abv": "match",
    "whisky-ce6c5e305fe48e5db165:ageStatement": "match",
@@ -2831,6 +2906,7 @@
    "whisky-ce6c5e305fe48e5db165:country": "match",
    "whisky-ce6c5e305fe48e5db165:distillery": "match",
    "whisky-ce6c5e305fe48e5db165:region": "match",
+   "whisky-ceec5324659ab2f955fa:bottlingType": "match",
    "whisky-ceec5324659ab2f955fa:category": "match",
    "whisky-ceec5324659ab2f955fa:country": "match",
    "whisky-ceec5324659ab2f955fa:distillery": "match",
@@ -2950,8 +3026,11 @@
    "whisky-daf14dbb0b504fb776eb:country": "match",
    "whisky-daf14dbb0b504fb776eb:distillery": "match",
    "whisky-dc9475e24b870c68162d:bottlingType": "match",
+   "whisky-dc9475e24b870c68162d:category": "match",
    "whisky-dc9475e24b870c68162d:country": "match",
    "whisky-dc9475e24b870c68162d:region": "match",
+   "whisky-dcd9047f2b422713dcfc:bottlingType": "http-403",
+   "whisky-dcd9047f2b422713dcfc:category": "http-403",
    "whisky-dcd9047f2b422713dcfc:country": "match",
    "whisky-dcd9047f2b422713dcfc:distillery": "match",
    "whisky-dcd9047f2b422713dcfc:region": "match",
@@ -2999,6 +3078,7 @@
    "whisky-e0cb136f9669d38d1e2b:country": "match",
    "whisky-e0cb136f9669d38d1e2b:distillery": "match",
    "whisky-e0cb136f9669d38d1e2b:region": "match",
+   "whisky-e47db9557916a74775af:bottlingType": "match",
    "whisky-e47db9557916a74775af:category": "match",
    "whisky-e52f78468601e8cc934d:abv": "match",
    "whisky-e52f78468601e8cc934d:ageStatement": "match",
@@ -3021,6 +3101,7 @@
    "whisky-e5af212f719b79bee214:category": "match",
    "whisky-e5af212f719b79bee214:country": "match",
    "whisky-e5af212f719b79bee214:region": "match",
+   "whisky-e712d8b03aa18c9f8b51:bottlingType": "match",
    "whisky-e712d8b03aa18c9f8b51:category": "match",
    "whisky-e712d8b03aa18c9f8b51:country": "match",
    "whisky-e712d8b03aa18c9f8b51:distillery": "match",
@@ -3092,8 +3173,11 @@
    "whisky-ef6beae904510313a4e5:region": "match",
    "whisky-efd897ae032c8a13625e:bottlingType": "match",
    "whisky-efd897ae032c8a13625e:category": "match",
+   "whisky-f1a5616fef062227d8b3:abv": "match",
    "whisky-f1a5616fef062227d8b3:ageStatement": "match",
    "whisky-f1a5616fef062227d8b3:bottlingType": "match",
+   "whisky-f1a5616fef062227d8b3:category": "match",
+   "whisky-f1a5616fef062227d8b3:country": "match",
    "whisky-f1d9a3f39fe5ae4d73ee:ageStatement": "match",
    "whisky-f1d9a3f39fe5ae4d73ee:ageYears": "match",
    "whisky-f1d9a3f39fe5ae4d73ee:bottlingType": "match",
@@ -3123,6 +3207,7 @@
    "whisky-f3edfc0609959e78bec9:bottlingType": "match",
    "whisky-f3edfc0609959e78bec9:category": "match",
    "whisky-f3edfc0609959e78bec9:country": "match",
+   "whisky-f3edfc0609959e78bec9:distillery": "match",
    "whisky-f4d718a26a273ef33029:category": "match",
    "whisky-f547895e8f975fb84f46:bottlingType": "match",
    "whisky-f547895e8f975fb84f46:category": "match",
@@ -3137,6 +3222,7 @@
    "whisky-f62da92aee469b7c95a4:distillery": "match",
    "whisky-f62da92aee469b7c95a4:region": "match",
    "whisky-f6afae579a2ab1b2e367:abv": "match",
+   "whisky-f6afae579a2ab1b2e367:bottlingType": "match",
    "whisky-f6afae579a2ab1b2e367:category": "match",
    "whisky-f6afae579a2ab1b2e367:country": "match",
    "whisky-f6afae579a2ab1b2e367:distillery": "match",
@@ -3164,6 +3250,7 @@
    "whisky-f9991f7e8cf47f64da39:distillery": "match",
    "whisky-f9991f7e8cf47f64da39:region": "match",
    "whisky-fadafd73e7e03089fa57:abv": "match",
+   "whisky-fadafd73e7e03089fa57:ageStatement": "match",
    "whisky-fadafd73e7e03089fa57:bottlingType": "match",
    "whisky-fadafd73e7e03089fa57:category": "match",
    "whisky-fadafd73e7e03089fa57:country": "match",
@@ -3268,9 +3355,6 @@
    "unresolved": []
   },
   "whisky-0134e9e3f63393c42b53": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 51,
     "ageStatement": "nas",
@@ -3844,16 +3928,21 @@
     "region": "Islay"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "bottled on 23 January 2020 as a distillery bottling ... Distillery: Bunnahabhain Bottler: Distillery Bottling",
+     "source": "https://whiskyhunter.net/base/bunnahabhain-2005-burgundy-finish-700-ml-607"
+    },
     "category": {
      "quote": "Bunnahabhain is known for its iconic, unpeated Islay Single Malt Whisky",
      "source": "https://bunnahabhain.com/products/12-year-old-cask-strength-2025-edition"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Bunnahabhain Burgundy Finish",
-   "notes": "No fetchable page. | Category from distillery's own site.",
+   "notes": "No fetchable page. | Category from distillery's own site. | Matches stored 14yo / 60.7% (distilled 10 Oct 2005, 600 bottles).",
    "status": "partial",
    "unresolved": [
     {
@@ -3875,10 +3964,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Only a Whiskybase entry (Bunnahabhain 2005, 14yo, Burgundy finish, bottled 2020) surfaced; Whiskybase returns 403 and no fetchable page names the bottler."
     }
    ]
   },
@@ -4309,9 +4394,6 @@
    ]
   },
   "whisky-0aee395c4ca6e1b1e76b": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 54,
     "ageStatement": "years",
@@ -4395,6 +4477,10 @@
     "region": "Lowland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Glenkinchie 12 Year Old Single Malt Scotch Whisky, 750ml... Diageo Careers",
+     "source": "https://www.malts.com/en-us/products/glenkinchie-12-year-old-single-malt-scotch-whisky-750ml"
+    },
     "category": {
      "quote": "is a single malt Scotch whisky distillery in East Lothian",
      "source": "https://en.wikipedia.org/wiki/Glenkinchie_distillery"
@@ -4409,12 +4495,13 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "region": "Lowland"
    },
    "name": "Glenkinchie",
-   "notes": "Stored values confirmed.",
+   "notes": "Stored values confirmed. | Glenkinchie 12 Year Old is listed on Malts.com, the Diageo-operated site; Wikipedia says Diageo owns Glenkinchie.",
    "status": "partial",
    "unresolved": [
     {
@@ -4427,10 +4514,6 @@
     },
     {
      "field": "ageYears",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "bottlingType",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
@@ -4645,12 +4728,12 @@
     "region": "Islands"
    },
    "name": "Jura Brooklyn",
-   "notes": "Stored values all match.",
+   "notes": "Stored values all match. | Likely an official Isle of Jura Distillery US release (snippets: 'Distiller/Bottler Name Isle of Jura Distillery', 'Jura distiller Willie Tait created this whisky'), but not verifiable from a fetched page.",
    "status": "verified",
    "unresolved": [
     {
      "field": "bottlingType",
-     "why": "Jura Brooklyn not listed on any fetchable page (Jura site and Wikipedia omit it)."
+     "why": "No fetchable page states who bottled Jura Brooklyn: jurawhisky.com (incl. previous-releases) does not list it, caskers.com and distiller.com return 403, bartenderevents.com does not resolve; thewhiskeywash.com review gives no bottler. Search snippets suggest a Jura distillery release (US-only) but nothing fetched proves it."
     }
    ]
   },
@@ -4672,6 +4755,10 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Valkyrie is the first in a series of three special Viking Legend releases",
+     "source": "https://www.highlandparkwhisky.com/valkyrie"
+    },
     "category": {
      "quote": "Highland Park distillery is an Island single malt Scotch whisky distillery",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -4690,6 +4777,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -4702,7 +4790,7 @@
     "region": "Islands"
    },
    "name": "Highland Park Valkyrie",
-   "notes": "Stored region Highland is wrong; Orkney is in the Islands region.",
+   "notes": "Stored region Highland is wrong; Orkney is in the Islands region. | Distillery's own Valkyrie page (45.9%, 700ml).",
    "status": "corrected",
    "unresolved": [
     {
@@ -4712,10 +4800,6 @@
     {
      "field": "ageStatement",
      "why": "No fetchable page states the age statement."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names Valkyrie; Highland Park site blocked (403) and Wikipedia does not list it."
     }
    ]
   },
@@ -4737,6 +4821,10 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Highland Park Dark Origins is the latest addition to the Highland Park Core range of whiskies",
+     "source": "https://www.scotchmaltwhisky.co.uk/highlandparkdarkorigins.htm"
+    },
     "category": {
      "quote": "is an Island single malt Scotch whisky distillery located in Kirkwall",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -4755,6 +4843,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -4767,7 +4856,7 @@
     "region": "Islands"
    },
    "name": "Highland Park Dark Origins",
-   "notes": "Stored region Highland is wrong; Orkney is Islands. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Stored region Highland is wrong; Orkney is Islands. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Dark Origins is no longer listed on highlandparkwhisky.com; a 2014 launch article calls it the latest addition to Highland Park's own core range (Whisky Advocate also: 'a new addition to Highland Park's core range').",
    "status": "partial",
    "unresolved": [
     {
@@ -4781,17 +4870,11 @@
     {
      "field": "ageYears",
      "why": "Product pages blocked."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
   "whisky-0dc766d37c9351a0a0c5": {
-   "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 48,
     "ageStatement": "unknown",
@@ -4845,17 +4928,21 @@
     },
     "region": "Islay"
    },
+   "mergeInto": {
+    "id": "whisky-3b403906db0f475d3741",
+    "why": "The same Laphroaig Quarter Cask at 48%, tasted in 2012 and 2020. Merged so one whisky carries both tastings; no score changes."
+   },
    "name": "Laphroaig Quarter Cask",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | Search snippets (The Whisky Company, PalateProof) say NAS but could not be fetched.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
-     "why": "No fetched page states Quarter Cask has no age statement."
+     "why": "laphroaig.com Quarter Cask page (fetched) gives maturation but no age statement; Wikipedia Laphroaig page gives no age for Quarter Cask; Whisky Exchange 403, The Whisky Company AU captcha-redirected, Whiskybase 403."
     },
     {
      "field": "ageYears",
-     "why": "Depends on ageStatement; unproven."
+     "why": "Depends on ageStatement; no fetched page states Quarter Cask carries no age statement."
     }
    ]
   },
@@ -4914,9 +5001,7 @@
    ]
   },
   "whisky-0dfff9d16eca3ca43ca1": {
-   "acknowledge": {
-    "discrepancy:abv": "Official Double Cask is 46% but the club recorded 51.5%; this may be a different batch or bottling, so the club's value is kept and flagged for the owner."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 51.5,
     "ageStatement": "nas",
@@ -5084,9 +5169,7 @@
    ]
   },
   "whisky-0e6e7b9ff8ef57a4ca92": {
-   "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 40,
     "ageStatement": "years",
@@ -5152,6 +5235,10 @@
    },
    "name": "Aberfeldy",
    "notes": "Stored values match the fetched Aberfeldy 12 product facts.",
+   "rename": {
+    "to": "Aberfeldy 12",
+    "why": "The 2014 Aberfeldy is the 12 year old; the club's 2018 and 2020 Aberfeldy is a different, 16 year old whisky that shared the name."
+   },
    "status": "verified",
    "unresolved": []
   },
@@ -5225,9 +5312,7 @@
    "unresolved": []
   },
   "whisky-0f047af409bc6c389eaa": {
-   "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 40,
     "ageStatement": "years",
@@ -5293,6 +5378,10 @@
    },
    "name": "Aberfeldy",
    "notes": "Stored values match the fetched Aberfeldy 16 product facts.",
+   "rename": {
+    "to": "Aberfeldy 16",
+    "why": "The 2018 and 2020 Aberfeldy is the 16 year old; the club's 2014 Aberfeldy is a different, 12 year old whisky that shared the name."
+   },
    "status": "verified",
    "unresolved": []
   },
@@ -5383,6 +5472,10 @@
      "quote": "Einar is bottled at 40% ABV with no age statement",
      "source": "https://whiskeyful.com/reviews/highland-park-einar"
     },
+    "bottlingType": {
+     "quote": "Released in 2013, Einar is part of The Warrior Series, a collection of single malts created for Duty-Free",
+     "source": "https://www.highlandparkwhisky.com/einar"
+    },
     "category": {
      "quote": "is an Island single malt Scotch whisky distillery located in Kirkwall",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -5403,6 +5496,7 @@
    "fields": {
     "abv": 40,
     "ageStatement": "nas",
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -5415,14 +5509,9 @@
     "region": "Islands"
    },
    "name": "Highland Park Einar",
-   "notes": "ABV and NAS confirmed by a review site; official page blocked. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "ABV and NAS confirmed by a review site; official page blocked. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Listed on the distillery's own website as its Warrior Series Duty-Free release (40%, 1 litre).",
    "status": "partial",
-   "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
-    }
-   ]
+   "unresolved": []
   },
   "whisky-10398cbda9b86dc0ce6f": {
    "club": {
@@ -5680,6 +5769,10 @@
      "quote": "âgé de 23 ans",
      "source": "https://www.millesima.fr/spirits/glenmorangie-grand-vintage-malt-1997.html"
     },
+    "bottlingType": {
+     "quote": "Prestige Range: 18, 19, 25, Signet, Pride 1981, Pride 1978, Pride 1974, and Grand Vintage Malt 1990",
+     "source": "https://en.wikipedia.org/wiki/Glenmorangie"
+    },
     "category": {
      "quote": "Single Malt Whisky",
      "source": "https://www.millesima.fr/spirits/glenmorangie-grand-vintage-malt-1997.html"
@@ -5692,6 +5785,7 @@
    "fields": {
     "ageStatement": "years",
     "ageYears": 23,
+    "bottlingType": "official",
     "category": "single-malt",
     "distillery": {
      "kind": "single",
@@ -5702,7 +5796,7 @@
     }
    },
    "name": "Glenmorangie Grand Vintage 1997",
-   "notes": "Aged 23 years per retailer; ABV not confirmed by a fetched page. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Aged 23 years per retailer; ABV not confirmed by a fetched page. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Evidence is series-level: Wikipedia lists Grand Vintage Malt as a Glenmorangie Prestige Range bottling (the 1990 release). The 1997 release is the same series, but no fetched page names it. glenmorangie.com returned 429 for en-us and en-gb, and Forbes returned 403.",
    "status": "partial",
    "unresolved": [
     {
@@ -5716,10 +5810,6 @@
     {
      "field": "region",
      "why": "Not stated on any successfully fetched page."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
@@ -6143,6 +6233,10 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Scapa Skiren The Orcadian...Produced by Scapa Distillery in the Orkney Islands",
+     "source": "https://whiskynet.pl/en/whisky/scapa-skiren-the-orcadian"
+    },
     "category": {
      "quote": "still producing a single malt whisky",
      "source": "https://en.wikipedia.org/wiki/Scapa_distillery"
@@ -6161,6 +6255,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -6173,7 +6268,7 @@
     "region": "Islands"
    },
    "name": "Scapa The Orcadian",
-   "notes": "Stored region was Highland but Wikipedia lists Scapa as Island (Orkney); ABV for this release not matched. | Not matched.",
+   "notes": "Stored region was Highland but Wikipedia lists Scapa as Island (Orkney); ABV for this release not matched. | Not matched. | 'The Orcadian' is the range name on Scapa's own Skiren/Glansa/16 bottles (all 40%, owned by Chivas Brothers/Pernod Ricard); the stored label names no expression, so this is matched at range level. scapawhisky.com returns 403.",
    "status": "corrected",
    "unresolved": [
     {
@@ -6183,10 +6278,6 @@
     {
      "field": "ageStatement",
      "why": "No fetchable page found for this exact release."
-    },
-    {
-     "field": "bottlingType",
-     "why": "Wikipedia lists only Skiren and Glansa; scapawhisky.com returned 403; no page names The Orcadian"
     }
    ]
   },
@@ -6619,12 +6710,12 @@
     "country": "Canada"
    },
    "name": "Gooderham's Centennial",
-   "notes": "Vintage 1962/1977 bottling; Old Spirits Company page supports a 15-year age and 40% for this Centennial bottling. | Official release by brand owner Hiram Walker & Sons.",
+   "notes": "Vintage 1962/1977 bottling; Old Spirits Company page supports a 15-year age and 40% for this Centennial bottling. | Official release by brand owner Hiram Walker & Sons. | Three fetches used (oldspiritscompany 429 then plain HTTP ok, canadianwhisky.org ok): no page names the distillery that made the liquid.",
    "status": "partial",
    "unresolved": [
     {
      "field": "distillery",
-     "why": "Page says Hiram Walker & Sons owned the Gooderham & Worts distillery and brand but does not state which distillery produced the liquid."
+     "why": "canadianwhisky.org says only that Hiram Walker & Sons 'owned Gooderham & Worts distillery and brand' when it released the Centennial 15yo; Old Spirits Company (re-fetched) names no distillery; Wikipedia on Gooderham and Worts does not say where this blend was distilled."
     }
    ]
   },
@@ -7013,9 +7104,6 @@
    ]
   },
   "whisky-25b04a60109a8f34e33d": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 52,
     "ageStatement": "years",
@@ -8068,9 +8156,6 @@
    "unresolved": []
   },
   "whisky-2cad186ffd34c4e44f2a": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 47,
     "ageStatement": "years",
@@ -8287,14 +8372,6 @@
      "quote": "Morrison Bowmore also uses the McClelland...name for unspecified single malt bottling from the Lowland, Highland, Islay and Speyside whisky-producing regions",
      "source": "https://scotchwhisky.com/whiskypedia/2606/morrison-bowmore-distillers/"
     },
-    "category": {
-     "quote": "McClelland's is a brand of single malt Scotch whiskies representing Scotland's four key whisky-producing regions",
-     "source": "https://www.empirewine.com/liquor/mcclellands-islay-750ml-h2716/"
-    },
-    "country": {
-     "quote": "McClelland's is a brand of single malt Scotch whiskies representing Scotland's four key whisky-producing regions",
-     "source": "https://www.empirewine.com/liquor/mcclellands-islay-750ml-h2716/"
-    },
     "distillery": {
      "quote": "name for unspecified single malt bottling from the Lowland, Highland, Islay and Speyside whisky-producing regions",
      "source": "https://scotchwhisky.com/whiskypedia/2606/morrison-bowmore-distillers/"
@@ -8306,8 +8383,6 @@
    },
    "fields": {
     "bottlingType": "official",
-    "category": "single-malt",
-    "country": "Scotland",
     "distillery": {
      "kind": "undisclosed",
      "names": [],
@@ -8322,6 +8397,14 @@
     {
      "field": "abv",
      "why": "Fetchable page did not show ABV."
+    },
+    {
+     "field": "category",
+     "why": "The quoted text was not found on the cited page when it was re-fetched."
+    },
+    {
+     "field": "country",
+     "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
   },
@@ -8413,6 +8496,10 @@
      "quote": "Laphroaig PX cask, 48%",
      "source": "https://whiskyadvocate.com/Laphroaig-PX-Cask-48"
     },
+    "bottlingType": {
+     "quote": "Triple aged in ex-Bourbon barrels, quarter casks and Pedro Ximénez sherry butts... a triple maturation process lends a layered complexity and smooth texture to our Laphroaig",
+     "source": "https://www.laphroaig.com/global-travel-retail/px-cask"
+    },
     "category": {
      "quote": "Category: Single Malt Scotch",
      "source": "https://whiskyadvocate.com/Laphroaig-PX-Cask-48"
@@ -8432,6 +8519,7 @@
    },
    "fields": {
     "abv": 48.0,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -8444,16 +8532,12 @@
     "region": "Islay"
    },
    "name": "Laphroaig PX",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | Laphroaig's own website lists PX Cask as its product ('our Laphroaig PX Cask').",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "WA page gives no age statement"
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetched page names Laphroaig PX Cask (48%) as a distillery release; only the 2021 Cairdeas PX is mentioned."
     }
    ]
   },
@@ -8772,12 +8856,22 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Owning a barrel with unique and high quality High Coast whisky, yourself, with friends or via your company or whisky whisky club... contact us and decide how your label will look",
+     "source": "https://www.highcoastwhisky.se/en/cask-owner"
+    },
+    "category": {
+     "quote": "around 50-60 bottles of lovely single malt whisky with a personal touch",
+     "source": "https://www.highcoastwhisky.se/en/cask-owner"
+    },
     "distillery": {
      "quote": "Box / High Coast",
      "source": "https://whiskyauction.com/item/3895438"
     }
    },
    "fields": {
+    "bottlingType": "private-label",
+    "category": "single-malt",
     "distillery": {
      "kind": "single",
      "names": [
@@ -8787,7 +8881,7 @@
     }
    },
    "name": "High Coast private bottling PX cask",
-   "notes": "Different cask found, so only the distillery is evidenced. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Different cask found, so only the distillery is evidenced. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | High Coast's cask-owner programme: owners fill and mature a cask at the distillery, then bottle it under a label they design. 'Private bottling' is therefore classed private-label. The distillery's own page does not say who ran this particular bottling, and 'official' is the alternative reading.",
    "status": "partial",
    "unresolved": [
     {
@@ -8797,14 +8891,6 @@
     {
      "field": "ageYears",
      "why": "No matching source."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
-    },
-    {
-     "field": "category",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
@@ -9027,14 +9113,38 @@
     "ageYears": {
      "quote": "10 years",
      "source": "https://www.tastingcollection.com/nl_en/nomad-10-years-reserve-triple-cask-70cl.html"
+    },
+    "bottlingType": {
+     "quote": "Nomad Reserve 10 Years Triple Cask",
+     "source": "https://www.gonzalezbyass.com/index.php/en/wineries-brands/nomad"
+    },
+    "category": {
+     "quote": "Sorte Blended Whisky",
+     "source": "https://web.archive.org/web/20260224194602/https://www.whisky.de/shop/artikel/Nomad-Outland-Whisky-Reserve-Triple-Cask-10-Jahre.html"
+    },
+    "country": {
+     "quote": "Born in Scotland, finished in Jerez",
+     "source": "https://www.gonzalezbyass.com/index.php/en/wineries-brands/nomad"
+    },
+    "distillery": {
+     "quote": "Richard Paterson stellte Nomad aus mehreren 5- bis 9-jährigen schottischen Single Malts und einem kleinen Teil Grain Whiskys zusammen",
+     "source": "https://web.archive.org/web/20260224194602/https://www.whisky.de/shop/artikel/Nomad-Outland-Whisky-Reserve-Triple-Cask-10-Jahre.html"
     }
    },
    "fields": {
     "ageStatement": "years",
-    "ageYears": 10
+    "ageYears": 10,
+    "bottlingType": "official",
+    "category": "blended",
+    "country": "Scotland",
+    "distillery": {
+     "kind": "blend",
+     "names": [],
+     "reason": "Blend by Richard Paterson of several 5-9 year old Scottish single malts plus a small proportion of grain whisky; component distilleries not named"
+    }
    },
    "name": "Nomad Reserve Triple Cask",
-   "notes": "Only the 10 year age could be quoted.",
+   "notes": "Only the 10 year age could be quoted. | Country set to Scotland (distilled and blended in Scotland, finished in Jerez) although the owner Gonzalez Byass is Spanish and some retailers list Spain. whisky.de is 403 to plain clients, so a Wayback snapshot is cited.",
    "status": "partial",
    "unresolved": [
     {
@@ -9042,20 +9152,8 @@
      "why": "43.1% not visible in fetchable page text."
     },
     {
-     "field": "bottlingType",
-     "why": "Only fetchable source is a Gonzalez Byass PDF (not text-checkable); whisky.de returns 403."
-    },
-    {
-     "field": "category",
-     "why": "Same."
-    },
-    {
-     "field": "country",
-     "why": "Sources conflict: retailer says origin Spain, producer says Scotch blend finished in Jerez."
-    },
-    {
-     "field": "distillery",
-     "why": "Not fetchable; producer describes only a blend of Scottish malts and grain."
+     "field": "region",
+     "why": "A blend of malts from several Scottish regions with the distilleries undisclosed, so no single region applies."
     }
    ]
   },
@@ -9082,6 +9180,10 @@
      "quote": "Highland Park Magnus is a non-age-statement single malt",
      "source": "https://thedailypour.com/spirit/highland-park-magnus/"
     },
+    "bottlingType": {
+     "quote": "said Gordon Motion, Highland Park Master Whisky Maker, in a prepared statement",
+     "source": "https://thewhiskeywash.com/scotch-whiskey/highland-park-magnus-heavy-sherry-cask-influence/"
+    },
     "category": {
      "quote": "Highland Park Magnus is a non-age-statement single malt",
      "source": "https://thedailypour.com/spirit/highland-park-magnus/"
@@ -9102,6 +9204,7 @@
    "fields": {
     "abv": 40,
     "ageStatement": "nas",
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -9114,14 +9217,9 @@
     "region": "Islands"
    },
    "name": "Highland Park Magnus",
-   "notes": "Stored ABV and NAS confirmed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Stored ABV and NAS confirmed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Magnus is no longer on highlandparkwhisky.com; launch article quotes Highland Park's Master Whisky Maker announcing Magnus as a North America-only Highland Park release.",
    "status": "partial",
-   "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
-    }
-   ]
+   "unresolved": []
   },
   "whisky-38ec90a1688f74c3cbcf": {
    "club": {
@@ -9371,6 +9469,10 @@
      "quote": "Red Wine Barriques Islay Single Malt",
      "source": "https://topwhiskies.com/products/mactalla-red-wine-barriques-islay-single-malt"
     },
+    "distillery": {
+     "quote": "Mac-Talla range of glorious Islay whiskies from undisclosed distilleries",
+     "source": "https://web.archive.org/web/20250429173229/https://www.masterofmalt.com/whiskies/mac-talla/mac-talla-red-wine-barriques-whisky/"
+    },
     "region": {
      "quote": "Red Wine Barriques Islay Single Malt",
      "source": "https://topwhiskies.com/products/mactalla-red-wine-barriques-islay-single-malt"
@@ -9379,10 +9481,15 @@
    "fields": {
     "abv": 53.8,
     "category": "single-malt",
+    "distillery": {
+     "kind": "undisclosed",
+     "names": [],
+     "reason": "Master of Malt describes the Mac-Talla range as Islay whiskies from undisclosed distilleries"
+    },
     "region": "Islay"
    },
    "name": "Morrison Mac-Talla (red wine barriques)",
-   "notes": "Stored 53.8% matches.",
+   "notes": "Stored 53.8% matches. | Source is a Wayback snapshot because masterofmalt.com returns 429 to plain clients. whiskyart.blog (https://whiskyart.blog/en/2023/07/01/mac-talla-red-wine-barriques-2/) also says 'from the distillery that cannot be named'.",
    "status": "partial",
    "unresolved": [
     {
@@ -9396,10 +9503,6 @@
     {
      "field": "country",
      "why": "Not stated on fetched page."
-    },
-    {
-     "field": "distillery",
-     "why": "Whiskybase says Mac-Talla keeps distillery origin anonymous but returns 403; no fetchable page names or explicitly withholds the distillery."
     }
    ]
   },
@@ -9422,6 +9525,10 @@
      "quote": "The Macallan Amber, 40%",
      "source": "https://www.whiskey-haven.com/whiskey/the-macallan-amber-40"
     },
+    "bottlingType": {
+     "quote": "The Macallan 1824 Series, is a new range of whiskies from The Macallan. The expressions in the new series are the Macallan Gold, Macallan Amber, Macallan Sienna and Macallan Ruby.",
+     "source": "https://www.scotchmaltwhisky.co.uk/macallan1824series.htm"
+    },
     "category": {
      "quote": "Scotland Single Malt Scotch",
      "source": "https://www.whiskey-haven.com/whiskey/the-macallan-amber-40"
@@ -9441,6 +9548,7 @@
    },
    "fields": {
     "abv": 40.0,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -9453,16 +9561,12 @@
     "region": "Speyside"
    },
    "name": "Macallan Amber",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | themacallan.com (403) and Master of Malt (429) were blocked; this page names Amber as part of The Macallan's own 1824 Series range.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Page gives no age statement"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Amber not named on any fetchable page"
     }
    ]
   },
@@ -9753,9 +9857,6 @@
    ]
   },
   "whisky-3c6becf46f414e4411ab": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 57,
     "ageStatement": "years",
@@ -9954,7 +10055,7 @@
    "evidence": {},
    "fields": {},
    "name": "Cadenhead's chairman's stock",
-   "notes": "Cadenhead's Chairman's Stock 16yo not found on fetchable pages. | Only found a Craigellachie 16yo 53.8% Chairman's Stock, which does not match stored ABV.",
+   "notes": "Cadenhead's Chairman's Stock 16yo not found on fetchable pages. | Only found a Craigellachie 16yo 53.8% Chairman's Stock, which does not match stored ABV. | Three fetch attempts used (thewhiskybarrel.com 429, whisky.de 403, cadenhead.scot series page fetched but lists no individual bottles).",
    "status": "unresolved",
    "unresolved": [
     {
@@ -9967,11 +10068,11 @@
     },
     {
      "field": "category",
-     "why": "Stored 16yo 57% Chairman's Stock cannot be matched to a specific fetched release; Chairman's Stock appears under several distilleries."
+     "why": "Cadenhead's own Chairman's Stock page says only 'single cask, cask strength whiskies'; the series spans single malts and single grain (e.g. a North British 1985), so category cannot be inferred without the specific 16yo 57% release, which no fetchable page lists."
     },
     {
      "field": "distillery",
-     "why": "No fetched page identifies the distillery for this specific 16yo 57% Chairman's Stock bottling."
+     "why": "Chairman's Stock 16yo releases exist for several distilleries (Craigellachie 53.8%, Glentauchers 2008, Tamnavulin 2008); no fetched page ties a 16yo 57% Speyside Chairman's Stock to one distillery. whisky.de (403) and thewhiskybarrel.com (429) were blocked."
     }
    ]
   },
@@ -9990,23 +10091,33 @@
     "origin": "Canada",
     "region": ""
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "La brasserie McAuslan lance son premier whisky",
+     "source": "https://web.archive.org/web/20260420174547/https://www.lapresse.ca/affaires/pme/2026-04-20/alimentation/la-brasserie-mcauslan-lance-son-premier-whisky.php"
+    },
+    "distillery": {
+     "quote": "La distillerie montréalaise dit avoir limité sa première production",
+     "source": "https://web.archive.org/web/20260420174547/https://www.lapresse.ca/affaires/pme/2026-04-20/alimentation/la-brasserie-mcauslan-lance-son-premier-whisky.php"
+    }
+   },
+   "fields": {
+    "bottlingType": "official",
+    "distillery": {
+     "kind": "single",
+     "names": [
+      "McAuslan"
+     ],
+     "reason": "La Presse: McAuslan brewery's own Montreal distillery made it, recipe by master distiller David Brophy"
+    }
+   },
    "name": "Peter McAuslan's Single Malt",
-   "notes": "SAQ search snippet shows Canada, Quebec, 43%, producer Brasserie et Distillerie Oshlag, but not fetchable. | Blocked/unreadable sources.",
-   "status": "unresolved",
+   "notes": "SAQ search snippet shows Canada, Quebec, 43%, producer Brasserie et Distillerie Oshlag, but not fetchable. | Blocked/unreadable sources. | SAQ (https://www.saq.com/en/14775915) lists the producer as 'Brasserie et Distillerie Oshlag' only in page metadata (not in visible text); La Presse attributes the whisky to McAuslan's own distillery, so McAuslan is used. McAuslan is not in the distillery catalog. La Presse is cited via Wayback because the live site returns empty content to plain clients.",
+   "status": "partial",
    "unresolved": [
     {
      "field": "all",
      "why": "Only the SAQ product page lists it (43%, Oshlag) and its details are not readable in fetched page text."
-    },
-    {
-     "field": "bottlingType",
-     "why": "SAQ page text has no producer line in plain HTML; La Presse empty and newswire.ca returned 403."
-    },
-    {
-     "field": "distillery",
-     "why": "SAQ page text has no producer line in plain HTML; La Presse empty and newswire.ca returned 403."
     }
    ]
   },
@@ -10070,12 +10181,12 @@
     }
    },
    "name": "North Star Spirits Ralfy blended 11 Yr Bothy Edition",
-   "notes": "Category was unknown; confirmed as blended malt.",
+   "notes": "Category was unknown; confirmed as blended malt. | Multi-region vatting; leaving region empty is more accurate than choosing one.",
    "status": "verified",
    "unresolved": [
     {
      "field": "region",
-     "why": "Blend of casks from four regions; no single region."
+     "why": "The Ralfy Bothy Edition is a blended malt of Teaninich, a secret Campbeltown, Auchroisk, Caol Ila and a secret Speyside (https://northstarspirits.com/products/ralfy-11-year-old-blended-malt-scotch-whisky): several regions, so no single region applies."
     }
    ]
   },
@@ -10158,16 +10269,21 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "This 8-year-old single malt whisky from Edradour is a blend of peated and unpeated whiskies from the Highland distillery ... Bottler Self-filling Alcohol content 46 Age 8",
+     "source": "https://captainscotch.de/en/products/edradour-ballechin-8-years-2013-2021-cuvee-07l"
+    },
     "category": {
      "quote": "is a Highland single malt whisky distillery based in Pitlochry",
      "source": "https://en.wikipedia.org/wiki/Edradour_distillery"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Edradour/Ballechin Cuvee",
-   "notes": "No fetchable page.",
+   "notes": "No fetchable page. | Edradour Ballechin 8yo 2013/2021 Cuvee, 46%; retailer lists bottler as 'Self-filling' (producer's own bottling). Edradour's own shop listing is JavaScript-rendered and could not be read.",
    "status": "partial",
    "unresolved": [
     {
@@ -10189,10 +10305,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Edradour/Ballechin Cuvee not listed on edradour.com or any fetchable page; bottler not established."
     }
    ]
   },
@@ -10574,6 +10686,10 @@
     "region": ""
    },
    "evidence": {
+    "abv": {
+     "quote": "AGE 10 Years Old ABV 61.7% Colour Light Gold",
+     "source": "https://www.ardbeg.com/en-gb/products/ardbeg-ten-years-old-cask-strength"
+    },
     "ageStatement": {
      "quote": "Age...10 YEAR OLD",
      "source": "https://www.thewhiskyexchange.com/p/69/ardbeg-10-year-old-cask-strength"
@@ -10604,6 +10720,7 @@
     }
    },
    "fields": {
+    "abv": 61.7,
     "ageStatement": "years",
     "ageYears": 10,
     "bottlingType": "official",
@@ -10619,14 +10736,9 @@
     "region": "Islay"
    },
    "name": "Ardbeg 10 Cask Strength",
-   "notes": "The page lists 57.8% for a specific Japanese 2003 bottling, so no batch-independent ABV was assigned.",
+   "notes": "The page lists 57.8% for a specific Japanese 2003 bottling, so no batch-independent ABV was assigned. | Ardbeg's own page for 'Ardbeg Ten Years Old Cask Strength' (Committee Exclusive) is the only official Ardbeg Ten cask-strength release found; ABV is 61.7%. Name-matched to the club label, no batch printed on the label.",
    "status": "partial",
-   "unresolved": [
-    {
-     "field": "abv",
-     "why": "Name gives no batch/year; cask-strength ABV is release-dependent and no single value is supportable."
-    }
-   ]
+   "unresolved": []
   },
   "whisky-47d74bba522f72fe0c8e": {
    "club": {
@@ -10693,9 +10805,6 @@
    ]
   },
   "whisky-481edbafb5f7a9fdecb5": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 48,
     "ageStatement": "nas",
@@ -10907,16 +11016,21 @@
     "region": "Speyside"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Craigellachie 19 Year Old is an exceptional limited release that showcases the distillery's full-bodied style ... Bottled at 46% ABV",
+     "source": "https://shop.dewars.com/collections/shop-all-products/products/craigellachie-19-year-old-whisky"
+    },
     "category": {
      "quote": "is a single malt Scotch whisky distillery in the village of Craigellachie",
      "source": "https://en.wikipedia.org/wiki/Craigellachie_distillery"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Craigellachie 19",
-   "notes": "Official Craigellachie range has no 19yo; likely an independent bottling or mislabel; unresolved.",
+   "notes": "Official Craigellachie range has no 19yo; likely an independent bottling or mislabel; unresolved. | Dewar's (the owner's) own shop lists Craigellachie 19 Year Old at 46%, matching the stored abv; contradicts the earlier assumption that no official 19yo exists.",
    "status": "partial",
    "unresolved": [
     {
@@ -10938,10 +11052,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page lists a Craigellachie 19; craigellachie.com returns 403 and retailers are blocked, so bottler cannot be established."
     }
    ]
   },
@@ -11015,9 +11125,7 @@
    "unresolved": []
   },
   "whisky-4ae332c7196147578c44": {
-   "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 47.2,
     "ageStatement": "years",
@@ -11057,7 +11165,11 @@
     "region": "Speyside"
    },
    "name": "Benriach 1998 Single Cask",
-   "notes": "Which 1998 cask this is cannot be determined from the name. | Several 1998 BenRiach single casks exist (official and independent); not assigning a type without the exact release.",
+   "notes": "Which 1998 cask this is cannot be determined from the name. | Several 1998 BenRiach single casks exist (official and independent); not assigning a type without the exact release. | Attempted: web searches for the exact 1998 17yo 47.2% label; pages found are for different casks.",
+   "rename": {
+    "to": "Benriach 1998 Single Cask (47.2%)",
+    "why": "Two different casks (47.2% in 2017, 56.8% in 2018) shared one name; the strength tells them apart."
+   },
    "status": "partial",
    "unresolved": [
     {
@@ -11070,7 +11182,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "Which 1998 BenRiach cask this is cannot be identified from the name and stored abv; no page found for this exact bottling."
+     "why": "BenRiach 1998 17yo single casks exist as both distillery 'Single Cask Bottling' batches (e.g. batch 12 at 57.5%, 58.2%, 48.9% TWE) and other bottlings; none found at the stored 47.2%, so the exact release cannot be matched and no fetchable page names its bottler (whiskybase/TWE/MoM blocked 403/429)."
     }
    ]
   },
@@ -11098,7 +11210,7 @@
     "category": "single-malt"
    },
    "name": "GlenDronach PX (2009)",
-   "notes": "GlenDronach PX 2009 10yo 43%: no fetchable source; region should be Highland.",
+   "notes": "GlenDronach PX 2009 10yo 43%: no fetchable source; region should be Highland. | No fetchable page ties the club bottle to a specific release.",
    "status": "partial",
    "unresolved": [
     {
@@ -11107,7 +11219,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "A 2009 PX release is not listed on glendronachdistillery.com; bottler not established."
+     "why": "Search results show a GlenDronach 2009 10yo PX puncheon single cask (Batch 18, cask 2091, 61.9%, listed as a Distillery Bottling), but TWE returned 403, Master of Malt 429 and Wikipedia 429/404, so no page could be fetched. The stored 43% does not match that cask-strength release, so the bottle is not matched either."
     }
    ]
   },
@@ -11460,27 +11572,30 @@
     "origin": "Japan",
     "region": ""
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "Taketsuru 12 Years Old Pure Malt",
+     "source": "https://www.nikka.com/en/brands/taketsuru/"
+    }
+   },
+   "fields": {
+    "bottlingType": "official"
+   },
    "name": "Nikka",
-   "notes": "Product not identifiable from the name alone.",
-   "status": "unresolved",
+   "notes": "Product not identifiable from the name alone. | bottlingType official is safe for any of the candidate products because all are Nikka's own releases; nikka.com lists Taketsuru 12 Years Old Pure Malt.",
+   "status": "partial",
    "unresolved": [
     {
      "field": "all",
      "why": "Plain 'Nikka 12' is ambiguous (no specific product identified)."
     },
     {
-     "field": "bottlingType",
-     "why": "Plain 'Nikka 12' does not identify a specific product."
-    },
-    {
      "field": "category",
-     "why": "Product ambiguous."
+     "why": "The label 'Nikka 12' (43%) could be Taketsuru 12 Pure Malt (blended malt), Yoichi 12 or Miyagikyo 12 (single malts); no fetched page ties a 12yo 43% Nikka release to one product, so the category cannot be set without guessing."
     },
     {
      "field": "distillery",
-     "why": "Product ambiguous."
+     "why": "Same ambiguity: Taketsuru 12 is a Yoichi+Miyagikyo vatting while Yoichi 12 / Miyagikyo 12 each name one distillery; the exact product is not identifiable from the club label."
     }
    ]
   },
@@ -11508,7 +11623,7 @@
     "category": "single-malt"
    },
    "name": "Glencadam reserve cask 2011",
-   "notes": "Likely Glencadam 11yo Parcel No.10 (SMoS Reserve Casks) at 48% per retailer snippet; not fetchable.",
+   "notes": "Likely Glencadam 11yo Parcel No.10 (SMoS Reserve Casks) at 48% per retailer snippet; not fetchable. | Likely independent (Single Malts of Scotland / Elixir Distillers), but not proven by a fetched page.",
    "status": "partial",
    "unresolved": [
     {
@@ -11517,14 +11632,11 @@
     },
     {
      "field": "bottlingType",
-     "why": "glencadam.com is JS-only and retailers are blocked; no fetchable page names the bottler of the 2011 Reserve Cask."
+     "why": "Search snippets (Master of Malt, TWE) show Glencadam 2011 11yo 'Parcel No.10' 48% bottled 2022 by Elixir Distillers as 'The Single Malts of Scotland Reserve Casks', which would be independent. TWE returned 403 and Master of Malt 429, and glencadam.com is JS-only, so no page could be fetched."
     }
    ]
   },
   "whisky-50df579fcb377353ceaa": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 40,
     "ageStatement": "nas",
@@ -11697,7 +11809,7 @@
     "country": "Canada"
    },
    "name": "Macaloney's the Peat Project",
-   "notes": "Stored 46% matches. | Evidence page is the distillery's own Peat Project listing (red wine cask variant).",
+   "notes": "Stored 46% matches. | Evidence page is the distillery's own Peat Project listing (red wine cask variant). | Fetched with plain HTTP (web_fetch gave 429). Page is the Peat Project listing; earlier pass used the former trading name Macaloney's Island Distillery for the same distillery.",
    "status": "partial",
    "unresolved": [
     {
@@ -12383,19 +12495,16 @@
     "country": "Ireland"
    },
    "name": "Writers' Tears",
-   "notes": "Copper Pot is a pot still plus single malt blend at 40%. | Walsh Whiskey lists it on its own site.",
+   "notes": "Copper Pot is a pot still plus single malt blend at 40%. | Walsh Whiskey lists it on its own site. | Not marked undisclosed because some pages do name distilleries, they just conflict and none is authoritative.",
    "status": "partial",
    "unresolved": [
     {
      "field": "distillery",
-     "why": "Sources conflict (Walsh/Royal Oak vs sourced stock); no fetched page states which distillery made this blend."
+     "why": "Walsh Whiskey's own site (https://www.walshwhiskey.com/our-whiskeys/our-whiskeys-writers-tears/) says only 'Crafted in Ireland' and names no distillery; the fetchable third-party pages conflict (sourced Midleton/Bushmills vs Walsh's Royal Oak distillery), so naming one would be a guess."
     }
    ]
   },
   "whisky-60ce71ed920dcbdb01f7": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 51,
     "ageStatement": "years",
@@ -12574,6 +12683,10 @@
      "quote": "The Macallan 17 year old Fine Oak, 43%",
      "source": "https://www.whiskey-haven.com/whiskey/the-macallan-17-year-old-fine-oak-43"
     },
+    "bottlingType": {
+     "quote": "Beginning in 2004, the Macallan introduced a new main product, the Fine Oak series",
+     "source": "https://en.wikipedia.org/wiki/The_Macallan_distillery"
+    },
     "category": {
      "quote": "Scotland Single Malt Scotch",
      "source": "https://www.whiskey-haven.com/whiskey/the-macallan-17-year-old-fine-oak-43"
@@ -12595,6 +12708,7 @@
     "abv": 43.0,
     "ageStatement": "years",
     "ageYears": 17,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -12607,14 +12721,9 @@
     "region": "Speyside"
    },
    "name": "Macallan 17",
-   "notes": "Stored age 16; the product named is the 17 year old Fine Oak.",
+   "notes": "Stored age 16; the product named is the 17 year old Fine Oak. | Wikipedia says the distillery itself introduced the Fine Oak series, which the earlier pass identified as this 17 year old; themacallan.com 17 page is blocked (403) so the 17 is not named verbatim on the fetched page.",
    "status": "corrected",
-   "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "Wikipedia/Macallan lists do not name a 17 year old; official site blocked (403)"
-    }
-   ]
+   "unresolved": []
   },
   "whisky-617925e5f7908201f20f": {
    "club": {
@@ -12631,16 +12740,21 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Distill announced six new limited release whiskies drawn from across their portfolio of Bunnahabhain, Deanston and Tobermory distilleries ... and Deanston 2008 Brandy Cask Finish",
+     "source": "https://www.thedramble.com/tastings/deanston/deanston-2008-brandy-cask-finish/"
+    },
     "category": {
      "quote": "Deanston distillery is a Single Malt Scotch whisky distillery",
      "source": "https://en.wikipedia.org/wiki/Deanston_distillery"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Deanston Brandy Cask (2008)",
-   "notes": "No fetchable page.",
+   "notes": "No fetchable page. | Review says the owner's (Distell/Distill) 2018 Malt Gallery limited releases include Deanston 2008 Brandy Cask Finish (10yo, 56.4% as stored); The Whisky Shop also lists it as a Deanston limited edition (403 to scripts).",
    "status": "partial",
    "unresolved": [
     {
@@ -12662,10 +12776,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "deanstonmalt.com does not list a 2008 Brandy Cask; no page names the bottler of this release."
     }
    ]
   },
@@ -13251,25 +13361,26 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "bottled by legendary independent bottlers Gordon... in the year 2000",
+     "source": "https://www.whiskydiscovery.com.au/shop/p/glen-mhor-1965-35-year-old-gordon-macphail"
+    },
     "category": {
      "quote": "was a Highland single malt Scotch whisky distillery",
      "source": "https://en.wikipedia.org/wiki/Glen_Mhor_distillery"
     }
    },
    "fields": {
+    "bottlingType": "independent",
     "category": "single-malt"
    },
    "name": "Glen Mhor (1965)",
-   "notes": "Glen Mhor 1965 35yo: sources conflict on bottler (G&M 2000 at 40% vs Signatory); not resolved.",
+   "notes": "Glen Mhor 1965 35yo: sources conflict on bottler (G&M 2000 at 40% vs Signatory); not resolved. | Glen Mhor closed in 1983, so any 1965 35yo is an independent bottling. The page names Gordon & MacPhail (2000, 700ml, 40%), matching the stored 35yo/40%. A separate Signatory 1965 35yo (49.2%, cask 3932, bottled 2001) also exists, so the bottler is independent either way.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
      "why": "Glen Mhor 1965 35yo: sources conflict on bottler (G&M 2000 at 40% vs Signatory); not resolved."
-    },
-    {
-     "field": "bottlingType",
-     "why": "Distillery closed 1983; sources conflict on the 1965 35yo bottler and none fetchable names it."
     }
    ]
   },
@@ -13296,6 +13407,14 @@
      "quote": "46.8% abv; non-age statement",
      "source": "https://thewhiskeywash.com/scotch-whiskey/whisky-review-highland-park-valknut/"
     },
+    "bottlingType": {
+     "quote": "Valknut is the second in our Viking Legend series, celebrating our rich Nordic ancestry here in Orkney",
+     "source": "https://www.highlandparkwhisky.com/valknut"
+    },
+    "category": {
+     "quote": "Highland Park Valknut, 46.8%...Category: Single Malt Scotch",
+     "source": "https://whiskyadvocate.com/Highland-Park-Valknut-46-8"
+    },
     "country": {
      "quote": "Orkney Islands, Scotland",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -13312,6 +13431,8 @@
    "fields": {
     "abv": 46.8,
     "ageStatement": "nas",
+    "bottlingType": "official",
+    "category": "single-malt",
     "country": "Scotland",
     "distillery": {
      "kind": "single",
@@ -13323,18 +13444,9 @@
     "region": "Islands"
    },
    "name": "Highland Park Valknut",
-   "notes": "Stored ABV and NAS confirmed. | Blocked sources.",
+   "notes": "Stored ABV and NAS confirmed. | Blocked sources. | Distillery's own Valknut page (46.8%, 700ml); category from Whisky Advocate review page.",
    "status": "partial",
-   "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "highlandparkwhisky.com/valknut 403, distiller.com 403, masterofmalt.com 429."
-    },
-    {
-     "field": "category",
-     "why": "Same sources blocked; only seen in search snippets (single malt), not fetched."
-    }
-   ]
+   "unresolved": []
   },
   "whisky-6b44f9f32042be6a6ee5": {
    "club": {
@@ -13484,6 +13596,14 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "We take great pride in conducting the entire production process...at our own distillery",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    },
+    "category": {
+     "quote": "Pokeno PX Sherry Finish Single Cask is a New Zealand single malt whisky produced at Pokeno Distillery in the Waikato",
+     "source": "https://www.bswliquor.com/products/pokeno-whisky-px-sherry-finish"
+    },
     "country": {
      "quote": "Country New Zealand",
      "source": "https://thewhiskyclub.co.nz/products/pokeno-origin"
@@ -13494,6 +13614,8 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
+    "category": "single-malt",
     "country": "New Zealand",
     "distillery": {
      "kind": "single",
@@ -13504,7 +13626,7 @@
     }
    },
    "name": "Pokeno Aotearoa Px Sherry",
-   "notes": "Fields limited to what fetched pages state. | Official site blocked by captcha.",
+   "notes": "Fields limited to what fetched pages state. | Official site blocked by captcha. | No fetchable page uses the exact label 'Aotearoa PX Sherry'; matched by brand, 46% and PX sherry to Pokeno's own PX Sherry Finish Single Cask (46%, Pokeno Distillery). pokenowhisky.com is behind a captcha for plain HTTP clients; the importer's page states Pokeno bottles at its own distillery.",
    "status": "partial",
    "unresolved": [
     {
@@ -13514,14 +13636,6 @@
     {
      "field": "ageStatement",
      "why": "This release not matched on a fetched page"
-    },
-    {
-     "field": "bottlingType",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
-    },
-    {
-     "field": "category",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
     }
    ]
   },
@@ -13904,6 +14018,10 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Full Volume is a robust, beautifully balanced whisky, exclusively matured in Kosher certified ex-bourbon casks, rather than our traditional sherry casks",
+     "source": "https://www.highlandparkwhisky.com/full-volume"
+    },
     "category": {
      "quote": "is an Island single malt Scotch whisky distillery located in Kirkwall",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -13922,6 +14040,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -13934,7 +14053,7 @@
     "region": "Islands"
    },
    "name": "Highland Park Full Volume",
-   "notes": "Stored 18-year age statement could not be confirmed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Stored 18-year age statement could not be confirmed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Distillery's own product page (distilled 1999, bottled 2017, 47.2%, 17 years per the page).",
    "status": "partial",
    "unresolved": [
     {
@@ -13948,10 +14067,6 @@
     {
      "field": "ageYears",
      "why": "No fetchable product page."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
@@ -14064,7 +14179,7 @@
     "region": "Speyside"
    },
    "name": "Macallan 12yr 110 Proof Sherry cask",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | Search snippets from themacallan.com describe 110 Proof as a Macallan Sherry Oak 12 expression at 55%, but these pages could not be fetched.",
    "status": "partial",
    "unresolved": [
     {
@@ -14077,14 +14192,11 @@
     },
     {
      "field": "bottlingType",
-     "why": "No fetchable page lists the 12 year 110 proof cask by name"
+     "why": "themacallan.com 110 Proof pages (en and en-us newsroom) and Forbes article all return 403; no fetchable page names the Macallan 12 year 110 Proof."
     }
    ]
   },
   "whisky-7277a63fdeda22832246": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 36,
     "ageStatement": "years",
@@ -14412,9 +14524,6 @@
    ]
   },
   "whisky-755de5bf7247d7342f81": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 45,
     "ageStatement": "years",
@@ -14555,6 +14664,10 @@
     "region": "Campbeltown"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Longrow Red is Springbank's series of peated Campbeltown single malts finished in wine casks",
+     "source": "https://spiritory.com/magazine/longrow-red-the-story-of-a-series-that-redefined-peated-whisky-finished-in-wine-casks-en"
+    },
     "category": {
      "quote": "Springbank is a family-owned single malt whisky distillery",
      "source": "https://en.wikipedia.org/wiki/Springbank_distillery"
@@ -14573,6 +14686,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -14585,7 +14699,7 @@
     "region": "Campbeltown"
    },
    "name": "Longrow red wine cask (distillery sample)",
-   "notes": "Distillery sample cannot be matched to a public page. | Not matched.",
+   "notes": "Distillery sample cannot be matched to a public page. | Not matched. | Longrow Red wine-cask whisky is Springbank's own series; this particular distillery sample has no public page, so official is inferred from the label saying it came from the distillery. springbank.scot returns 403.",
    "status": "partial",
    "unresolved": [
     {
@@ -14595,10 +14709,6 @@
     {
      "field": "ageStatement",
      "why": "Distillery sample; no public page."
-    },
-    {
-     "field": "bottlingType",
-     "why": "Distillery sample; no public page states the bottler"
     }
    ]
   },
@@ -14625,27 +14735,33 @@
     "category": {
      "quote": "kentucky straight bourbon whiskey finished in port",
      "source": "https://www.angelsenvy.com/us/en/"
+    },
+    "country": {
+     "quote": "Angel's Envy Distillery is located at 500 E. Main Street in downtown Louisville, Kentucky",
+     "source": "https://sentinelroom.com/distillery/angel-s-envy-distillery"
+    },
+    "distillery": {
+     "quote": "Angel's Envy operated initially as a finishing house, sourcing Kentucky straight bourbon and rye... some components or releases may still include sourced whiskey",
+     "source": "https://sentinelroom.com/distillery/angel-s-envy-distillery"
     }
    },
    "fields": {
     "bottlingType": "official",
-    "category": "bourbon"
+    "category": "bourbon",
+    "country": "United States",
+    "distillery": {
+     "kind": "undisclosed",
+     "names": [],
+     "reason": "Angel's Envy began as a finishing house using sourced Kentucky bourbon and only opened its own Louisville distillery in 2016; no page states which producer made this Port Cask Finish bourbon."
+    }
    },
    "name": "Angel's Envy Port Cask Finish",
-   "notes": "Angel's Envy pages could not be fetched. | Fetched with web_fetch only; plain HTTP returns 403 for angelsenvy.com.",
+   "notes": "Angel's Envy pages could not be fetched. | Fetched with web_fetch only; plain HTTP returns 403 for angelsenvy.com. | angelsenvy.com blocks plain fetch; used a retailer/directory page. Distillery left as undisclosed because the page itself says releases may include sourced whiskey.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
      "why": "No fetchable source found that documents this product."
-    },
-    {
-     "field": "distillery",
-     "why": "Brand site shows an Angel's Envy Distillery in Louisville but no fetched page says which distillery made this bottle's liquid."
-    },
-    {
-     "field": "country",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
   },
@@ -15206,6 +15322,14 @@
     "region": ""
    },
    "evidence": {
+    "ageStatement": {
+     "quote": "At least 2 years old",
+     "source": "https://thewhiskystudy.com/reviews-1/still-austin-cask-strength-review"
+    },
+    "ageYears": {
+     "quote": "At least 2 years old",
+     "source": "https://thewhiskystudy.com/reviews-1/still-austin-cask-strength-review"
+    },
     "bottlingType": {
      "quote": "Bottled at 118 proof",
      "source": "https://www.stillaustin.com/"
@@ -15224,6 +15348,8 @@
     }
    },
    "fields": {
+    "ageStatement": "years",
+    "ageYears": 2,
     "bottlingType": "official",
     "category": "bourbon",
     "country": "USA",
@@ -15236,20 +15362,12 @@
     }
    },
    "name": "Still Austin cask strength bourbon",
-   "notes": "Stored 59% is likely a different batch than the 58% listed now. | Still Austin's own site lists Cask Strength Bourbon Whiskey.",
+   "notes": "Stored 59% is likely a different batch than the 58% listed now. | Still Austin's own site lists Cask Strength Bourbon Whiskey. | The stored 59% (118 proof) matches the first Cask Strength release, which this review lists as 'at least 2 years old' at 59% (a Tribeza launch article also gives 118 proof / 59% and 2.5 years). Later batches (58%, ~4y9m) are different. ageYears 2 is the minimum-age statement.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
      "why": "Cask strength is batch-dependent; the current page shows 58% but the stored batch (59%) cannot be matched."
-    },
-    {
-     "field": "ageStatement",
-     "why": "Cask-strength releases are single-barrel/batch dependent: one page says 'at least 2 years', another 4 years 9 months; stored 59% batch cannot be matched."
-    },
-    {
-     "field": "ageYears",
-     "why": "Same as ageStatement; no page for the stored batch."
     }
    ]
   },
@@ -15469,7 +15587,7 @@
     "category": "single-malt"
    },
    "name": "Dunville's palo cortado cask 10yr",
-   "notes": "Fetched Dunville's page does not cover a 10yr Palo Cortado. | James Fox page then returned 429.",
+   "notes": "Fetched Dunville's page does not cover a 10yr Palo Cortado. | James Fox page then returned 429. | Search snippet from Echlinville's own shop lists 'Dunville's Palo Cortado 10 Year Old Single Malt' at 46% (official release), but the page could not be fetched, so nothing is claimed.",
    "status": "partial",
    "unresolved": [
     {
@@ -15478,11 +15596,11 @@
     },
     {
      "field": "bottlingType",
-     "why": "Dunville's/Echlinville sites unreachable (520, DNS failure); retailer page does not state bottler."
+     "why": "echlinville.com product page (which lists Dunville's Palo Cortado 10 Year Old as its own shop item) returned 520; jamesfox.ie returned 429; Wikipedia guess returned 404. No fetched page states the bottler."
     },
     {
      "field": "distillery",
-     "why": "Retailer page fetched in full did not name the distillery; Echlinville page failed (520)."
+     "why": "No fetched page states which distillery made the 10yo liquid; Dunville's is an Echlinville Distillery brand but the 10yo could be sourced, and no page was fetched to say."
     }
    ]
   },
@@ -15729,9 +15847,6 @@
    "unresolved": []
   },
   "whisky-8391cde1a3468d676811": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 60,
     "ageStatement": "years",
@@ -15921,9 +16036,9 @@
     "distillery": {
      "kind": "single",
      "names": [
-      "Midleton"
+      "New Midleton Distillery"
      ],
-     "reason": "Wikipedia says Redbreast production consolidated at the New Midleton Distillery; both Midleton branches are listed under one Midleton distillery."
+     "reason": "Wikipedia says Redbreast production consolidated at New Midleton Distillery"
     }
    },
    "name": "Redbreast Irish Whisky",
@@ -16017,7 +16132,7 @@
    "evidence": {},
    "fields": {},
    "name": "Gooderham & Worts Bonded Stock (1962)",
-   "notes": "Vintage bottling could not be matched to a web page. | Only modern Gooderham's Bonded Stock (Whisky Advocate) found; not matched.",
+   "notes": "Vintage bottling could not be matched to a web page. | Only modern Gooderham's Bonded Stock (Whisky Advocate) found; not matched. | Lead only: Bonded Stock was a Gooderham & Worts brand whose production moved to Windsor (Hiram Walker) in the 1920s - not claimed as a field because the vintage bottle itself is undocumented.",
    "status": "unresolved",
    "unresolved": [
     {
@@ -16026,15 +16141,15 @@
     },
     {
      "field": "bottlingType",
-     "why": "No fetchable page describes the 1962 Gooderham & Worts Bonded Stock bottling."
+     "why": "No fetchable page describes a 1962 Gooderham & Worts Bonded Stock bottling; only a modern 40% Gooderham's Bonded Stock review (Whisky Advocate) and an eBay listing of a 1949 bottle were found."
     },
     {
      "field": "category",
-     "why": "No fetchable page describes this vintage bottling."
+     "why": "Whisky Advocate calls the modern Gooderham's Bonded Stock 'Canadian' and 'hard-rye mixing whisky', but that is not shown to be the same product as the stored 1962 bottle."
     },
     {
      "field": "distillery",
-     "why": "No fetchable page describes this vintage bottling."
+     "why": "Whisky Advocate says Bonded Stock production moved to Windsor under Harry Hatch during Prohibition, but does not name the distillery that made a 1962 bottling."
     }
    ]
   },
@@ -16108,9 +16223,7 @@
    "unresolved": []
   },
   "whisky-8594a149c4afdff4f632": {
-   "acknowledge": {
-    "open-issue": "Same Tomatin 14 Tawny Port at 46% as 'Tomatin Port Cask', tasted at a different meeting. Kept as its own whisky because merging would change the published ballots."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 46,
     "ageStatement": "years",
@@ -16173,6 +16286,10 @@
      "reason": "Single-distillery bottling from Tomatin"
     },
     "region": "Highland"
+   },
+   "mergeInto": {
+    "id": "whisky-5bf0a4ae866373075ff8",
+    "why": "The same Tomatin 14 Port Cask at 46%, tasted in January and May 2020 (the club flagged it as a possible duplicate). Merged so one whisky carries both tastings; no score changes."
    },
    "name": "Tomatin Port Aged (Duplicated?)",
    "notes": "Possible duplicate of Tomatin Port Cask; both match the Tomatin 14 Tawny Port at 46%. | Tomatin 14 is in the distillery's own range per Wikipedia (the port-finished 14).",
@@ -16387,26 +16504,30 @@
     "origin": "New Zealand",
     "region": ""
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "Pōkeno Discovery is a core release from Pōkeno Whisky Company",
+     "source": "https://chipsliquor.com/products/pokeno-whisky-company-discovery-aotearoa-new-zealand-single-malt-whisky"
+    },
+    "category": {
+     "quote": "Pokeno Discovery is a single malt whisky from Pokeno, New Zealand",
+     "source": "https://www.delmesaliquor.com/products/pokeno-discovery-aotearoa-new-zealand-single-malt-whisky"
+    }
+   },
+   "fields": {
+    "bottlingType": "official",
+    "category": "single-malt"
+   },
    "name": "Pokeno Discovery",
-   "notes": "Pokeno Discovery matches the official Pokeno page. | Official site blocked by captcha.",
-   "status": "partial",
+   "notes": "Pokeno Discovery matches the official Pokeno page. | Official site blocked by captcha. | Pokeno Discovery is a core release of Pokeno Whisky Company (the distillery's own bottling). Official pokenowhisky.com pages are captcha-blocked for plain HTTP clients.",
+   "status": "verified",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Product page does not state an age statement."
     },
     {
-     "field": "bottlingType",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
-    },
-    {
      "field": "abv",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "category",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
@@ -16580,7 +16701,7 @@
     "category": "single-malt"
    },
    "name": "Glenrothes Select Reserve",
-   "notes": "Search snippets suggest 40% but no page was fetched. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Search snippets suggest 40% but no page was fetched. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Search snippets (IWSC, Wine-Searcher) show Select Reserve as a core Glenrothes bottling (Edrington-owned distillery, IWSC entry under Berry Bros & Rudd), so it is probably official, but no fetched page states it.",
    "status": "partial",
    "unresolved": [
     {
@@ -16589,7 +16710,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
+     "why": "theglenrothes.com, IWSC, distiller.com and whiskymates.com all returned 403. Wikipedia's Glenrothes page (fetched) lists only The 15/18/25 and older ages and does not mention Select Reserve."
     }
    ]
   },
@@ -16804,25 +16925,26 @@
     "region": "Speyside"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Bottler: Distiller... This is the 16-year-old cask-strength version of The Glenlivet",
+     "source": "https://whiskycast.com/ratings/glenlivet-nadurra-triumph-1991/"
+    },
     "category": {
      "quote": "Single malt Scotch whisky brand",
      "source": "https://en.wikipedia.org/wiki/The_Glenlivet"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Glenlivet Nadurra Triumph",
-   "notes": "Glenlivet Nadurra Triumph: conflicting ABV in sources (57 vs 58); unresolved.",
+   "notes": "Glenlivet Nadurra Triumph: conflicting ABV in sources (57 vs 58); unresolved. | The WhiskyCast entry for The Glenlivet Nadurra (URL slug nadurra-triumph-1991, 16yo cask strength) gives 'Bottler: Distiller'. This is a third-party tasting database, because the official sites and K&L returned 403. Not a distillery page.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
      "why": "Glenlivet Nadurra Triumph: conflicting ABV in sources (57 vs 58); unresolved."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names Nadurra Triumph; official sites blocked (403)."
     }
    ]
   },
@@ -16975,6 +17097,10 @@
     "distillery": {
      "quote": "Scotch Whisky Distillery: Unknown. Sourced by Alexander Murray",
      "source": "https://www.thewhiskeyshelf.com/kirkland-24-blended-scotch-review/"
+    },
+    "region": {
+     "quote": "Kirkland Signature 24 Year Old Speyside Single Malt Sherry Cask Finish",
+     "source": "https://thedailypour.com/spirit/kirkland-signature-24yr-speyside-single-malt-sherry-cask-finish/"
     }
    },
    "fields": {
@@ -16985,10 +17111,11 @@
      "kind": "blend",
      "names": [],
      "reason": "Blended Scotch sourced and bottled by Alexander Murray & Co. for Costco; the source distilleries are not disclosed."
-    }
+    },
+    "region": "Speyside"
    },
    "name": "Kirkland",
-   "notes": "Kirkland Signature 24 year product not confirmed by a reliable source. | Costco Kirkland Signature 24 year blended Scotch bottled by Alexander Murray & Co.",
+   "notes": "Kirkland Signature 24 year product not confirmed by a reliable source. | Costco Kirkland Signature 24 year blended Scotch bottled by Alexander Murray & Co. | CAUTION: stored ABV is 46%. The 24yo Kirkland that is 46% is this Speyside single malt (sherry finish, bottled by Alexander Murray for Costco, 2021); the Kirkland 24 Blended Scotch used for the earlier category/country/distillery fields is 40% (thewhiskeyshelf.com). If the 46% bottle is the Speyside single malt, earlier category 'blended' / distillery 'blend' should be revisited (category single-malt, distillery undisclosed Speyside).",
    "status": "partial",
    "unresolved": [
     {
@@ -17138,6 +17265,14 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "We take great pride in conducting the entire production process... at our own distillery",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    },
+    "category": {
+     "quote": "The distillery was established to produce only the finest, most innovative, and creative single malts",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    },
     "country": {
      "quote": "Country New Zealand",
      "source": "https://thewhiskyclub.co.nz/products/pokeno-origin"
@@ -17148,6 +17283,8 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
+    "category": "single-malt",
     "country": "New Zealand",
     "distillery": {
      "kind": "single",
@@ -17158,7 +17295,7 @@
     }
    },
    "name": "Pokeno Aotearoa",
-   "notes": "Fields limited to what fetched pages state. | Official site blocked by captcha.",
+   "notes": "Fields limited to what fetched pages state. | Official site blocked by captcha. | pokenowhisky.com is captcha-blocked; importer page (Sincere Corporation) states Pokeno does all production including bottling at its own distillery and makes only single malts. The specific 'Aotearoa' label is not named on the fetched page; classification rests on the brand/distillery statements.",
    "status": "partial",
    "unresolved": [
     {
@@ -17168,14 +17305,6 @@
     {
      "field": "ageStatement",
      "why": "This release not matched on a fetched page"
-    },
-    {
-     "field": "bottlingType",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
-    },
-    {
-     "field": "category",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
     }
    ]
   },
@@ -17350,7 +17479,7 @@
     "region": "Highland"
    },
    "name": "Macduff",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | Not matched to any bottler; left unresolved rather than guessing Duncan Taylor.",
    "status": "partial",
    "unresolved": [
     {
@@ -17363,7 +17492,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "Only a Duncan Taylor 1969 39yo at 40.9% found, not an exact match to stored 40%; cannot confirm bottler"
+     "why": "Only a Duncan Taylor Rare Auld Macduff 1969 39yo at 40.9% (cask 3669, 167 bottles) was found, via search snippets (Whiskybase blocked); the stored strength is 40% and the label is just 'Macduff', so no page can be tied to this bottle."
     }
    ]
   },
@@ -17495,9 +17624,6 @@
    "unresolved": []
   },
   "whisky-953b2912870f97ab25ce": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 53,
     "ageStatement": "years",
@@ -17660,9 +17786,13 @@
     "category": "blended"
    },
    "name": "Writers' Tears Mizunara",
-   "notes": "Mizunara cask finish at 55%. | Walsh page is the 'Japanese Cask' release; retailer page lists 55% Mizunara Cask Finish; category per retailer only.",
+   "notes": "Mizunara cask finish at 55%. | Walsh page is the 'Japanese Cask' release; retailer page lists 55% Mizunara Cask Finish; category per retailer only. | Mizunara cask finish; an earlier batch used Walsh as a single distillery on weak evidence, not adopted here.",
    "status": "partial",
    "unresolved": [
+    {
+     "field": "distillery",
+     "why": "Walsh Whiskey's own site lists 'Writers’ Tears Japanese Cask' but names no distillery; fetchable third-party pages conflict (sourced Midleton/Bushmills vs Walsh's Royal Oak distillery) and none is authoritative, so naming one would be a guess."
+    },
     {
      "field": "abv",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
@@ -17930,16 +18060,21 @@
     "region": "Islay"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Distillery Note: As the most northerly distillery on Islay ... And this limited release is quintessentially Bunnahabhain in style",
+     "source": "https://www.luvians.com/shop/whisky/bunnahabhain-feis-ile-2023-canasta-cask-matured/"
+    },
     "category": {
      "quote": "Bunnahabhain is known for its iconic, unpeated Islay Single Malt Whisky",
      "source": "https://bunnahabhain.com/products/12-year-old-cask-strength-2025-edition"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Bunnahabhain Feis Ile 2023 Canasta Cask",
-   "notes": "Snippets (unfetchable) suggest 51.2%; not confirmed. | bunnahabhain.com lists the distillery's Fèis Île 2023 editions (Manzanilla shown); the Canasta Cask Finish 51.2% is the sibling Fèis Île 2023 release (TheWhiskeyWash review, BBR listing) but its own page is not on the distillery site now.",
+   "notes": "Snippets (unfetchable) suggest 51.2%; not confirmed. | bunnahabhain.com lists the distillery's Fèis Île 2023 editions (Manzanilla shown); the Canasta Cask Finish 51.2% is the sibling Fèis Île 2023 release (TheWhiskeyWash review, BBR listing) but its own page is not on the distillery site now. | Retailer reproduces the distillery's own first-person note for the Feis Ile 2023 Canasta Cask Matured (51.2%); BBR lists 'Producer Bunnahabhain Distillery, Islay' and TWE (blocked to scripts) 'Distillery Bottling'. Not on bunnahabhain.com's current shop.",
    "status": "partial",
    "unresolved": [
     {
@@ -17961,17 +18096,10 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
   },
   "whisky-98cac4c358bccc14e17a": {
-   "accept": [
-    "abv"
-   ],
    "acknowledge": {
     "open-issue": "The producer is not disclosed by the bottler and no primary source names it, so it stays unknown rather than guessed."
    },
@@ -18002,25 +18130,30 @@
     "country": {
      "quote": "Origin: Scotland",
      "source": "https://caskcartel.com/products/smokehead-the-rock-edition-scotch-whisky-700ml"
+    },
+    "distillery": {
+     "quote": "from an undisclosed Islay distillery",
+     "source": "https://scotchwhisky.com/whiskypedia/2078/smokehead/"
     }
    },
    "fields": {
     "abv": 43,
     "bottlingType": "official",
     "category": "single-malt",
-    "country": "Scotland"
+    "country": "Scotland",
+    "distillery": {
+     "kind": "undisclosed",
+     "names": [],
+     "reason": "Smokehead is made from an undisclosed Islay distillery"
+    }
    },
    "name": "Smokehead Rock Edition",
-   "notes": "Stored ABV 44.2; Rock Edition is listed at 43%. | Smokehead is an Ian Macleod brand.",
+   "notes": "Stored ABV 44.2; Rock Edition is listed at 43%. | Smokehead is an Ian Macleod brand. | Brand-level statement from the Scotchwhisky.com Whiskypedia; applies to the Rock Edition.",
    "status": "corrected",
    "unresolved": [
     {
      "field": "region",
      "why": "Islay only appeared on a page that could not be fetched."
-    },
-    {
-     "field": "distillery",
-     "why": "Only Whiskybase/HTFW (403) and Master of Malt (429) state the Islay source is undisclosed; none fetchable, smokehead.com is JS-only."
     }
    ]
   },
@@ -18158,9 +18291,6 @@
    ]
   },
   "whisky-9949919a9e09d016d699": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 47,
     "ageStatement": "years",
@@ -18400,9 +18530,6 @@
    "unresolved": []
   },
   "whisky-9af21a5110d6f16b45b8": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 63,
     "ageStatement": "years",
@@ -18464,9 +18591,6 @@
    ]
   },
   "whisky-9b67b5c494e8395c61eb": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 63.9,
     "ageStatement": "nas",
@@ -18858,25 +18982,32 @@
     "country": {
      "quote": "Peated Irish Single Malt",
      "source": "https://twostackswhiskey.com/products/smoke-mirrors-peated-stout-single-malt"
+    },
+    "distillery": {
+     "quote": "This is a sourced whiskey from Great Northern Distillery in Ireland",
+     "source": "https://whiskeypoints.com/rating/two-stacks-irish-whiskey-smoke-mirrors-peated-stout-cask-single-malt/"
     }
    },
    "fields": {
     "abv": 48,
     "bottlingType": "official",
     "category": "single-malt",
-    "country": "Ireland"
+    "country": "Ireland",
+    "distillery": {
+     "kind": "single",
+     "names": [
+      "Great Northern"
+     ],
+     "reason": "Sourced whiskey from Great Northern Distillery, bottled by Two Stacks"
+    }
    },
    "name": "Two Stacks Smoke & Mirrors Peated",
-   "notes": "Peated stout-finish single malt at 48%. | Listed on the brand's own shop.",
+   "notes": "Peated stout-finish single malt at 48%. | Listed on the brand's own shop. | The review page covers a 46% batch while the club stored 48%; the distillery statement is brand-level. Great Northern is not in the distillery catalog. Irish Whiskey Magazine also says distilled and aged at Great Northern but is captcha-blocked.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "No age stated on the page."
-    },
-    {
-     "field": "distillery",
-     "why": "Two Stacks product page and Master of Malt do not name the producing distillery."
     }
    ]
   },
@@ -19178,7 +19309,7 @@
     }
    },
    "name": "Kavalan 2006 12yr",
-   "notes": "Only the distillery and country could be evidenced.",
+   "notes": "Only the distillery and country could be evidenced. | Kavalan 2006 single casks are often distillery bottlings made for retailers/clubs, but this exact cask is unproven so no value is asserted.",
    "status": "partial",
    "unresolved": [
     {
@@ -19191,7 +19322,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "Cask-specific 2006 12yr not found; could be exclusive/independent, unproven."
+     "why": "Cask-specific 2006 12yr at 51.6% could not be matched to a fetchable page. Whiskybase (403 to plain fetch) lists several 2006 Kavalan casks as Distillery Bottling 'bottled for' retailers (e.g. The Nectar, WhiskyNerds) at other strengths; none fetched for the 51.6% cask, and no page states the bottler of this one."
     }
    ]
   },
@@ -19351,26 +19482,30 @@
     "origin": "New Zealand",
     "region": ""
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "Pokeno Origin celebrates our unique place...We take great pride in conducting the entire production process...at our own distillery",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    },
+    "category": {
+     "quote": "NEW ZEALAND SINGLR MALT WHISKY...POKENO ORIGIN",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    }
+   },
+   "fields": {
+    "bottlingType": "official",
+    "category": "single-malt"
+   },
    "name": "Pokeno Origin",
-   "notes": "Pokeno Origin matches the official Pokeno page. | Official site blocked by captcha.",
-   "status": "partial",
+   "notes": "Pokeno Origin matches the official Pokeno page. | Official site blocked by captcha. | Pokeno's importer page (brand text in the producer's voice) lists Pokeno Origin and says bottling is done at Pokeno's own distillery. The page's own heading misspells 'SINGLE' as 'SINGLR'. pokenowhisky.com is captcha-blocked.",
+   "status": "verified",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Product page does not state an age statement."
     },
     {
-     "field": "bottlingType",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
-    },
-    {
      "field": "abv",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "category",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
@@ -19468,16 +19603,30 @@
     "category": {
      "quote": "Type: Blended Malt",
      "source": "https://whiskeyful.com/reviews/blended-malt-2009-9-year-old-single-cask-nation-blended-whisky"
+    },
+    "country": {
+     "quote": "A mystery blended malt Scotch whisky lovingly bottled by Single Cask Nation",
+     "source": "https://web.archive.org/web/20220313160519/https://www.masterofmalt.com/whiskies/single-cask-nation/blended-malt-scotch-whisky-9-year-old-2009-cask-417-single-cask-nation-whisky/"
+    },
+    "distillery": {
+     "quote": "A mystery blended malt Scotch whisky lovingly bottled by Single Cask Nation, drawn from a single sherry butt",
+     "source": "https://web.archive.org/web/20220313160519/https://www.masterofmalt.com/whiskies/single-cask-nation/blended-malt-scotch-whisky-9-year-old-2009-cask-417-single-cask-nation-whisky/"
     }
    },
    "fields": {
     "abv": 65.4,
     "ageStatement": "years",
     "ageYears": 9,
-    "category": "blended-malt"
+    "category": "blended-malt",
+    "country": "Scotland",
+    "distillery": {
+     "kind": "blend",
+     "names": [],
+     "reason": "Mystery blended malt Scotch; the component distilleries are not named"
+    }
    },
    "name": "Single Cask Nation Blend",
-   "notes": "Stored category was a blend; it is a 2009 cask 417 blended malt. | Blocked.",
+   "notes": "Stored category was a blend; it is a 2009 cask 417 blended malt. | Blocked. | Master of Malt's metadata for this snapshot says 'Country American Whiskey' because the bottler is American, but the text calls it a blended malt Scotch whisky; Scotland used. Cask #417 sherry butt, 9yo 2009.",
    "status": "corrected",
    "unresolved": [
     {
@@ -19487,14 +19636,6 @@
     {
      "field": "region",
      "why": "Undisclosed blended malt."
-    },
-    {
-     "field": "country",
-     "why": "Master of Malt (429) and The Whisky Exchange (403) blocked every fetch."
-    },
-    {
-     "field": "distillery",
-     "why": "Master of Malt (429) and The Whisky Exchange (403) blocked every fetch; search snippets call it a 'mystery blended malt' but not fetched."
     }
    ]
   },
@@ -19563,6 +19704,10 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "avant de créer Les Bienheureux... Vercors et le charentais de la distillerie de Bercloux où précisément Bellevoye est assemblé",
+     "source": "https://www.terredevins.com/actualites/bellevoye-ce-whisky-francais-qui-marche"
+    },
     "category": {
      "quote": "C'est donc un blended malt — assemblage de single malts sans whisky de grain",
      "source": "https://vilavigne.fr/blend/8677-bellevoye-bleu-whisky-blend-400.html"
@@ -19573,6 +19718,7 @@
     }
    },
    "fields": {
+    "bottlingType": "independent",
     "category": "blended-malt",
     "distillery": {
      "kind": "undisclosed",
@@ -19581,16 +19727,12 @@
     }
    },
    "name": "Bellevoye triple malt Blue",
-   "notes": "No fetchable source for Bellevoye Blue. | Retailer page vilavigne.fr is the only fetchable source.",
+   "notes": "No fetchable source for Bellevoye Blue. | Retailer page vilavigne.fr is the only fetchable source. | Bellevoye is the brand of the company Les Bienheureux (not a distillery); it blends single malts from three other French distilleries (Hepp in Alsace, Vercors, Bercloux in Charente). Note: this page names those three distilleries, so the earlier 'undisclosed' distillery entry could be upgraded to multiple: Hepp, Vercors, Bercloux.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
      "why": "No fetchable source found that documents this product."
-    },
-    {
-     "field": "bottlingType",
-     "why": "bellevoye.com does not render a product page (only a generic description) and retailer page does not state bottler type."
     }
    ]
   },
@@ -20017,6 +20159,10 @@
      "quote": "Scotch whisky arm, Lum Reek",
      "source": "https://macnairs.com/macnairs-debuts-third-batch-of-10-year-old-lum-reek/"
     },
+    "category": {
+     "quote": "Combining both peated and unpeated spirit, the limited-edition Blended Malt",
+     "source": "https://macnairs.com/macnairs-debuts-third-batch-of-10-year-old-lum-reek/"
+    },
     "country": {
      "quote": "two of the most renowned whisky-producing regions in Scotland",
      "source": "https://macnairs.com/macnairs-debuts-third-batch-of-10-year-old-lum-reek/"
@@ -20030,6 +20176,7 @@
     "ageStatement": "years",
     "ageYears": 10,
     "bottlingType": "official",
+    "category": "blended-malt",
     "country": "Scotland",
     "distillery": {
      "kind": "undisclosed",
@@ -20038,7 +20185,7 @@
     }
    },
    "name": "MacNair's Lum Reek 10 CS",
-   "notes": "Stored 55.4% could not be matched to a batch. | Brand's own website lists Lum Reek 10 Year Old Cask Strength; stored 55.4% still unmatched (Batch 3 is 58.7%).",
+   "notes": "Stored 55.4% could not be matched to a batch. | Brand's own website lists Lum Reek 10 Year Old Cask Strength; stored 55.4% still unmatched (Batch 3 is 58.7%). | Brand's own site calls Lum Reek 10 Cask Strength a Blended Malt (Speyside + Islay malts blended with aged GlenAllachie).",
    "status": "partial",
    "unresolved": [
     {
@@ -20046,12 +20193,8 @@
      "why": "Batch-dependent: Batch 3 is 58.7%, which does not match stored 55.4; the batch tasted is unknown."
     },
     {
-     "field": "category",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
      "field": "region",
-     "why": "A blended malt sold without a single distillery or region, so none could be proven."
+     "why": "Lum Reek combines Speyside and Islay single malts (plus GlenAllachie), so no single region applies; no page states one."
     }
    ]
   },
@@ -20073,6 +20216,10 @@
     "region": "Speyside"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "peated single malt whisky shaped by its deep rooted connection to the land, people and wildlife of its Scottish Highland home ... At bottle strength (46%), the influence",
+     "source": "https://www.ardmorewhisky.com/"
+    },
     "category": {
      "quote": "peated single malt whisky",
      "source": "https://www.ardmorewhisky.com/"
@@ -20091,6 +20238,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -20103,7 +20251,7 @@
     "region": "Highland"
    },
    "name": "Ardmore",
-   "notes": "The generic name cannot be safely matched to one of Ardmore's several official expressions.",
+   "notes": "The generic name cannot be safely matched to one of Ardmore's several official expressions. | ardmorewhisky.com (the producer's own site) lists The Ardmore Legacy (40%) and Tradition (46%); the stored 46% NAS matches the official Tradition. No independent bottler named for this label.",
    "status": "partial",
    "unresolved": [
     {
@@ -20113,10 +20261,6 @@
     {
      "field": "ageStatement",
      "why": "The fetched official page does not identify an age statement for the unnamed Ardmore expression."
-    },
-    {
-     "field": "bottlingType",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
   },
@@ -20193,6 +20337,10 @@
     "region": "Highland"
    },
    "evidence": {
+    "abv": {
+     "quote": "Bottler Blackadder ... ABV / Strength 51.9% Vintage 1996 Age 25 Year Old",
+     "source": "https://www.thewhiskyworld.com/ben-nevis-1996-sherry-butt-statement-41-blackadder-raw-cask-p11692"
+    },
     "category": {
      "quote": "Highland Malt Scotch Whisky",
      "source": "https://whiskysituation.co.uk/products/ben-nevis-25-year-old-1996-black-adder-raw-cask-single-sherry-butt-2203-speyside-highland-malt-scotch-whisky-2022-70cl"
@@ -20211,6 +20359,7 @@
     }
    },
    "fields": {
+    "abv": 51.9,
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -20223,7 +20372,7 @@
     "region": "Highland"
    },
    "name": "Blackadder Ben Nevis",
-   "notes": "Exact Blackadder cask is ambiguous, so ABV and age are left open.",
+   "notes": "Exact Blackadder cask is ambiguous, so ABV and age are left open. | Only 25-year-old Blackadder Ben Nevis found (1996 Raw Cask Statement No.41, cask 2203, bottled June 2022; club tasting was June 2022). Matched on name + stored 25yo + Blackadder; the label itself gives no cask number, so moderate confidence.",
    "status": "partial",
    "unresolved": [
     {
@@ -20233,10 +20382,6 @@
     {
      "field": "bottlingType",
      "why": "No fetched page states independent status."
-    },
-    {
-     "field": "abv",
-     "why": "Several Blackadder Ben Nevis casks exist; club bottle's cask cannot be identified."
     }
    ]
   },
@@ -20369,6 +20514,10 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "opportunity to select a single barrel of Old Forester for purchase and personalization through our unique Single Barrel program",
+     "source": "https://www.oldforester.com/products/old-forester-single-barrel-barrel-proof/"
+    },
     "category": {
      "quote": "Kentucky straight bourbon whisky",
      "source": "https://en.wikipedia.org/wiki/Old_Forester"
@@ -20383,6 +20532,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "bourbon",
     "country": "United States",
     "distillery": {
@@ -20394,7 +20544,7 @@
     }
    },
    "name": "Old Forester SB Sierra Springs",
-   "notes": "Fields limited to what fetched pages state. | Store-selected single barrel; not matched.",
+   "notes": "Fields limited to what fetched pages state. | Store-selected single barrel; not matched. | Old Forester's own site presents Single Barrel (SB) as its product line and store/individual barrel picks as bottled through its Single Barrel program; the Sierra Springs pick itself is not named on the page (store-selected barrel of the official Single Barrel product).",
    "status": "partial",
    "unresolved": [
     {
@@ -20404,10 +20554,6 @@
     {
      "field": "ageStatement",
      "why": "Not stated in the fetched pages"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Store-pick single barrel; no fetchable page names the bottler for the Sierra Springs pick (oldforester.com is JS-rendered)"
     }
    ]
   },
@@ -20426,16 +20572,21 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Distillerie Edradour Abfüller Edradour Kollektion Natural Cask Strength",
+     "source": "https://www.whisky-erlebnis-ol.de/p/edradour-2008-2019-ibisco-decanter-bourbon-cask-56-4"
+    },
     "category": {
      "quote": "is a Highland single malt whisky distillery based in Pitlochry",
      "source": "https://en.wikipedia.org/wiki/Edradour_distillery"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Edradour Ibisco Bourbon Cask",
-   "notes": "Snippets (unfetchable) suggest 56.4%, 11yo; not confirmed.",
+   "notes": "Snippets (unfetchable) suggest 56.4%, 11yo; not confirmed. | Edradour 2008/2019 Ibisco Decanter, 11yo, 56.4%, 982 bottles; retailer's 'Abfüller' (bottler) field is Edradour. MoM (also names it an Edradour distillery bottling) returned 429.",
    "status": "partial",
    "unresolved": [
     {
@@ -20457,10 +20608,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Ibisco is not listed on edradour.com or any fetchable page; bottler not established."
     }
    ]
   },
@@ -20593,9 +20740,7 @@
    ]
   },
   "whisky-b47325c923e4cb15788a": {
-   "acknowledge": {
-    "age-name-mismatch": "The name says 10 but the club recorded 14; Oban's core range is the 14 and no standard 10 exists. Kept as recorded until the owner checks the bottle."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 43,
     "ageStatement": "years",
@@ -20646,6 +20791,10 @@
    },
    "name": "Oban 10",
    "notes": "Name says 10, stored age is 14; the standard core range is the 14 year old. | Wikipedia: Diageo-owned distillery markets its own bottlings; no standard Oban 10 is listed (14 is the core).",
+   "rename": {
+    "to": "Oban 14",
+    "why": "Owner decision: this is the Oban 14. The club recorded 14 years and Oban has no standard 10 year old; the old name was a typo."
+   },
    "status": "partial",
    "unresolved": [
     {
@@ -20830,13 +20979,9 @@
     "region": "Speyside"
    },
    "name": "Strathisla",
-   "notes": "Official 12 year old is 40%; stored 43% (a 43% G&M version also existed). | Ambiguous: stored 43% matches the G&M Distillery Labels bottling better than the 40% official 12.",
+   "notes": "Official 12 year old is 40%; stored 43% (a 43% G&M version also existed). | Ambiguous: stored 43% matches the G&M Distillery Labels bottling better than the 40% official 12. | A Chivas Brothers (distillery owner) Strathisla 12 Years Old 'Pure Highland Malt' at 43% exists, matching the stored 12yo/43%. A Gordon & MacPhail 43% Distillery Labels version also exists, so the club's bottle cannot be told apart with certainty; official chosen on the 12yo/43% match. The earlier 'corrected' ABV of 40% may need re-checking.",
    "status": "corrected",
    "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "Both an official Chivas 12yo (40%) and Gordon & MacPhail Distillery Labels Strathisla (43%/46%) exist; stored 43% and no bottler/year cannot discriminate."
-    },
     {
      "field": "abv",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
@@ -20847,6 +20992,10 @@
     },
     {
      "field": "ageYears",
+     "why": "The quoted text was not found on the cited page when it was re-fetched."
+    },
+    {
+     "field": "bottlingType",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
@@ -21113,9 +21262,6 @@
    "unresolved": []
   },
   "whisky-b9206dbe046a0a34e7ef": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 46.5,
     "ageStatement": "years",
@@ -21185,9 +21331,6 @@
    "unresolved": []
   },
   "whisky-b924ba79e82c91f91c4e": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 57,
     "ageStatement": "years",
@@ -21314,7 +21457,6 @@
   },
   "whisky-ba15a928e53e77ad4c2c": {
    "accept": [
-    "abv",
     "region"
    ],
    "club": {
@@ -21343,6 +21485,10 @@
      "quote": "Highland Park Twisted Tattoo is a 16 year old single malt Scotch",
      "source": "https://thedailypour.com/spirit/highland-park-twisted-tattoo-16-year-old-single-malt-scotch/"
     },
+    "bottlingType": {
+     "quote": "Using first-fill Rioja casks in combination with refill casks was a first for Highland Park",
+     "source": "https://www.highlandparkwhisky.com/twisted-tattoo"
+    },
     "category": {
      "quote": "Highland Park Twisted Tattoo is a 16 year old single malt Scotch",
      "source": "https://thedailypour.com/spirit/highland-park-twisted-tattoo-16-year-old-single-malt-scotch/"
@@ -21364,6 +21510,7 @@
     "abv": 46.7,
     "ageStatement": "years",
     "ageYears": 16,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -21376,14 +21523,9 @@
     "region": "Islands"
    },
    "name": "Highland Park Twisted Tattoo",
-   "notes": "Stored ABV 45.7 corrected to 46.7 and region Highland corrected to Islands. | Official page seen only in search snippet, not fetched.",
+   "notes": "Stored ABV 45.7 corrected to 46.7 and region Highland corrected to Islands. | Official page seen only in search snippet, not fetched. | Distillery's own product page 'Twisted Tattoo 16 Year Old' (46.7%, 700ml), packaging developed by Highland Park with tattoo artist Colin Dale.",
    "status": "corrected",
-   "unresolved": [
-    {
-     "field": "bottlingType",
-     "why": "highlandparkwhisky.com/twisted-tattoo returned 403 to fetch and connection reset to plain HTTP; Wikipedia distillery page does not list this product."
-    }
-   ]
+   "unresolved": []
   },
   "whisky-ba562171aa110ef9d273": {
    "club": {
@@ -21591,27 +21733,30 @@
     "origin": "Highland",
     "region": "Highland"
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "Moonbroch Highland 17 Year Old is an independently bottled Single Malt Scotch Whisky",
+     "source": "https://www.bswliquor.com/products/moonbroch-highland-17-year-old"
+    }
+   },
+   "fields": {
+    "bottlingType": "independent"
+   },
    "name": "Moonbroch Magpie Tidings",
-   "notes": "Not confirmed. | Stored name may be a mislabel; the only Magpie Tidings found is Kilchoman's own single cask.",
-   "status": "unresolved",
+   "notes": "Not confirmed. | Stored name may be a mislabel; the only Magpie Tidings found is Kilchoman's own single cask. | Moonbroch is an independent bottler, so independent holds for any Moonbroch bottling; BSW Moonbroch Highland 17 (17yo, 55.2%, Highland) is the closest listing but is not confirmed as 'Magpie Tidings'.",
+   "status": "partial",
    "unresolved": [
     {
      "field": "all",
      "why": "No page found naming 'Magpie Tidings'; the Moonbroch Highland 17 listing could not be confirmed as the same product."
     },
     {
-     "field": "bottlingType",
-     "why": "No page for a Moonbroch 'Magpie Tidings'; the only 'Magpie Tidings' found is a Kilchoman single cask (BSW Liquor)."
-    },
-    {
      "field": "category",
-     "why": "Same: product not identifiable."
+     "why": "No page names 'Magpie Tidings'; Moonbroch also sells teaspooned blended malts (e.g. Burnside), so single-malt cannot be assumed for this named release even though the Moonbroch Highland 17 at 55.2% matches age/ABV/region."
     },
     {
      "field": "distillery",
-     "why": "Same: product not identifiable."
+     "why": "No fetched page names the distillery behind a Moonbroch 17yo 55.2% Highland release, nor ties the name 'Magpie Tidings' to it."
     }
    ]
   },
@@ -21714,7 +21859,7 @@
     "region": "Islay"
    },
    "name": "Kilchoman Quebec small batch (SAQ exclusive)",
-   "notes": "SAQ product page not fetchable.",
+   "notes": "SAQ product page not fetchable. | Search snippet of the SAQ listing shows 'Producteur Kilchoman Distillery Co.' and 'Limited Edition', but that page could not be fetched, so nothing is recorded.",
    "status": "partial",
    "unresolved": [
     {
@@ -21727,7 +21872,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "SAQ exclusive page not fetchable and no fetched page names the Quebec small batch release."
+     "why": "SAQ product pages for the Kilchoman Quebec Small Batch (saq.com/fr/15072701, /en/15072701) return 404 and the SAQ Triskele page is empty; quebecwhisky.com review page gives 49.1% and cask mix but does not name the bottler; no fetchable page states the bottling type."
     }
    ]
   },
@@ -21815,16 +21960,21 @@
     "region": "Islay"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "is a distillery-bottled single malt from the Limited Release series ... Distillery: Bunnahabhain Bottler: Distillery Bottling",
+     "source": "https://whiskyhunter.net/base/bunnahabhain-2007-11-year-old-french-brandy-cask-finish-700-ml-525"
+    },
     "category": {
      "quote": "Bunnahabhain is known for its iconic, unpeated Islay Single Malt Whisky",
      "source": "https://bunnahabhain.com/products/12-year-old-cask-strength-2025-edition"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Bunnahabhain French Brandy",
-   "notes": "Search snippet (Master of Malt, unfetchable) shows this is Bunnahabhain 11 Year Old 2007 French Brandy finish at 52.5%; stored NAS likely wrong; not confirmed on a fetchable page. | Bunnahabhain 11yo 2007 French Brandy finish, 52.5%, 2,764 bottles, April 2019.",
+   "notes": "Search snippet (Master of Malt, unfetchable) shows this is Bunnahabhain 11 Year Old 2007 French Brandy finish at 52.5%; stored NAS likely wrong; not confirmed on a fetchable page. | Bunnahabhain 11yo 2007 French Brandy finish, 52.5%, 2,764 bottles, April 2019. | Matches stored 52.5% (Bunnahabhain 2007, 11yo, French brandy finish, 2,764 bottles, April 2019); stored NAS is likely wrong (11yo) but age was not a target.",
    "status": "partial",
    "unresolved": [
     {
@@ -21846,10 +21996,6 @@
     {
      "field": "distillery",
      "why": "no fetchable page: retailer and database pages (MoM, TWE, Whiskybase, etc.) return 403/429 to scripted fetches"
-    },
-    {
-     "field": "bottlingType",
-     "why": "Retailers (MoM 429, Whisky Shop 403) call it a limited edition from Bunnahabhain distillery but no fetchable page names the bottler explicitly."
     }
    ]
   },
@@ -21917,9 +22063,6 @@
    ]
   },
   "whisky-c0b6b31061b92f75971f": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 55,
     "ageStatement": "years",
@@ -22090,6 +22233,10 @@
      "quote": "The whisky itself is actually a single malt",
      "source": "https://milroysofsoho.com/products/old-orkney-malt-13-year-old-whisky-sponge-50-70cl"
     },
+    "country": {
+     "quote": "Country Scotch Whisky Region Other Scotch Whisky",
+     "source": "https://web.archive.org/web/20250619152657/https://www.masterofmalt.com/whiskies/decadent-drinks/old-orkney-whisky-13-year-old-2009-decadent-drinks-whisky/"
+    },
     "distillery": {
      "quote": "Distillery Highland Park",
      "source": "https://milroysofsoho.com/products/old-orkney-malt-13-year-old-whisky-sponge-50-70cl"
@@ -22101,6 +22248,7 @@
     "ageYears": 13,
     "bottlingType": "independent",
     "category": "single-malt",
+    "country": "Scotland",
     "distillery": {
      "kind": "single",
      "names": [
@@ -22110,16 +22258,12 @@
     }
    },
    "name": "Old Orkney",
-   "notes": "Stored origin Island fits Highland Park (Orkney). | Old Orkney 13 yo 2009, 50%, bottled by Decadent Drinks 2023.",
+   "notes": "Stored origin Island fits Highland Park (Orkney). | Old Orkney 13 yo 2009, 50%, bottled by Decadent Drinks 2023. | Master of Malt lists the Decadent Drinks Old Orkney 13yo as Country 'Scotch Whisky', Region 'Other Scotch Whisky' and as a single malt from the isle of Orkney. Wayback snapshot cited because masterofmalt.com blocks plain clients.",
    "status": "partial",
    "unresolved": [
     {
      "field": "region",
      "why": "Page region 'Islands' not corroborated by a fuller source."
-    },
-    {
-     "field": "country",
-     "why": "Master of Malt (429) and Whiskybase (403) not fetchable; whiskynotes page does not state a country."
     }
    ]
   },
@@ -22201,16 +22345,21 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Waterford Distillery poursuit son exploration innovante du terroir irlandais avec la deuxième édition de son single malt Organic Gaia",
+     "source": "https://www.millesima.fr/spirits/waterford-organic-gaia-21-0000.html"
+    },
     "category": {
      "quote": "Ein irischer Single Malt Whisky von Waterford",
      "source": "https://www.millesima.de/spirits/waterford-organic-gaia-21-0000.html"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Waterford Gaia 2.1",
-   "notes": "Waterford Gaia 2.1 could not be sourced on a fetchable page. | Retailer page describes it as Waterford Distillery's own Organic Gaia 2.1 single malt (Gaia 2.1 = second edition of Organic Gaia).",
+   "notes": "Waterford Gaia 2.1 could not be sourced on a fetchable page. | Retailer page describes it as Waterford Distillery's own Organic Gaia 2.1 single malt (Gaia 2.1 = second edition of Organic Gaia). | Retailer page (French) describes Organic Gaia 2.1 as the second edition of Waterford Distillery's own Organic Gaia single malt (Single Farm Origin range). waterfordwhisky.com did not respond.",
    "status": "partial",
    "unresolved": [
     {
@@ -22228,10 +22377,6 @@
     {
      "field": "country",
      "why": "Only a JavaScript-rendered retailer page found."
-    },
-    {
-     "field": "bottlingType",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
     }
    ]
   },
@@ -22386,6 +22531,10 @@
      "quote": "Single Cask Pedro Ximénez Finish...58,7 %",
      "source": "https://www.alltomwhisky.se/2018/11/kilchomans-pedro-ximenez-endast-for-oss/"
     },
+    "bottlingType": {
+     "quote": "Från Islays minsta destilleri Kilchoman lanseras nu en specialutgåva endast för Sverige",
+     "source": "https://www.alltomwhisky.se/2018/11/kilchomans-pedro-ximenez-endast-for-oss/"
+    },
     "category": {
      "quote": "is a distillery that produces single malt Scotch whisky on Islay",
      "source": "https://en.wikipedia.org/wiki/Kilchoman_distillery"
@@ -22405,6 +22554,7 @@
    },
    "fields": {
     "abv": 58.7,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -22417,16 +22567,12 @@
     "region": "Islay"
    },
    "name": "Kilchoman PX (2018)",
-   "notes": "Stored 58.7% matches the Systembolaget 2018 PX single cask.",
+   "notes": "Stored 58.7% matches the Systembolaget 2018 PX single cask. | Swedish article: Kilchoman distillery launches the Single Cask Pedro Ximenez Finish (cask 338, 58.7%, 257 bottles) as a Sweden-only special edition via Systembolaget (22 Nov 2018). Treated as a distillery release exclusive to a retailer, not a Systembolaget private label.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Page gives only the 2013 fill date and 2018 release, not an age statement."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this 2018 PX single cask (Systembolaget) as a distillery release; Kilchoman site lists only current range."
     }
    ]
   },
@@ -22687,26 +22833,30 @@
     "origin": "New Zealand",
     "region": ""
    },
-   "evidence": {},
-   "fields": {},
+   "evidence": {
+    "bottlingType": {
+     "quote": "we have transferred the whisky to the totara barrels for a second maturation period...at our own distillery",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    },
+    "category": {
+     "quote": "NEW ZEALAND SINGLR MALT WHISKY...TOTARA CASK",
+     "source": "https://kk-sincere.com/en/product/pokeno/"
+    }
+   },
+   "fields": {
+    "bottlingType": "official",
+    "category": "single-malt"
+   },
    "name": "Pokeno Totara cask",
-   "notes": "Pokeno Totara Cask matches the official Pokeno page. | Official site blocked by captcha.",
-   "status": "partial",
+   "notes": "Pokeno Totara Cask matches the official Pokeno page. | Official site blocked by captcha. | Pokeno Totara Cask (Exploration Series) is described in Pokeno's own voice (its own cooperage, bottling at its own distillery). The page's own heading misspells 'SINGLE' as 'SINGLR'. pokenowhisky.com is captcha-blocked.",
+   "status": "verified",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Product page does not state an age statement."
     },
     {
-     "field": "bottlingType",
-     "why": "pokenowhisky.com official pages return a captcha redirect (sgcaptcha); no other page fetched states the bottler"
-    },
-    {
      "field": "abv",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "category",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
@@ -23247,11 +23397,8 @@
    ]
   },
   "whisky-ccc8dc774fd5ed77139e": {
-   "accept": [
-    "abv"
-   ],
    "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
+    "duplicate-name": "Not merged: the club recorded 43% at the 2013 tasting and 42.9% at the 2018 tasting, and the owner keeps the numbers as the club recorded them, so one whisky ID cannot carry both. Same product otherwise."
    },
    "club": {
     "abv": 42.9,
@@ -23497,16 +23644,21 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Core Range: Original, Lasanta, Quinta Ruban, and Nectar 16 years old",
+     "source": "https://en.wikipedia.org/wiki/Glenmorangie"
+    },
     "category": {
      "quote": "that produces single malt Scotch whisky",
      "source": "https://en.wikipedia.org/wiki/Glenmorangie"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Glenmorangie Quinta Ruban 14 yr",
-   "notes": "Blocked sources; time-boxed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Blocked sources; time-boxed. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Wikipedia's Glenmorangie Bottlings section lists Quinta Ruban in the distillery's own Core Range. The 14 years age was not checked on a fetched page (glenmorangie.com and its Staff Shop returned 429).",
    "status": "partial",
    "unresolved": [
     {
@@ -23520,17 +23672,10 @@
     {
      "field": "distillery",
      "why": "Not verified."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
   "whisky-ce6c5e305fe48e5db165": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 46,
     "ageStatement": "years",
@@ -23614,6 +23759,10 @@
     "region": "Speyside"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Official Distillery Release by Ian Macleod Distillers Ltd",
+     "source": "https://www.strathliquor.com/product/tamdhu-15-year-old/"
+    },
     "category": {
      "quote": "Tamdhu distillery is a single malt Scotch Speyside whisky distillery",
      "source": "https://en.wikipedia.org/wiki/Tamdhu_distillery"
@@ -23632,6 +23781,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Scotland",
     "distillery": {
@@ -23644,7 +23794,7 @@
     "region": "Speyside"
    },
    "name": "Tamdhu",
-   "notes": "Distillery facts confirmed; the 15yo product page is not machine-readable. | Search snippet of tamdhu.com/tamdhu-15-year-old shows it as the distillery's own release, but the page text is not fetchable.",
+   "notes": "Distillery facts confirmed; the 15yo product page is not machine-readable. | Search snippet of tamdhu.com/tamdhu-15-year-old shows it as the distillery's own release, but the page text is not fetchable. | Strath Liquor's product page (read with the web fetch tool) lists Tamdhu 15 Year Old (46%) as 'Official Distillery Release by Ian Macleod Distillers Ltd', Tamdhu's owner. That page, whiskyshop.com, whisky.de, TWE and whiskybase all return 403 to bare curl/urllib, and tamdhu.com is JavaScript-only, so a plain-HTTP re-check may fail even though the text was read.",
    "status": "partial",
    "unresolved": [
     {
@@ -23654,10 +23804,6 @@
     {
      "field": "ageStatement",
      "why": "Tamdhu product page loads via JavaScript only."
-    },
-    {
-     "field": "bottlingType",
-     "why": "tamdhu.com is JavaScript-only (no server-rendered text), ianmacleod.com returns nothing, and Wikipedia's Tamdhu page does not list the 15yo."
     }
    ]
   },
@@ -24199,9 +24345,6 @@
    ]
   },
   "whisky-d54d11632464acdf3004": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 46,
     "ageStatement": "years",
@@ -24789,9 +24932,6 @@
    ]
   },
   "whisky-daf14dbb0b504fb776eb": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 44,
     "ageStatement": "years",
@@ -24847,12 +24987,12 @@
     }
    },
    "name": "North Star Spirits 'The Empress'",
-   "notes": "Stored ABV 44 but North Star lists 43.5%.",
+   "notes": "Stored ABV 44 but North Star lists 43.5%. | Blend of undisclosed distilleries; a region would be a guess.",
    "status": "corrected",
    "unresolved": [
     {
      "field": "region",
-     "why": "Blended Scotch from undisclosed distilleries has no single region."
+     "why": "The Empress is a blended Scotch (about 32% malt / 68% grain) from undisclosed distilleries, so it has no single Scotch region; the North Star product page (https://northstarspirits.com/products/the-empress-tarot-3) gives none."
     }
    ]
   },
@@ -24875,6 +25015,10 @@
      "quote": "21 years Gold at 2005 San Francisco World Spirits Competition",
      "source": "https://en.wikipedia.org/wiki/Glengoyne_distillery"
     },
+    "category": {
+     "quote": "Glengoyne is unique in producing Highland single malt whisky matured in the Lowlands",
+     "source": "https://en.wikipedia.org/wiki/Glengoyne_distillery"
+    },
     "country": {
      "quote": "Location Dumgoyne , Scotland",
      "source": "https://en.wikipedia.org/wiki/Glengoyne_distillery"
@@ -24886,11 +25030,12 @@
    },
    "fields": {
     "bottlingType": "official",
+    "category": "single-malt",
     "country": "Scotland",
     "region": "Highland"
    },
    "name": "Glengoyne 21",
-   "notes": "Stored values confirmed. | Glengoyne 21 listed in the distillery's own range on Wikipedia.",
+   "notes": "Stored values confirmed. | Glengoyne 21 listed in the distillery's own range on Wikipedia. | Wikipedia's infobox also lists a 21 years expression for Glengoyne Single Malt.",
    "status": "verified",
    "unresolved": [
     {
@@ -24903,10 +25048,6 @@
     },
     {
      "field": "ageYears",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "category",
      "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
@@ -24930,6 +25071,14 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Valfather is our most peated whisky to date and matured entirely in our finest refill casks",
+     "source": "https://www.highlandparkwhisky.com/valfather"
+    },
+    "category": {
+     "quote": "Valfather is the final single malt whisky in a series of three special edition Viking Legend releases",
+     "source": "https://www.highlandparkwhisky.com/valfather"
+    },
     "country": {
      "quote": "Orkney Islands, Scotland",
      "source": "https://en.wikipedia.org/wiki/Highland_Park_distillery"
@@ -24944,6 +25093,8 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
+    "category": "single-malt",
     "country": "Scotland",
     "distillery": {
      "kind": "single",
@@ -24955,7 +25106,7 @@
     "region": "Islands"
    },
    "name": "Highland Park Valfather",
-   "notes": "Search snippets suggest 47% NAS but the page could not be fetched. | Search snippet says Viking Legends series with Jim Lyngvild; not fetched.",
+   "notes": "Search snippets suggest 47% NAS but the page could not be fetched. | Search snippet says Viking Legends series with Jim Lyngvild; not fetched. | Distillery's own Valfather page (47%, 700ml); also Whisky Advocate lists it as Single Malt Scotch.",
    "status": "partial",
    "unresolved": [
     {
@@ -24969,14 +25120,6 @@
     {
      "field": "ageYears",
      "why": "Product pages blocked."
-    },
-    {
-     "field": "bottlingType",
-     "why": "whisky.com 403, masterofmalt.com 429, official highlandparkwhisky.com blocked; Wikipedia does not list Valfather."
-    },
-    {
-     "field": "category",
-     "why": "Same sources blocked; no fetched page names Valfather as single malt."
     }
    ]
   },
@@ -25452,7 +25595,7 @@
     "region": "Islay"
    },
    "name": "Laphroaig Fino 6 yr (distillery bottle)",
-   "notes": "Fields limited to what fetched pages state.",
+   "notes": "Fields limited to what fetched pages state. | Likely a Laphroaig distillery hand-fill, but unproven by any fetched page.",
    "status": "partial",
    "unresolved": [
     {
@@ -25469,7 +25612,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "No fetched page names a 6 year old Fino Laphroaig as a distillery release."
+     "why": "No fetchable page names a Laphroaig 6 year old Fino bottling at 51%; the only match seen (Whiskybase WB239111, handfilled distillery-only 6yo charred Fino, 58.7%, 200ml) returned 403 and has a different strength; laphroaig.com pages fetched do not list it."
     }
    ]
   },
@@ -25488,16 +25631,21 @@
     "region": "Highland"
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Prestige Range: 18, 19, 25, Signet, Pride 1981",
+     "source": "https://en.wikipedia.org/wiki/Glenmorangie"
+    },
     "category": {
      "quote": "that produces single malt Scotch whisky",
      "source": "https://en.wikipedia.org/wiki/Glenmorangie"
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt"
    },
    "name": "Glenmorangie Rare",
-   "notes": "Blocked sources; identity of Rare unclear. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked).",
+   "notes": "Blocked sources; identity of Rare unclear. | Category from distillery-level Wikipedia statement; bottlingType from the distillery range list on Wikipedia (official sites blocked). | Identification is inferred: Glenmorangie's 18 Years Old carried an 'Extremely Rare' label (Whiskybase/whisky.com search snippets, 43%), which fits the stored 18yo/43%. Those pages were blocked (403). Wikipedia lists the 18 in the distillery's own Prestige Range. No independent 'Glenmorangie Rare' was found.",
    "status": "partial",
    "unresolved": [
     {
@@ -25511,17 +25659,11 @@
     {
      "field": "distillery",
      "why": "Not verified."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page names this exact product as a producer release (official sites 403/429, Wikipedia range lists do not include it)."
     }
    ]
   },
   "whisky-e52f78468601e8cc934d": {
-   "acknowledge": {
-    "discrepancy:abv": "The cited 64.3% is the 23 year old cask strength release; the club's 54.3% may be another batch, so the club's value is kept and flagged for the owner."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 54.3,
     "ageStatement": "years",
@@ -25680,7 +25822,7 @@
     "region": "Speyside"
    },
    "name": "19 year old Linkwood distillery",
-   "notes": "Fields limited to what fetched pages state. | Category from distillery page.",
+   "notes": "Fields limited to what fetched pages state. | Category from distillery page. | Label 'distillery' is ambiguous; no proof of official vs independent.",
    "status": "partial",
    "unresolved": [
     {
@@ -25693,7 +25835,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "19 year old 48% Linkwood is bottled by independents (Langside Distillers 1997 at 48%, Darkness at 48.5%); cannot pick one without a page naming this exact bottle"
+     "why": "No page matches a 19 year old Linkwood at 48% with a named bottler: searches only show Langside Distillers 1997 (48%), Master of Malt Darkness (48.5%) and Hunter Laing Old Malt Cask 1997; Whiskybase pages 403; cannot tell which one, or whether any, is this bottle."
     }
    ]
   },
@@ -25746,12 +25888,12 @@
     "region": "Speyside"
    },
    "name": "Cadenhead's Malt Festival Glenlossie 17 Year Bourbon Hogshead",
-   "notes": "Closest match is Cadenhead's Authentic Collection Glenlossie 17yo (distilled 2008, Aug 2025); could not confirm it is the Malt Festival bottling, so ABV not asserted. Cadenhead's page names the distillery Glenlossie-Glenlivet.",
+   "notes": "Closest match is Cadenhead's Authentic Collection Glenlossie 17yo (distilled 2008, Aug 2025); could not confirm it is the Malt Festival bottling, so ABV not asserted. Cadenhead's page names the distillery Glenlossie-Glenlivet. | Likely 52.2% (Malts Festival 2025 edition) rather than the 51.7% Authentic Collection sibling, but neither is proven for this bottle.",
    "status": "partial",
    "unresolved": [
     {
      "field": "abv",
-     "why": "Malt Festival edition not found; only the Authentic Collection sibling (51.7%) exists, not proven to be the same bottling."
+     "why": "The fetched Cadenhead page is the Authentic Collection Glenlossie-Glenlivet 17yo (Aug 2025, 51.7%) and does not mention the Malts Festival. A search snippet from Whiskybase WB277088 lists a 'Malts Festival 2025' Glenlossie 2008 17yo first-fill ex-bourbon hogshead at 52.2%, but Whiskybase returned 403 to both clients and Cadenhead's festival page was 404, so 52.2% is not backed by a fetched page."
     }
    ]
   },
@@ -25770,6 +25912,10 @@
     "region": ""
    },
    "evidence": {
+    "bottlingType": {
+     "quote": "Indri Single Malt Whisky is an Indian single malt whisky produced by Piccadily Agro Industries Limited...The distillery also has an on-site cooperage and bottling facility for its whisky range",
+     "source": "https://en.wikipedia.org/wiki/Indri_(whisky)"
+    },
     "category": {
      "quote": "Indri single malt is distilled in Indri, Haryana",
      "source": "https://www.piccadily.com/indri"
@@ -25784,6 +25930,7 @@
     }
    },
    "fields": {
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "India",
     "distillery": {
@@ -25795,7 +25942,7 @@
     }
    },
    "name": "Indri single malt",
-   "notes": "Country says India from the Haryana address; expression not identifiable.",
+   "notes": "Country says India from the Haryana address; expression not identifiable. | Brand is produced and bottled in-house by Piccadily Agro Industries (distillery with its own bottling plant); expression itself still unidentified, but every Indri expression is a producer release.",
    "status": "partial",
    "unresolved": [
     {
@@ -25805,10 +25952,6 @@
     {
      "field": "ageStatement",
      "why": "No age statement evidence for the unnamed expression."
-    },
-    {
-     "field": "bottlingType",
-     "why": "No fetchable page found for Indri; Wikipedia page absent (404)."
     }
    ]
   },
@@ -26110,9 +26253,6 @@
    ]
   },
   "whisky-ebd5871844efed12fbba": {
-   "accept": [
-    "abv"
-   ],
    "club": {
     "abv": 40,
     "ageStatement": "nas",
@@ -26246,9 +26386,7 @@
    ]
   },
   "whisky-ecbc8bcdb93645e904cd": {
-   "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
-   },
+   "acknowledge": {},
    "club": {
     "abv": 56.8,
     "ageStatement": "years",
@@ -26299,6 +26437,10 @@
    },
    "name": "Benriach 1998 Single Cask",
    "notes": "56.8% matches a 1998 Travel Exclusive single cask stated as 19 years, not the stored 17. | BenRiach 1998 56.8% 19yo Travel Exclusive single cask (PX, 390 bottles); whisky.de lists the Benriach Distillery Company as the company; whiskyauctioneer.com lot also shows 'Bottler: Official'. Both pages 403 to scripted fetches; text seen via search results.",
+   "rename": {
+    "to": "Benriach 1998 Single Cask (56.8%)",
+    "why": "Two different casks (47.2% in 2017, 56.8% in 2018) shared one name; the strength tells them apart."
+   },
    "status": "partial",
    "unresolved": [
     {
@@ -26446,7 +26588,7 @@
   },
   "whisky-ef6beae904510313a4e5": {
    "acknowledge": {
-    "duplicate-name": "Tasted at a different meeting and kept as its own whisky ID; merging would change the published ballots. The club's label is preserved."
+    "duplicate-name": "Not merged: the club recorded 43% at the 2013 tasting and 42.9% at the 2018 tasting, and the owner keeps the numbers as the club recorded them, so one whisky ID cannot carry both. Same product otherwise."
    },
    "club": {
     "abv": 43,
@@ -26585,6 +26727,10 @@
     "region": ""
    },
    "evidence": {
+    "abv": {
+     "quote": "50% ABV (100 Proof)",
+     "source": "https://jamesfox.ie/products/teeling-wonders-of-wood-single-pot-still-virgin-carpathian-oak"
+    },
     "ageStatement": {
      "quote": "Age No Age Statement",
      "source": "https://www.irishmalts.com/single-pot-still-irish-whiskey/teeling-wonders-of-wood-4-virgin-carpathian-oak/"
@@ -26592,31 +26738,30 @@
     "bottlingType": {
      "quote": "It is triple distilled in their Dublin distillery",
      "source": "https://www.irishmalts.com/single-pot-still-irish-whiskey/teeling-wonders-of-wood-4-virgin-carpathian-oak/"
+    },
+    "category": {
+     "quote": "Dublin-distilled single pot still whiskey",
+     "source": "https://jamesfox.ie/products/teeling-wonders-of-wood-single-pot-still-virgin-carpathian-oak"
+    },
+    "country": {
+     "quote": "Country of Origin...Ireland...Spirit Type",
+     "source": "https://jamesfox.ie/products/teeling-wonders-of-wood-single-pot-still-virgin-carpathian-oak"
     }
    },
    "fields": {
+    "abv": 50,
     "ageStatement": "nas",
-    "bottlingType": "official"
+    "bottlingType": "official",
+    "category": "single-pot-still",
+    "country": "Ireland"
    },
    "name": "Teeling Wonders of Wood #4",
-   "notes": "Wonders of Wood #4 is a single pot still, not single malt. | Teeling's own site is captcha-blocked; retailer page describes it as Teeling's own Dublin-distilled Wonders of Wood 4 (Virgin Carpathian Oak).",
+   "notes": "Wonders of Wood #4 is a single pot still, not single malt. | Teeling's own site is captcha-blocked; retailer page describes it as Teeling's own Dublin-distilled Wonders of Wood 4 (Virgin Carpathian Oak). | Wonders of Wood fourth release (virgin Carpathian oak) is 50% ABV and Irish single pot still. teelingdistillery.com also states 'bottled at 50% abv' but is captcha-blocked for plain HTTP clients.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageYears",
      "why": "No age statement (NAS) release, so there is no age in years."
-    },
-    {
-     "field": "abv",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "category",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
-    },
-    {
-     "field": "country",
-     "why": "The quoted text was not found on the cited page when it was re-fetched."
     },
     {
      "field": "distillery",
@@ -26916,6 +27061,10 @@
     "country": {
      "quote": "blended malt Scotch whisky from independent bottler Moonbroch",
      "source": "https://www.bswliquor.com/products/gp-moonbroch-burnside-26-year-old"
+    },
+    "distillery": {
+     "quote": "This 26 year old Scotch whisky is a teaspooned cask of Balvenie",
+     "source": "https://www.kensingtonwinemarket.com/product/119718/moonbroch-burnside-26-year"
     }
    },
    "fields": {
@@ -26924,19 +27073,22 @@
     "ageYears": 26,
     "bottlingType": "independent",
     "category": "blended-malt",
-    "country": "Scotland"
+    "country": "Scotland",
+    "distillery": {
+     "kind": "multiple",
+     "names": [
+      "Balvenie"
+     ],
+     "reason": "A single sherry butt of Balvenie 'teaspooned' with a small amount of another malt to make it a blended malt; only Balvenie is named, the second malt (likely Glenfiddich per Whisky Drop) is not confirmed."
+    }
    },
    "name": "Moonbroch Burnside 26 yr",
-   "notes": "Stored 26 years and 46% match; it is a blended malt.",
+   "notes": "Stored 26 years and 46% match; it is a blended malt. | Whisky Drop (429 on refetch) says teaspooned Balvenie, 'likely Glenfiddich'; only Balvenie is stated definitively.",
    "status": "partial",
    "unresolved": [
     {
      "field": "region",
      "why": "Not stated."
-    },
-    {
-     "field": "distillery",
-     "why": "Page says only 'teaspooned' Balvenie, 'likely Glenfiddich'; the second distillery is not stated definitively."
     }
    ]
   },
@@ -27117,6 +27269,10 @@
      "quote": "bottled at 43% ABV",
      "source": "https://liquorverse.com/products/central-city-lohin-mckinnon-craft-distilled-single-malt-whisky-750-ml"
     },
+    "bottlingType": {
+     "quote": "Lohin McKinnon is a Canadian single malt whisky brand developed at Central City Brewers... Gary Lohin created the malt fermentation and Stuart McKinnon distilled the beer-like wash into spirit",
+     "source": "https://www.whisky-clan.com/post/lohin-mckinnon-history-whisky-range-visitor-guide"
+    },
     "category": {
      "quote": "A Canadian craft single malt",
      "source": "https://liquorverse.com/products/central-city-lohin-mckinnon-craft-distilled-single-malt-whisky-750-ml"
@@ -27132,6 +27288,7 @@
    },
    "fields": {
     "abv": 43,
+    "bottlingType": "official",
     "category": "single-malt",
     "country": "Canada",
     "distillery": {
@@ -27143,16 +27300,12 @@
     }
    },
    "name": "Lohin McKinnon",
-   "notes": "Stored NAS could not be confirmed; abv 43 matches.",
+   "notes": "Stored NAS could not be confirmed; abv 43 matches. | Lohin McKinnon is Central City Brewers & Distillers' own whisky brand made in-house (earlier pass established distillery Central City); strathliquor and the brewery site were blocked, so a third-party guide is the evidence.",
    "status": "partial",
    "unresolved": [
     {
      "field": "ageStatement",
      "why": "Whiskybase (not fetchable) suggests 3 years, but no fetched page states an age."
-    },
-    {
-     "field": "bottlingType",
-     "why": "Only pages naming Central City as producer are the brewery site and strathliquor/royalbatch, all returning 403 to plain fetch; no fetchable page quoted."
     }
    ]
   },
@@ -27433,6 +27586,10 @@
      "quote": "ABV: 55%",
      "source": "https://www.mizunaratheshop.com/products/yamazakura-single-malt-japanese-whisky-asaka-sakura-cask-finish"
     },
+    "ageStatement": {
+     "quote": "Distillery: Asaka (Tohoku) ... Age: N/A",
+     "source": "https://www.mizunaratheshop.com/collections/yamazakura-japanese-blended-whisky/cask_sakura-cask"
+    },
     "bottlingType": {
      "quote": "continued to release the YAMAZAKURA series",
      "source": "https://en.jpwhisky.net/asaka-sakura-cask-finish-2-40098/"
@@ -27456,6 +27613,7 @@
    },
    "fields": {
     "abv": 55,
+    "ageStatement": "nas",
     "bottlingType": "official",
     "category": "single-malt",
     "country": "Japan",
@@ -27469,16 +27627,12 @@
     "region": "Tohoku"
    },
    "name": "Yamazakura Asaka Sakura Cask",
-   "notes": "Corrected blank ABV to 55%; the fetched Sakura Cask Finish page identifies an Asaka single malt from Japan. | Sasanokawa Shuzo's own Asaka distillery release.",
+   "notes": "Corrected blank ABV to 55%; the fetched Sakura Cask Finish page identifies an Asaka single malt from Japan. | Sasanokawa Shuzo's own Asaka distillery release. | NAS is based on the retailer's spec line 'Age: N/A' for Yamazakura Asaka Sakura Cask Finish (55%); no page gives a stated age.",
    "status": "partial",
    "unresolved": [
     {
-     "field": "ageStatement",
-     "why": "Page says matured more than one year in cherry blossom casks; no age statement stated, NAS not asserted."
-    },
-    {
      "field": "ageYears",
-     "why": "No age stated."
+     "why": "Not applicable: the release carries no age statement (Age: N/A on the retailer's spec; only 'finished for at least one year' in sakura casks), so there is no age number to record."
     }
    ]
   },
@@ -27591,7 +27745,7 @@
     "region": "Lowland"
    },
    "name": "Lindores Friar John Cor cask strength congregation chapter 1",
-   "notes": "Fields limited to what fetched pages state. | Search snippet from Whisky Exchange says 'Distillery Bottling' but page is blocked.",
+   "notes": "Fields limited to what fetched pages state. | Search snippet from Whisky Exchange says 'Distillery Bottling' but page is blocked. | Search snippet from The Whisky Exchange says 'Distillery Bottling' (70cl / 60.2%) but the page is blocked.",
    "status": "partial",
    "unresolved": [
     {
@@ -27604,7 +27758,7 @@
     },
     {
      "field": "bottlingType",
-     "why": "Retailer pages (Master of Malt 429, Whisky Exchange 403) not fetchable; no fetchable page states the bottler"
+     "why": "lindoresabbeydistillery.com returns 401, thewhiskyexchange.com 403, masterofmalt.com 429, en.wikipedia Lindores page 404; no fetchable page states the bottler."
     }
    ]
   },

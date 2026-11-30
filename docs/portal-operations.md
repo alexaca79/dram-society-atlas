@@ -199,6 +199,17 @@ confirmation. Select release disambiguates bottles with the same display name.
 Editing a known release creates a separate identity, preserving other tastings.
 New names are explicitly entered/confirmed; there is no fuzzy auto-merge.
 
+### Cleaned history in the portal database
+
+The 402 historical whiskies were researched once and the result is kept in
+[`sources/history-decisions.json`](../sources/history-decisions.json). Every publication
+layers it over the Worker's export, and after the site deploys the ledger workflow runs
+`python scripts/publish.py writeback --revision <id>`, so Steve's catalog shows the same
+corrected names, ages, regions and categories as the public site. The Worker accepts that
+call only if every ballot, score and ID is unchanged, and it never overwrites a club-recorded
+ABV or anything Steve edited by hand. D1 Time Travel (see the recovery notes below) is the
+undo if a write-back ever needs reversing.
+
 Apply **all** D1 migrations, including `0002_entities.sql`. It expands the
 existing catalog without losing its rows. No extra service or dependency is
 needed; the static product dimension contains no member ballots or raw notes.

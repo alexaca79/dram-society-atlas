@@ -1,6 +1,7 @@
 import {HttpError, check, text, nameKey, meetingDate, validateMeeting, validateSnapshot, ballotSignature} from "./validation.mjs";
 import {catalogProduct} from "./public/entities.mjs";
 import {saveDraftResearch, researchStatus, runResearch, stripPrivate} from "./research.mjs";
+import {planFacts} from "./facts.mjs";
 
 const encoder = new TextEncoder();
 const now = () => Math.floor(Date.now() / 1000);
@@ -158,6 +159,27 @@ async function route(request, env, ctx) {
       }
       await env.DB.batch(statements);
       return json(jobView(await getJob(env, job.id)));
+    }
+    const factsPath = path.match(/^\/api\/automation\/jobs\/([^/]+)\/facts$/);
+    if (factsPath && method === "POST") {
+      const job = await getJob(env, factsPath[1]), data = await body(request);
+      check(job.status === "published", "Whisky facts can only be written for a published snapshot.", 409, "conflict");
+      check(data.snapshot?.revision === job.id, "The cleaned snapshot belongs to another publication.", 409, "conflict");
+      const existing = await catalog(env);
+      const rows = (await all(env, "SELECT id,revision,data,published_data FROM meetings")).map(row => ({
+        id: row.id, revision: row.revision, data: JSON.parse(row.data), published: row.published_data ? JSON.parse(row.published_data) : null}));
+      const plan = planFacts({before: JSON.parse(job.snapshot), cleaned: data.snapshot, merges: data.merges ?? [], existing, rows});
+      if (plan.stats.unchanged) return json(plan.stats);
+      const statements = plan.created.map(item => query(env,
+        "INSERT INTO catalog(kind,id,name_key,data) VALUES ('distillery',?,?,?) ON CONFLICT DO NOTHING", item.id, nameKey(item.name), JSON.stringify(item)));
+      for (const patch of plan.patches) {
+        if (patch.data) statements.push(query(env, "UPDATE meetings SET data=? WHERE id=? AND revision=?", JSON.stringify(patch.data), patch.id, patch.revision));
+        if (patch.published) statements.push(query(env, "UPDATE meetings SET published_data=? WHERE id=? AND json_extract(published_data,'$.revision')=?",
+          JSON.stringify(patch.published), patch.id, patch.revision));
+      }
+      statements.push(query(env, "UPDATE jobs SET snapshot=? WHERE id=?", JSON.stringify(plan.snapshot), job.id));
+      await env.DB.batch(statements);
+      return json(plan.stats);
     }
     throw new HttpError(404, "not_found", "Automation endpoint not found.");
   }

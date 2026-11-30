@@ -262,6 +262,64 @@ class PublishedOverlayTests(unittest.TestCase):
                 self.assertEqual(publish.reviewed(portal)["meetings"][0]["samples"][0]["bottle"]["country"], "Scotland")
 
 
+class OwnerDecisionTests(unittest.TestCase):
+    def merged(self):
+        source = snapshot()
+        source["meetings"].append({"id": "m3", "date": "2024-03-01", "revision": 1, "samples": [
+            sample(1, bottle("w-twin", "Known 12 again", distilleryId="distillery-known", distilleryIds=["distillery-known"],
+                             ageStatement="years", ageYears=12, abv=43), (88, 77), "c")]})
+        value = decisions()
+        value["whiskies"]["w-twin"] = {"name": "Known 12 again", "status": "verified", "fields": {}, "evidence": {},
+                                       "mergeInto": {"id": "w-known", "why": "The same bottle tasted twice."}}
+        value["ballots"] = audit.pin_ballots(validate(source))
+        value["merges"] = audit.merge_map(source, value)
+        return validate(source), value
+
+    def test_the_clubs_abv_is_kept_and_sources_only_fill_blanks(self):
+        value = decisions()
+        value["keepClub"] = ["abv"]
+        value["whiskies"]["w-new"]["fields"]["abv"] = 40
+        value["whiskies"]["w-new"]["evidence"]["abv"] = proof("Bottled at 40% abv")
+        cleaned, log = audit.apply(snapshot(), value)
+        self.assertEqual(cleaned["meetings"][0]["samples"][0]["bottle"]["abv"], 43)
+        self.assertEqual(cleaned["meetings"][1]["samples"][1]["bottle"]["abv"], 40)
+        outcomes = {(entry["whiskyId"], entry["group"]): entry["outcome"] for entry in log}
+        self.assertEqual((outcomes["w-known", "abv"], outcomes["w-new", "abv"]), ("club-kept", "filled"))
+        self.assertEqual([item for item in audit.findings(cleaned, value, log) if item["severity"] in ("BLOCKER", "GAP") and item["code"] == "discrepancy"], [])
+        self.assertNotIn("abv", cleaned["meetings"][0]["samples"][0]["bottle"]["fieldSources"])
+        self.assertIn("Club values kept where a source differs", audit.report(cleaned, value, audit.findings(cleaned, value, log), log))
+
+    def test_a_rename_changes_the_name_only_and_is_not_stale(self):
+        value = decisions()
+        value["whiskies"]["w-new"]["rename"] = {"to": "Fresh 10 Year", "why": "Owner decision."}
+        cleaned, log = audit.apply(snapshot(), value)
+        self.assertEqual(cleaned["meetings"][1]["samples"][1]["bottle"]["name"], "Fresh 10 Year")
+        self.assertEqual(audit.apply(cleaned, value)[0], cleaned)
+        self.assertEqual([item for item in audit.findings(cleaned, value, log) if item["code"] == "stale-name"], [])
+        value["whiskies"]["w-new"]["rename"] = {"to": "Fresh 10 Year", "why": "x"}
+        self.assertTrue(audit.decision_problems(value, snapshot()))
+
+    def test_a_merge_moves_a_tasting_to_the_kept_whisky_without_touching_ballots(self):
+        source, value = self.merged()
+        cleaned, _ = audit.apply(source, value)
+        self.assertEqual([sample["bottle"]["id"] for sample in cleaned["meetings"][2]["samples"]], ["w-known"])
+        self.assertEqual([sample["ratings"] for meeting in source["meetings"] for sample in meeting["samples"]],
+                         [sample["ratings"] for meeting in cleaned["meetings"] for sample in meeting["samples"]])
+        self.assertEqual(audit.ballot_drift(cleaned, value["ballots"], value["merges"]), [])
+        self.assertEqual(len(audit.ballot_drift(cleaned, value["ballots"])), 1)
+        self.assertEqual(audit.decision_problems(value, cleaned), [])
+        self.assertEqual(audit.apply(cleaned, value)[0], cleaned)
+        self.assertEqual(audit.merge_map(cleaned, value), value["merges"])
+        self.assertEqual([item for item in audit.findings(cleaned, value) if item["whiskyId"] in ("w-known", "w-twin") and item["severity"] in ("BLOCKER", "GAP")], [])
+
+    def test_a_merge_must_name_another_whisky_that_is_kept(self):
+        source, value = self.merged()
+        value["whiskies"]["w-twin"]["mergeInto"]["id"] = "w-twin"
+        self.assertTrue(audit.decision_problems(value, source))
+        value["whiskies"]["w-twin"]["mergeInto"]["id"] = "w-nowhere"
+        self.assertTrue(audit.decision_problems(value, source))
+
+
 class CommittedHistoryTests(unittest.TestCase):
     """The checked-in history must stay clean; this is the gate CI runs on every change."""
 
@@ -277,7 +335,7 @@ class CommittedHistoryTests(unittest.TestCase):
         self.assertEqual(audit.decision_problems(self.value, self.source), [])
 
     def test_ballots_match_the_reviewed_pins(self):
-        self.assertEqual(audit.ballot_drift(self.source, self.value["ballots"]), [])
+        self.assertEqual(audit.ballot_drift(self.source, self.value["ballots"], self.value.get("merges")), [])
 
     def test_the_committed_archive_is_already_cleaned(self):
         self.assertEqual(audit.apply(self.source, self.value)[0], self.source)
