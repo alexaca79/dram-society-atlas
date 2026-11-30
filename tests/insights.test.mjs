@@ -14,6 +14,8 @@ test('coverage partitions every tasting including unscored records',()=>{
   const p={Sweet:['honey']};
   const result=historicalCoverage([row(70,80,{profile:p}),row(89,null),row(90,95,{profile:p,sourceKind:'Retailer'}),row(91,90,{date:'2022-01-01',profile:p,source:'https://example.org'})]);
   assert.deepEqual(result.map(y=>[y.year,y.total,y.Missing,y['Club notes'],y.Retailer,y.Producer]),[['2020',3,1,1,1,0],['2022',1,0,0,0,1]]);
+  const researched=historicalCoverage([row(70,80,{profile:p,source:'https://example.org',sourceKind:'Verified research'})]);
+  assert.deepEqual([researched[0]['Verified research'],researched[0].Missing],[1,0]);
 });
 test('top and bottom groups include cutoff ties independently of ordering',()=>{
   const rows=[70,95,60,95,60,80,70,95].map(n=>row(n,84));

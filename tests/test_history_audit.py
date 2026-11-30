@@ -1,6 +1,8 @@
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from scripts import history_audit as audit
 from scripts.archive import read_models, validate
@@ -318,6 +320,86 @@ class OwnerDecisionTests(unittest.TestCase):
         self.assertTrue(audit.decision_problems(value, source))
         value["whiskies"]["w-twin"]["mergeInto"]["id"] = "w-nowhere"
         self.assertTrue(audit.decision_problems(value, source))
+
+
+NOTE = {"tags": ["honey", "pear", "oak"], "source": "https://producer.example/notes", "match": "exact",
+        "quote": "Nose: honey and ripe pear. Finish: gentle oak, no smoke."}
+
+
+class FlavourTests(unittest.TestCase):
+    def flavoured(self, **changes):
+        value = decisions()
+        value["whiskies"]["w-blend"]["flavour"] = {**NOTE, **changes}
+        return value
+
+    def blends(self, result):
+        return [item["bottle"] for meeting in result["meetings"] for item in meeting["samples"] if item["bottle"]["id"] == "w-blend"]
+
+    def test_tags_are_the_portal_vocabulary_words_the_quote_names_without_negations(self):
+        self.assertEqual(audit.flavour_tags(NOTE["quote"]), ["honey", "pear", "oak"])
+        self.assertEqual(audit.flavour_tags("Palate: isn't peaty, without smoke; a hint of mint and pecan."), [])
+
+    def test_a_cited_note_fills_a_whisky_with_no_sourced_flavour(self):
+        after, log = audit.apply(snapshot(), self.flavoured())
+        for blend in self.blends(after):
+            self.assertEqual((blend["flavourTags"], blend["flavourSources"], blend["fieldSources"]["flavourTags"]), (NOTE["tags"], [NOTE["source"]], NOTE["source"]))
+        self.assertIn(("w-blend", "flavour", "filled"), [(entry["whiskyId"], entry["group"], entry["outcome"]) for entry in log])
+        tasting = next(row for row in read_models(after)[0]["tastings"] if row["whiskyId"] == "w-blend")
+        self.assertEqual((tasting["profile"], tasting["source"], tasting["sourceKind"]),
+                         ({"Sweet": ["honey"], "Fruit": ["pear"], "Oak": ["oak"]}, NOTE["source"], "Verified research"))
+        again, log = audit.apply(after, self.flavoured())
+        self.assertEqual(again, after)
+        self.assertEqual([entry["outcome"] for entry in log if entry["group"] == "flavour"], ["confirmed"])
+
+    def test_the_clubs_notes_its_picked_tags_an_existing_profile_and_portal_research_win(self):
+        for change in ({"notes": "Dried fig"}, {"manualFields": ["flavourTags"], "flavourTags": ["fig"], "flavourSources": ["https://steve.example/"]},
+                       {"profile": {"Fruit": ["fig"]}, "source": "https://shop.example/", "sourceKind": "Retailer"},
+                       {"flavourTags": ["fig"], "flavourSources": ["https://portal.example/"]}):
+            before = snapshot()
+            for blend in self.blends(before):
+                blend.update(copy.deepcopy(change))
+            after, _ = audit.apply(before, self.flavoured())
+            self.assertEqual([blend.get("flavourTags") for blend in self.blends(after)], [change.get("flavourTags")] * 2, change)
+
+    def test_a_later_review_may_refresh_the_note_it_wrote(self):
+        after, _ = audit.apply(snapshot(), self.flavoured())
+        again, log = audit.apply(after, self.flavoured(tags=["vanilla"], quote="Palate: soft vanilla.", source="https://producer.example/v2"))
+        self.assertEqual([(blend["flavourTags"], blend["fieldSources"]["flavourTags"]) for blend in self.blends(again)], [(["vanilla"], "https://producer.example/v2")] * 2)
+        self.assertEqual([entry["outcome"] for entry in log if entry["group"] == "flavour"], ["corrected"])
+
+    def test_flavour_decisions_must_be_cited_and_named_by_the_quote(self):
+        self.assertEqual(audit.decision_problems(self.flavoured(), snapshot()), [])
+        problems = " ".join(audit.decision_problems(self.flavoured(tags=["honey", "smoke"], source="http://producer.example/", match="similar"), snapshot()))
+        for expected in ("flavour needs an HTTPS source", "flavour tags must be vocabulary words the quote names", "flavour match must be exact or expression"):
+            self.assertIn(expected, problems)
+        value = self.flavoured()
+        value["whiskies"]["w-blend"]["flavour"] = {"unresolved": "?"}
+        self.assertIn("flavour needs cited tags or a reason", " ".join(audit.decision_problems(value, snapshot())))
+
+    def test_import_derives_tags_from_the_quote_and_changes_nothing_else(self):
+        rows = [{"whiskyId": "w-blend", "status": "found", "match": "exact", "source": NOTE["source"], "quote": NOTE["quote"], "tags": ["chocolate"]},
+                {"whiskyId": "w-new", "status": "unresolved", "why": "Single cask with no published note"},
+                {"whiskyId": "w-known", "status": "found", "match": "exact", "source": NOTE["source"], "quote": "Lovely stuff, very drinkable."}]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "flavour.json"
+            path.write_text(json.dumps({"results": rows}))
+            value = audit.import_flavour(snapshot(), decisions(), [path])
+        blend = value["whiskies"]["w-blend"]
+        self.assertEqual(blend.pop("flavour"), {key: NOTE[key] for key in ("tags", "source", "quote", "match")})
+        self.assertEqual(blend, decisions()["whiskies"]["w-blend"])
+        self.assertEqual(value["whiskies"]["w-new"]["flavour"], {"unresolved": "Single cask with no published note"})
+        self.assertIn("unresolved", value["whiskies"]["w-known"]["flavour"])
+        self.assertEqual(audit.decision_problems(value, snapshot()), [])
+
+    def test_a_note_missing_from_its_page_is_dropped_and_reported(self):
+        value = self.flavoured()
+        value["verification"] = {"results": {"w-blend:flavour": "quote-not-found"}}
+        self.assertEqual(audit.prune_unverified(value), ["w-blend:flavour"])
+        after, log = audit.apply(snapshot(), value)
+        self.assertEqual([blend.get("flavourTags") for blend in self.blends(after)], [None, None])
+        text = audit.report(after, value, audit.findings(after, value, log), log)
+        self.assertIn("0 cited, 1 with no published note found", text)
+        self.assertIn("| Mystery Blend | The quoted tasting note was not found", text)
 
 
 class CommittedHistoryTests(unittest.TestCase):

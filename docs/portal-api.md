@@ -178,8 +178,8 @@ changed, and the build fails if an unedited reviewed meeting's ballots have move
 Whiskies the review never saw (new ones Steve enters) pass through unchanged. The
 acknowledgement step omits the enriched snapshot whenever a decisions file exists (the cleaned
 snapshot would rightly fail the status route's ballot-signature check, which also covers
-distillery IDs), and a following `publish.py writeback` step sends the cleaned facts to the
-`facts` route above. D1, `archive.json`, `ledger.json` and `history.csv` therefore all carry the
+distillery IDs), and a following `publish.py writeback` step sends the cleaned facts and cited
+flavour tags to the `facts` route above. D1, `archive.json`, `ledger.json` and `history.csv` therefore all carry the
 reviewed values, and Steve sees them in the portal. If a write-back is ever rejected, the site
 is already correct and the workflow run is left red so someone looks.
 

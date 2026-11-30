@@ -92,6 +92,26 @@ test("hand-edited fields and private fields in the portal survive; unedited copi
   assert.equal(later.data, undefined);
   assert.equal(later.published.samples[0].bottle.id, "bottle-example");
 });
+test("cited flavour tags reach the portal, but never over Steve's own notes or hand-picked tags", () => {
+  const url = "https://producer.example/notes", flavoured = () => {
+    const w = world();
+    for (const meeting of w.cleaned.meetings) {
+      const bottle = meeting.samples[0].bottle;
+      Object.assign(bottle, {flavourTags: ["honey", "pear"], flavourSources: [url], fieldSources: {...bottle.fieldSources, flavourTags: url}});
+    }
+    return w;
+  };
+  const stored = w => plan(w).patches.find(patch => patch.id === "meeting-example").data.samples[0].bottle;
+  const filled = stored(flavoured());
+  assert.deepEqual([filled.flavourTags, filled.flavourSources, filled.fieldSources.flavourTags], [["honey", "pear"], [url], url]);
+  for (const own of [{manualFields: ["notes"], notes: "Private note"}, {manualFields: ["flavourTags"], flavourTags: ["fig"], flavourSources: ["https://steve.example/"]}]) {
+    const w = flavoured();
+    Object.assign(w.rows[0].data.samples[0].bottle, own);
+    const kept = stored(w);
+    assert.deepEqual([kept.flavourTags, kept.flavourSources, kept.fieldSources.flavourTags], [own.flavourTags, own.flavourSources, undefined]);
+    assert.equal(kept.category, "single-malt");
+  }
+});
 test("planning twice is a no-op, and the cleaned snapshot must be internally consistent", () => {
   const w = world(), first = plan(w);
   const after = {...w.existing, distilleries: [...w.existing.distilleries, ...first.created]};

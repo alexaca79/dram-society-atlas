@@ -1,8 +1,9 @@
 import {HttpError, check, nameKey, validateMeeting, validateSnapshot, ballotCore} from "./validation.mjs";
 import {expandManual, stripPrivate} from "./research.mjs";
 
-// The cleaning pass may rewrite whisky facts and nothing else. Ballots, ratings, IDs and revisions stay as the club recorded them.
-const factFields = ["name", "distilleryId", "distilleryIds", "bottlingType", "ageStatement", "ageYears", "abv", "country", "region", "category", "identityIssues"];
+// The cleaning pass may rewrite whisky facts and cited flavour tags, nothing else. Ballots, ratings, IDs and revisions stay as the club recorded them.
+const factFields = ["name", "distilleryId", "distilleryIds", "bottlingType", "ageStatement", "ageYears", "abv", "country", "region", "category", "identityIssues",
+  "flavourTags", "flavourSources"];
 const keyedFields = ["evidence", "fieldSources"];
 const clone = value => structuredClone(value);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -13,6 +14,8 @@ function patchBottle(old, fresh) {
   for (const field of factFields) {
     if (owned.has(field) || fresh[field] === undefined) continue;
     if (field === "identityIssues" && owned.has("distilleryId")) continue;
+    // Steve's own tasting notes or hand-picked tags are never replaced by researched ones.
+    if (field === "flavourSources" && owned.has("flavourTags")) continue;
     if (field === "abv" && old.abv != null && old.abv !== fresh.abv) throw conflict("A club-recorded ABV may not change.");
     bottle[field] = clone(fresh[field]);
   }
