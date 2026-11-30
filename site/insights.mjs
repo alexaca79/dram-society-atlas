@@ -36,16 +36,19 @@ export function rankedSlice(records, field, mode) {
 export const gap=r=>Number.isFinite(r.mine)&&Number.isFinite(r.avg)?r.mine-r.avg:null;
 export const signed=n=>n==null?'—':`${n>0?'+':''}${n.toFixed(1)}`;
 
-export function ratingsCSV(records) {
+export function toCSV(rows) {
   const cell=v=>{
     if (typeof v==='number') return String(v);
     const text=String(v??'');
     const safe=/^\s*[=+\-@]|^[\t\r\n]/.test(text)?"'"+text:text;
     return `"${safe.replaceAll('"','""')}"`;
   };
-  const data=[['Whisky','Meeting','Distillery','My score','Club average','Difference','Families','Profile source'],
-    ...records.map(r=>[r.name,r.date,r.distillery,r.mine,r.avg,gap(r)==null?null:Number(gap(r).toFixed(2)),Object.keys(r.profile).join('; '),sourceKind(r)])];
-  return '\uFEFF'+data.map(row=>row.map(cell).join(',')).join('\r\n');
+  return '\uFEFF'+rows.map(row=>row.map(cell).join(',')).join('\r\n');
+}
+
+export function ratingsCSV(records) {
+  return toCSV([['Whisky','Meeting','Distillery','My score','Club average','Difference','Families','Profile source'],
+    ...records.map(r=>[r.name,r.date,r.distillery,r.mine,r.avg,gap(r)==null?null:Number(gap(r).toFixed(2)),Object.keys(r.profile).join('; '),sourceKind(r)])]);
 }
 
 export function compareRows(rows, field, sort) {

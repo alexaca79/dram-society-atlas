@@ -1,4 +1,4 @@
-import {sourceKind} from './insights.mjs';
+import {sourceKind,toCSV} from './insights.mjs';
 
 export const chartVariables=[
   {key:'avg',label:'Club score',numeric:true},
@@ -14,15 +14,73 @@ export const chartVariables=[
   {key:'source',label:'Flavour evidence'}
 ];
 const variable=key=>chartVariables.find(v=>v.key===key);
-const defaults={type:'scatter',x:'votes',y:'avg',aggregate:'mean',scope:'filtered',whisky:'',minimum:1,limit:20,order:'value',bins:10};
+export const aggregates={mean:'Mean',median:'Median (50th percentile)',q1:'25th percentile',q3:'75th percentile',min:'Minimum',max:'Maximum',sd:'Standard deviation',sum:'Sum'};
+export const variations={both:'25–75% box + mean ± 1 SD',sd:'Mean ± 1 standard deviation',iqr:'25th to 75th percentile',box:'Box plot: min, quartiles, max',range:'Minimum to maximum',none:'No variation marks'};
+export const sorts={'value-desc':'Highest value first','value-asc':'Lowest value first','sd-desc':'Most variable first (SD)','sd-asc':'Most consistent first (SD)','iqr-desc':'Widest 25–75% spread first','count-desc':'Most tastings first','axis':'X axis: A–Z / low to high','axis-desc':'X axis: Z–A / high to low'};
+const spreadSorts=['sd-desc','sd-asc','iqr-desc'];
+const locations=['mean','median','q1','q3','min','max'];
+const phrases={mean:'Mean',median:'Median',q1:'25th percentile',q3:'75th percentile',min:'Lowest',max:'Highest',sd:'Standard deviation of',sum:'Total'};
+const legends={
+  both:'Box: 25th to 75th percentile, line at the median. Dark whiskers: mean ± 1 standard deviation.',
+  sd:'Whiskers: mean ± 1 standard deviation; tick at the mean.',
+  iqr:'Whiskers: 25th to 75th percentile; tick at the median.',
+  box:'Box: 25th to 75th percentile, line at the median. Whiskers: lowest to highest value.',
+  range:'Whiskers: lowest to highest value.'
+};
+const defaults={type:'scatter',x:'votes',y:'avg',aggregate:'mean',variation:'both',sort:'value-desc',limit:20,minimum:1,axis:'zero',bins:10,scope:'filtered',whisky:''};
 const presets={
-  relationship:{type:'scatter',x:'votes',y:'avg'},
-  bottles:{type:'bar',x:'name',y:'avg',aggregate:'mean',order:'value'},
-  history:{type:'line',x:'date',y:'avg',aggregate:'mean',order:'axis'},
-  flavours:{type:'bar',x:'family',y:'avg',aggregate:'mean',order:'value'}
+  relationship:{label:'Score vs votes',type:'scatter',x:'votes',y:'avg',axis:'fit'},
+  bottles:{label:'Compare whiskies',type:'bar',x:'name',y:'avg'},
+  history:{label:'Whisky over time',type:'line',x:'date',y:'avg',variation:'none',axis:'fit'},
+  flavours:{label:'Flavour score spread',type:'bar',x:'family',y:'avg',aggregate:'median',variation:'box',axis:'fit'},
+  spread:{label:'Most variable distilleries',type:'bar',x:'distillery',y:'avg',sort:'sd-desc',minimum:3,axis:'fit'}
 };
 const number=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const label=(key,value)=>key==='date'?new Date(value).toISOString().slice(0,10):typeof value==='number'?number(value):String(value);
+const spreadOn=c=>['bar','line'].includes(c.type)&&c.y!=='count'&&c.variation!=='none'&&locations.includes(c.aggregate);
+const round=v=>Number(v.toFixed(4));
+
+// Date spreads are shown in days; date locations as ISO dates.
+function formats(c) {
+  const dateY=c.y==='date';
+  const location=v=>v==null?null:dateY?label('date',v):round(v);
+  const spread=v=>v==null?null:round(dateY?v/864e5:v);
+  const value=v=>c.type==='histogram'||c.y==='count'?v:c.type==='scatter'||locations.includes(c.aggregate)?location(v):c.aggregate==='sd'?spread(v):round(v);
+  return {location,spread,value,show:v=>v==null?'n/a':typeof v==='number'?number(v):v};
+}
+
+function quantile(sorted,p) {
+  const pos=(sorted.length-1)*p, lo=Math.floor(pos), hi=Math.ceil(pos);
+  return sorted[lo]+(sorted[hi]-sorted[lo])*(pos-lo);
+}
+
+// Sample SD (n - 1); percentiles interpolate linearly, matching Excel PERCENTILE.INC.
+export function groupStats(values) {
+  const v=[...values].sort((a,b)=>a-b), n=v.length;
+  if (!n) return null;
+  const sum=v.reduce((a,b)=>a+b,0), mean=sum/n;
+  const sd=n>1?Math.sqrt(v.reduce((s,x)=>s+(x-mean)**2,0)/(n-1)):null;
+  const q1=quantile(v,.25), q3=quantile(v,.75);
+  return {count:n,sum,mean,median:quantile(v,.5),sd,q1,q3,iqr:n>1?q3-q1:null,min:v[0],max:v[n-1]};
+}
+
+export function metricLabel(c) {
+  c={...defaults,...c};
+  if (c.type==='histogram'||c.y==='count') return 'Tasting count';
+  const name=variable(c.y).label;
+  return c.type==='scatter'?name:`${phrases[c.aggregate]} ${name.toLowerCase()}${c.y==='date'&&c.aggregate==='sd'?' (days)':''}`;
+}
+
+export function niceTicks(lo,hi,integer=false) {
+  if (!(hi>lo)) {const pad=Math.abs(lo)*.05||1; lo-=pad; hi+=pad;}
+  let step=10**Math.floor(Math.log10((hi-lo)/4));
+  const ratio=(hi-lo)/4/step;
+  step*=ratio>=7.5?10:ratio>=3.5?5:ratio>=1.5?2:1;
+  if (integer) step=Math.max(1,step);
+  const start=Math.floor(lo/step)*step, ticks=[Number(start.toFixed(10))];
+  while (ticks.at(-1)<hi-step*1e-9) ticks.push(Number((start+ticks.length*step).toFixed(10)));
+  return ticks;
+}
 
 export function chartValues(r,key) {
   if (key==='year') return [Number(r.date.slice(0,4))];
@@ -39,7 +97,10 @@ export function buildChart(records,config) {
   const c={...defaults,...config}, x=variable(c.x), y=variable(c.y);
   if (!x || (!y && c.y!=='count')) throw new Error('Choose a valid chart variable.');
   if (!['bar','line','scatter','histogram'].includes(c.type)) throw new Error('Choose a valid chart type.');
-  if (!['mean','median','sum'].includes(c.aggregate)) throw new Error('Choose a valid aggregation.');
+  if (!Object.hasOwn(aggregates,c.aggregate)) throw new Error('Choose a valid aggregation.');
+  if (!Object.hasOwn(variations,c.variation)) throw new Error('Choose a valid variation display.');
+  if (!Object.hasOwn(sorts,c.sort)) throw new Error('Choose a valid sort order.');
+  if (!['zero','fit'].includes(c.axis)) throw new Error('Choose a valid axis range.');
   if (![c.minimum,c.limit,c.bins].every(n=>Number.isInteger(n)&&n>0)) throw new Error('Chart limits must be positive whole numbers.');
   if (c.type==='scatter'&&(!x.numeric||!y?.numeric)) throw new Error('Scatter plots need two numeric axes.');
   if (c.type==='histogram'&&!x.numeric) throw new Error('Histograms need a numeric X axis.');
@@ -54,11 +115,11 @@ export function buildChart(records,config) {
       if (!Number.isFinite(xv)||!Number.isFinite(yv)) {skipped++;continue;}
       points.push({x:xv,y:yv,count:1,records:[r],label:r.name});
     }
-    return {points,total:rows.length,skipped,hidden:0};
+    return {points,total:rows.length,skipped,hidden:0,insufficient:0};
   }
   if (c.type==='histogram') {
     const valid=rows.map(r=>({r,x:chartValues(r,c.x)[0]})).filter(p=>Number.isFinite(p.x));
-    if (!valid.length) return {points:[],total:rows.length,skipped:rows.length,hidden:0};
+    if (!valid.length) return {points:[],total:rows.length,skipped:rows.length,hidden:0,insufficient:0};
     const low=Math.min(...valid.map(p=>p.x)), high=Math.max(...valid.map(p=>p.x));
     const width=high===low?1:(high-low)/c.bins, count=high===low?1:c.bins;
     const points=Array.from({length:count},(_,i)=>({x:low+i*width,end:high===low?low:low+(i+1)*width,y:0,count:0,records:[],
@@ -67,7 +128,7 @@ export function buildChart(records,config) {
       const bin=points[Math.min(count-1,Math.floor((p.x-low)/width))];
       bin.y++;bin.count++;bin.records.push(p.r);
     }
-    return {points,total:rows.length,skipped:rows.length-valid.length,hidden:0};
+    return {points,total:rows.length,skipped:rows.length-valid.length,hidden:0,insufficient:0};
   }
   const groups=new Map();
   for (const r of rows) {
@@ -78,58 +139,109 @@ export function buildChart(records,config) {
       const g=groups.get(xv);g.values.push(value);g.records.push(r);
     }
   }
-  let points=[...groups.values()].filter(g=>g.values.length>=c.minimum).map(g=>{
-    const values=g.values.sort((a,b)=>a-b), count=values.length;
-    const sum=values.reduce((a,b)=>a+b,0);
-    const y=c.y==='count'?count:c.aggregate==='sum'?sum:c.aggregate==='median'?
-      (values[Math.floor(count/2)]+values[Math.ceil(count/2)-1])/2:sum/count;
-    return {x:g.x,y,count,records:g.records,label:g.label};
+  let insufficient=0;
+  let points=[...groups.values()].filter(g=>g.values.length>=c.minimum).flatMap(g=>{
+    const stats=groupStats(g.values), y=c.y==='count'?stats.count:stats[c.aggregate];
+    if (y==null) {insufficient++;return [];}
+    return [{x:g.x,y,count:stats.count,stats:c.y==='count'?null:stats,records:g.records,label:g.label}];
   });
   const axisSort=(a,b)=>x.numeric?a.x-b.x:a.label.localeCompare(b.label);
-  points.sort(c.type==='line'||c.order==='axis'?axisSort:(a,b)=>b.y-a.y||axisSort(a,b));
+  // Single-tasting groups have no spread, so they sort last in either direction.
+  const bySpread=(key,direction)=>(a,b)=>{
+    const u=a.count>1?a.stats?.[key]:null, v=b.count>1?b.stats?.[key]:null;
+    if (u==null||v==null) return Number(u==null)-Number(v==null);
+    return direction*(u-v);
+  };
+  const comparators={'value-desc':(a,b)=>b.y-a.y,'value-asc':(a,b)=>a.y-b.y,'sd-desc':bySpread('sd',-1),'sd-asc':bySpread('sd',1),
+    'iqr-desc':bySpread('iqr',-1),'count-desc':(a,b)=>b.count-a.count,'axis':axisSort,'axis-desc':(a,b)=>axisSort(b,a)};
+  points.sort(c.type==='line'?axisSort:(a,b)=>comparators[c.sort](a,b)||b.count-a.count||axisSort(a,b));
   const hidden=c.type==='bar'?Math.max(0,points.length-c.limit):0;
   if (c.type==='bar') points=points.slice(0,c.limit);
-  return {points,total:rows.length,skipped,hidden};
+  return {points,total:rows.length,skipped,hidden,insufficient};
 }
 
-function chartSVG(result,c,esc) {
-  const {points}=result, width=960, height=c.type==='bar'?Math.max(240,points.length*34+70):380;
-  const metric=c.type==='histogram'||c.y==='count'?'Tasting count':`${c.type==='scatter'?'':c.aggregate+' '}${variable(c.y).label}`;
-  const title=`${metric} by ${variable(c.x).label}`;
+export function chartTable(result,c) {
+  c={...defaults,...c};
+  const xName=variable(c.x).label, metric=metricLabel(c), f=formats(c);
+  if (c.type==='scatter') return {head:['Whisky','Meeting',xName,metric],
+    rows:result.points.map(p=>[p.label,p.records[0].date,c.x==='date'?label('date',p.x):round(p.x),f.value(p.y)])};
+  if (c.type==='histogram'||c.y==='count') return {head:[c.type==='histogram'?`${xName} range`:xName,metric],rows:result.points.map(p=>[p.label,p.y])};
+  return {head:[xName,metric,'Tastings','Mean',`Standard deviation${c.y==='date'?' (days)':''}`,'25th percentile','Median','75th percentile','Minimum','Maximum'],
+    rows:result.points.map(({label:name,y,count,stats:s})=>[name,f.value(y),count,f.location(s.mean),f.spread(s.sd),f.location(s.q1),f.location(s.median),f.location(s.q3),f.location(s.min),f.location(s.max)])};
+}
+
+function spreadValues(p,c) {
+  const s=p.stats;
+  if (!spreadOn(c)||!s||s.count<2) return [];
+  return {sd:[s.mean-s.sd,s.mean+s.sd],iqr:[s.q1,s.q3],box:[s.min,s.max],range:[s.min,s.max],both:[s.q1,s.q3,s.mean-s.sd,s.mean+s.sd]}[c.variation];
+}
+
+// Draws spread marks along the value axis; `mid` is the mark's position on the other axis.
+function spreadMarks(p,c,scale,mid,horizontal) {
+  if (!spreadValues(p,c).length) return '';
+  const s=p.stats, at=(v,cross)=>horizontal?`${scale(v)} ${cross}`:`${cross} ${scale(v)}`;
+  const seg=(v1,c1,v2,c2)=>`M${at(v1,c1)}L${at(v2,c2)}`;
+  const whisker=(lo,hi,cls,w=5)=>`<path class="${cls}" d="${seg(lo,mid,hi,mid)}${seg(lo,mid-w,lo,mid+w)}${seg(hi,mid-w,hi,mid+w)}"/>`;
+  const tick=(v,cls,w)=>`<path class="${cls}" d="${seg(v,mid-w,v,mid+w)}"/>`;
+  const box=()=>{
+    const a=scale(s.q1), b=scale(s.q3), start=Math.min(a,b), size=Math.max(1,Math.abs(b-a));
+    return horizontal?`<rect class="builder-box" x="${start}" y="${mid-7}" width="${size}" height="14"/>`:`<rect class="builder-box" x="${mid-7}" y="${start}" width="14" height="${size}"/>`;
+  };
+  const marks={
+    sd:()=>whisker(s.mean-s.sd,s.mean+s.sd,'builder-sd')+tick(s.mean,'builder-sd',8),
+    iqr:()=>whisker(s.q1,s.q3,'builder-iqr')+tick(s.median,'builder-median',8),
+    box:()=>whisker(s.min,s.max,'builder-range')+box()+tick(s.median,'builder-median',7),
+    range:()=>whisker(s.min,s.max,'builder-range'),
+    both:()=>box()+tick(s.median,'builder-median',7)+whisker(s.mean-s.sd,s.mean+s.sd,'builder-sd',4)+
+      `<circle class="builder-mean" ${horizontal?`cx="${scale(s.mean)}" cy="${mid}"`:`cx="${mid}" cy="${scale(s.mean)}"`} r="3"/>`
+  };
+  return `<g class="builder-spread" aria-hidden="true">${marks[c.variation]()}</g>`;
+}
+
+export function chartSVG(result,c,esc) {
+  c={...defaults,...c};
+  const {points}=result, f=formats(c), metric=metricLabel(c), title=`${metric} by ${variable(c.x).label}`;
+  const counts=c.type==='histogram'||c.y==='count', fit=c.axis==='fit'&&c.type!=='histogram';
+  const show=v=>f.show(f.value(v)), at=v=>f.show(f.location(v)), px=v=>Math.round(v*10)/10;
   const text=(x,y,s,extra='')=>`<text x="${x}" y="${y}" ${extra}>${esc(s)}</text>`;
-  const tooltip=p=>`${p.label}${c.type==='scatter'?` · ${variable(c.x).label}: ${label(c.x,p.x)}`:''}: ${number(p.y)} ${metric}; n=${p.count}`;
-  let body='';
+  const tooltip=p=>{
+    const s=p.stats, base=`${p.label}${c.type==='scatter'?` · ${variable(c.x).label}: ${label(c.x,p.x)}`:''} · ${metric}: ${show(p.y)} · ${p.count} tasting${p.count===1?'':'s'}`;
+    if (!s) return base;
+    return `${base} · mean ${at(s.mean)} · SD ${s.sd==null?'n/a (one tasting)':f.show(f.spread(s.sd))} · 25th–75th percentile ${at(s.q1)} to ${at(s.q3)} · median ${at(s.median)} · range ${at(s.min)} to ${at(s.max)}`;
+  };
+  const mark=(shape,attrs,p,i)=>`<${shape} class="builder-mark" ${attrs} data-point="${i}" tabindex="0" role="button" aria-label="${esc(tooltip(p))}"><title>${esc(tooltip(p))}</title></${shape}>`;
+  const extent=points.flatMap(p=>[p.y,...spreadValues(p,c)]);
+  const ticks=niceTicks(fit?Math.min(...extent):Math.min(0,...extent),fit?Math.max(...extent):Math.max(counts?1:0,...extent),counts);
+  const lo=ticks[0], hi=ticks.at(-1), share=v=>(v-lo)/(hi-lo);
+  const tickLabel=v=>{const t=f.value(v);return typeof t==='number'?String(round(t)):t;};
+  const svg=(height,body)=>`<svg class="builder-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" role="group" aria-label="${esc(title)}"><title>${esc(title)}</title>${body}</svg>`;
   if (c.type==='bar') {
-    const max=Math.max(1,...points.map(p=>p.y));
-    body=points.map((p,i)=>{
-      const y=25+i*34;
-      return text(240,y+14,p.label.length>32?p.label.slice(0,29)+'...':p.label,'text-anchor="end"')+
-        `<rect class="builder-mark" x="255" y="${y}" width="${p.y/max*570}" height="22" rx="3" data-point="${i}" tabindex="0" role="button" aria-label="${esc(tooltip(p))}"><title>${esc(tooltip(p))}</title></rect>`+
-        text(835,y+15,`${number(p.y)} (n=${p.count})`);
-    }).join('')+text(540,height-10,metric,'text-anchor="middle"');
-  } else {
-    const histogram=c.type==='histogram';
-    const xs=points.map(p=>p.x), ys=points.map(p=>p.y);
-    const xmin=Math.min(...xs), xmax=histogram?points.at(-1).end:Math.max(...xs), ymax=Math.max(1,...ys);
-    const x=v=>80+(v-xmin)/(xmax-xmin||1)*820;
-    const y=v=>310-v/ymax*255;
-    body=Array.from({length:5},(_,i)=>{
-      const v=ymax*i/4;
-      return `<path class="builder-gridline" d="M75 ${y(v)} H915"/>`+text(66,y(v)+4,number(v),'text-anchor="end"');
+    const height=30+points.length*34+56, bottom=height-50, x=v=>px(255+share(v)*570), base=x(Math.min(Math.max(0,lo),hi));
+    let body=ticks.map(t=>`<path class="builder-gridline" d="M${x(t)} 24V${bottom}"/>`+text(x(t),bottom+18,tickLabel(t),'text-anchor="middle"')).join('');
+    body+=points.map((p,i)=>{
+      const top=30+i*34, mid=top+11, name=p.label.length>32?p.label.slice(0,29)+'...':p.label;
+      const shape=fit?`<path class="builder-track" d="M255 ${mid}H825"/>`+spreadMarks(p,c,x,mid,true)+mark('circle',`cx="${x(p.y)}" cy="${mid}" r="6"`,p,i)
+        :mark('rect',`x="${Math.min(base,x(p.y))}" y="${top}" width="${Math.max(1,px(Math.abs(x(p.y)-base)))}" height="22" rx="3"`,p,i)+spreadMarks(p,c,x,mid,true);
+      return text(240,top+15,name,'text-anchor="end"')+shape+text(835,top+15,`${show(p.y)} (n=${p.count})`);
     }).join('');
-    if (histogram) {
-      const step=820/points.length;
-      body+=points.map((p,i)=>`<rect class="builder-mark" x="${80+i*step+2}" y="${y(p.y)}" width="${Math.max(1,step-4)}" height="${310-y(p.y)}" data-point="${i}" tabindex="0" role="button" aria-label="${esc(tooltip(p))}"><title>${esc(tooltip(p))}</title></rect>`).join('');
-    } else {
-      if (c.type==='line') body+=`<polyline class="builder-line" points="${points.map(p=>`${x(p.x)},${y(p.y)}`).join(' ')}"/>`;
-      body+=points.map((p,i)=>`<circle class="builder-mark" cx="${x(p.x)}" cy="${y(p.y)}" r="${c.type==='scatter'?5:6}" data-point="${i}" tabindex="0" role="button" aria-label="${esc(tooltip(p))}"><title>${esc(tooltip(p))}</title></circle>`).join('');
-    }
-    body+=Array.from({length:xmin===xmax?1:5},(_,i)=>{
-      const v=xmin+(xmax-xmin)*i/4;
-      return text(80+i*205,332,c.x==='date'?label(c.x,v):number(v),'text-anchor="middle"');
-    }).join('')+text(490,365,variable(c.x).label,'text-anchor="middle"')+text(80,20,metric);
+    return svg(height,body+text(540,height-8,metric,'text-anchor="middle"'));
   }
-  return `<svg class="builder-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="group" aria-label="${esc(title)}"><title>${esc(title)}</title>${body}</svg>`;
+  const histogram=c.type==='histogram', xs=points.map(p=>p.x);
+  const xmin=Math.min(...xs), xmax=histogram?points.at(-1).end:Math.max(...xs);
+  const x=v=>px(80+(v-xmin)/(xmax-xmin||1)*820), y=v=>px(310-share(v)*255);
+  let body=ticks.map(t=>`<path class="builder-gridline" d="M75 ${y(t)}H915"/>`+text(66,y(t)+4,tickLabel(t),'text-anchor="end"')).join('');
+  if (histogram) {
+    const step=820/points.length;
+    body+=points.map((p,i)=>mark('rect',`x="${px(80+i*step+2)}" y="${y(p.y)}" width="${px(Math.max(1,step-4))}" height="${px(y(0)-y(p.y))}"`,p,i)).join('');
+  } else {
+    if (c.type==='line') body+=`<polyline class="builder-line" points="${points.map(p=>`${x(p.x)},${y(p.y)}`).join(' ')}"/>`;
+    body+=points.map((p,i)=>(c.type==='line'?spreadMarks(p,c,y,x(p.x),false):'')+mark('circle',`cx="${x(p.x)}" cy="${y(p.y)}" r="${c.type==='scatter'?5:6}"`,p,i)).join('');
+  }
+  body+=Array.from({length:xmin===xmax?1:5},(_,i)=>{
+    const v=xmin+(xmax-xmin)*i/4;
+    return text(80+i*205,332,c.x==='date'?label(c.x,v):number(v),'text-anchor="middle"');
+  }).join('')+text(490,365,variable(c.x).label,'text-anchor="middle"')+text(80,20,metric);
+  return svg(380,body);
 }
 
 export function mountChartBuilder(root,archive,{esc,named}) {
@@ -138,39 +250,43 @@ export function mountChartBuilder(root,archive,{esc,named}) {
   const options=items=>items.map(([value,title])=>`<option value="${esc(value)}">${esc(title)}</option>`).join('');
   const select=(key,title,items)=>`<label>${title}<select name="${key}">${options(items)}</select></label>`;
   root.innerHTML=`<div class="section-title"><div><div class="eyebrow accent">Your tasting workbench</div><h2>Build your own chart</h2></div></div>
-    <article class="card chart-builder"><p class="sub">Choose your axes, explore relationships, or focus on a whisky and its repeat pours. Every point starts with a recorded tasting.</p>
-    <div class="builder-presets" aria-label="Whisky chart starting points">${Object.entries(presets).map(([key])=>`<button type="button" data-preset="${key}">${{relationship:'Score vs votes',bottles:'Compare whiskies',history:'Whisky over time',flavours:'Compare flavours'}[key]}</button>`).join('')}</div>
+    <article class="card chart-builder"><p class="sub">Choose your axes, compare each group's typical score with its spread, sort by value or consistency, or focus on a whisky and its repeat pours. Every point starts with a recorded tasting.</p>
+    <div class="builder-presets" aria-label="Whisky chart starting points">${Object.entries(presets).map(([key,p])=>`<button type="button" data-preset="${key}">${esc(p.label)}</button>`).join('')}</div>
     <form class="builder-controls" aria-label="Custom whisky chart controls">
     ${select('scope','Data selection',[['filtered','Use analytics filters above'],['all','All archive tastings (including unscored)']])}
     ${select('whisky','Whisky focus',[['','All whiskies'],...[...new Set(archive.map(r=>r.name))].sort().map(n=>[n,n])])}
     ${select('type','Chart type',[['scatter','Scatter plot'],['bar','Bar chart'],['line','Line chart'],['histogram','Histogram']])}
     ${select('x','X axis',chartVariables.map(v=>[v.key,v.label]))}
     ${select('y','Y axis',[...chartVariables.filter(v=>v.numeric).map(v=>[v.key,v.label]),['count','Tasting count']])}
-    ${select('aggregate','Summarise Y values',[['mean','Mean per tasting'],['median','Median'],['sum','Sum']])}
-    ${select('minimum','Minimum tastings per group',[[1,'1+'],[2,'2+'],[3,'3+'],[5,'5+'],[10,'10+']])}
-    ${select('order','Bar order',[['value','Highest Y first'],['axis','X axis order']])}
+    ${select('aggregate','Summarise Y per group',Object.entries(aggregates))}
+    ${select('variation','Show variation',Object.entries(variations))}
+    ${select('sort','Sort bars',Object.entries(sorts))}
     ${select('limit','Bars to display',[[10,'10'],[20,'20'],[50,'50'],[Number.MAX_SAFE_INTEGER,'All groups']])}
+    ${select('minimum','Minimum tastings per group',[[1,'1+'],[2,'2+'],[3,'3+'],[5,'5+'],[10,'10+']])}
+    ${select('axis','Value axis',[['zero','Start at zero'],['fit','Zoom to the data']])}
     ${select('bins','Histogram bins',[[5,'5'],[10,'10'],[20,'20'],[30,'30']])}
     <button type="reset" class="quiet">Reset chart</button></form>
-    <p class="builder-summary" role="status"></p><div class="builder-plot"></div>
-    <p class="fine">Select or keyboard-activate a mark to inspect its tastings. Scores are not attendance-weighted. Missing numeric values are excluded, not treated as zero. Flavour and descriptor groups overlap; their counts must not be added together. Date lines connect recorded meetings, not estimates between them.</p>
-    <details class="builder-data"><summary>Chart values and tasting details</summary><div class="builder-values"></div><div class="builder-tastings" aria-live="polite"></div></details></article>`;
+    <div class="builder-meta"><p class="builder-summary" role="status"></p><a class="quiet" data-chart-download download="whisky-chart.csv" href="#">Download chart values (CSV)</a></div>
+    <p class="builder-legend" hidden></p><div class="builder-plot"></div>
+    <p class="fine">Select or keyboard-activate a mark to inspect its tastings. Variation marks show the spread between tastings in each group: sample standard deviation (n − 1) and 25th/75th percentiles interpolated like Excel PERCENTILE.INC. The archive keeps one club average per tasting, not individual ballots, so this is not the spread of members' scores for a single pour. Groups with one tasting have no spread and sort last by variability. Scores are not attendance-weighted. Missing numeric values are excluded, not treated as zero. Flavour and descriptor groups overlap; their counts must not be added together. Date lines connect recorded meetings, not estimates between them.</p>
+    <details class="builder-data"><summary>Chart values, spread statistics and tasting details</summary><div class="builder-values"></div><div class="builder-tastings" aria-live="polite"></div></details></article>`;
   const form=root.querySelector('form'), plot=root.querySelector('.builder-plot'), details=root.querySelector('details');
+  const legend=root.querySelector('.builder-legend'), download=root.querySelector('[data-chart-download]');
   const set=(key,value)=>{c[key]=value;form.elements.namedItem(key).value=String(value);};
   function controls() {
-    const numeric=variable(c.x).numeric;
-    if (['scatter','histogram','line'].includes(c.type)&&!numeric) set('x',c.type==='line'?'date':'votes');
+    if (['scatter','histogram','line'].includes(c.type)&&!variable(c.x).numeric) set('x',c.type==='line'?'date':'votes');
     if (c.type==='histogram') set('y','count');
     else if (c.type==='scatter'&&c.y==='count') set('y','avg');
+    if (c.y==='count'&&spreadSorts.includes(c.sort)) set('sort','value-desc');
     for (const option of form.elements.namedItem('x').options)
       option.disabled=c.type!=='bar'&&!variable(option.value).numeric;
-    form.elements.namedItem('y').disabled=c.type==='histogram';
     form.elements.namedItem('y').querySelector('[value="count"]').disabled=c.type==='scatter';
-    const grouped=c.type==='bar'||c.type==='line';
-    for (const key of ['aggregate','minimum','order','limit','bins']) {
-      const enabled=key==='bins'?c.type==='histogram':key==='order'||key==='limit'?c.type==='bar':grouped&&(key!=='aggregate'||c.y!=='count');
-      form.elements.namedItem(key).disabled=!enabled;
-    }
+    for (const option of form.elements.namedItem('sort').options)
+      option.disabled=c.y==='count'&&spreadSorts.includes(option.value);
+    const grouped=c.type==='bar'||c.type==='line', stats=grouped&&c.y!=='count';
+    const enabled={y:c.type!=='histogram',aggregate:stats,variation:stats&&locations.includes(c.aggregate),sort:c.type==='bar',
+      limit:c.type==='bar',minimum:grouped,axis:c.type!=='histogram',bins:c.type==='histogram'};
+    for (const [key,on] of Object.entries(enabled)) form.elements.namedItem(key).disabled=!on;
   }
   function showTastings() {
     const page=detailRecords.slice(detailPage*20,(detailPage+1)*20);
@@ -183,10 +299,23 @@ export function mountChartBuilder(root,archive,{esc,named}) {
   function draw() {
     controls();
     result=buildChart(c.scope==='all'?archive:filtered,c);
-    const {points,total,skipped,hidden}=result;
-    root.querySelector('.builder-summary').textContent=`${total} selected tastings · ${points.length} ${c.type==='scatter'?'points':c.type==='histogram'?'bins':'groups'} shown · ${skipped} excluded for missing axis values${['bar','line'].includes(c.type)&&c.y!=='count'?` · ${c.aggregate} ${variable(c.y).label.toLowerCase()} per group`:''}${hidden?` · ${hidden} groups outside the bar limit`:''}${c.minimum>1&&['bar','line'].includes(c.type)?` · groups require ${c.minimum}+ tastings`:''}${c.whisky?` · ${c.whisky}`:''}`;
+    const {points,total,skipped,hidden,insufficient}=result, grouped=['bar','line'].includes(c.type);
+    const summary=[`${total} selected tastings`,`${points.length} ${c.type==='scatter'?'points':c.type==='histogram'?'bins':'groups'} shown`,`${skipped} excluded for missing axis values`];
+    if (grouped&&c.y!=='count') summary.push(`${metricLabel(c).toLowerCase()} per group`);
+    if (c.type==='bar') summary.push(`sort: ${sorts[c.sort]}`);
+    if (insufficient) summary.push(`${insufficient} single-tasting group${insufficient===1?' has':'s have'} no standard deviation`);
+    if (hidden) summary.push(`${hidden} groups outside the bar limit`);
+    if (c.minimum>1&&grouped) summary.push(`groups require ${c.minimum}+ tastings`);
+    if (c.whisky) summary.push(c.whisky);
+    root.querySelector('.builder-summary').textContent=summary.join(' · ');
+    const spread=spreadOn(c)&&points.some(p=>p.count>1), dots=c.type==='bar'&&c.axis==='fit';
+    const notes=[spread&&legends[c.variation],spread&&points.some(p=>p.count<2)&&'Groups with one tasting have no variation marks.',
+      dots&&'Zoomed axis: dots mark each group value instead of bars, so small differences are visible without exaggerated bar lengths.'].filter(Boolean);
+    legend.textContent=notes.join(' ');legend.hidden=!notes.length;
     plot.innerHTML=points.length?chartSVG(result,c,esc):'<p class="empty">No chart data matches these settings. Clear the whisky focus, use all archive tastings, lower the group minimum, or broaden the analytics filters.</p>';
-    root.querySelector('.builder-values').innerHTML=points.length?`<div class="table-wrap"><table><thead><tr><th>${c.type==='scatter'?'Whisky':esc(variable(c.x).label)}</th>${c.type==='scatter'?`<th>${esc(variable(c.x).label)}</th>`:''}<th>${c.type==='histogram'||c.y==='count'?'Tasting count':esc(variable(c.y).label)}</th><th>Sample / inspect</th></tr></thead><tbody>${points.map((p,i)=>`<tr><td>${esc(p.label)}</td>${c.type==='scatter'?`<td>${esc(label(c.x,p.x))}</td>`:''}<td>${number(p.y)}</td><td><button type="button" class="quiet" data-point="${i}">n=${p.count}</button></td></tr>`).join('')}</tbody></table></div>`:'';
+    const table=chartTable(result,c), {show}=formats(c);
+    root.querySelector('.builder-values').innerHTML=points.length?`<div class="table-wrap"><table><thead><tr>${table.head.map(h=>`<th>${esc(h)}</th>`).join('')}<th>Inspect</th></tr></thead><tbody>${table.rows.map((row,i)=>`<tr>${row.map(v=>`<td>${esc(show(v))}</td>`).join('')}<td><button type="button" class="quiet" data-point="${i}">n=${points[i].count}</button></td></tr>`).join('')}</tbody></table></div>`:'';
+    download.hidden=!points.length;
     root.querySelector('.builder-tastings').innerHTML='';
   }
   for (const [key,value] of Object.entries(c)) set(key,value);
@@ -198,8 +327,17 @@ export function mountChartBuilder(root,archive,{esc,named}) {
   };
   form.onreset=e=>{e.preventDefault();for (const [key,value] of Object.entries(defaults)) set(key,value);draw();};
   root.onclick=e=>{
+    const link=e.target.closest('a[data-chart-download]');
+    if (link) {
+      const table=chartTable(result,c), url=URL.createObjectURL(new Blob([toCSV([table.head,...table.rows])],{type:'text/csv;charset=utf-8'}));
+      link.download=`whisky-chart-${c.type}-${c.x}-${c.y}.csv`;link.href=url;setTimeout(()=>URL.revokeObjectURL(url),30000);return;
+    }
     const preset=e.target.closest('[data-preset]');
-    if (preset) {for (const [key,value] of Object.entries(presets[preset.dataset.preset])) set(key,value);draw();return;}
+    if (preset) {
+      for (const [key,value] of Object.entries(defaults)) if (key!=='scope'&&key!=='whisky') set(key,value);
+      for (const [key,value] of Object.entries(presets[preset.dataset.preset])) if (key!=='label') set(key,value);
+      draw();return;
+    }
     const point=e.target.closest('[data-point]');
     if (point) inspect(Number(point.dataset.point));
     const turn=e.target.closest('[data-detail-page]');
