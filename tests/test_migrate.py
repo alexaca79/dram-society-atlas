@@ -64,6 +64,34 @@ class MigrationTests(unittest.TestCase):
         self.assertTrue(report["approved"])
         self.assertEqual(report["counts"]["acceptedBallots"], 4)
 
+    def test_explicit_exact_duplicate_exclusion_retains_the_ballot_and_both_source_rows(self):
+        legacy, responses, decisions = inputs([
+            ["7/25/2026 21:00:00", "Alex", "1", "0"],
+            ["7/25/2026 21:01:00", "Alex", "1", "0"],
+        ])
+        decisions["responses"] = {"3": {"action": "exclude", "reason": "Exact repeat of response 2"}}
+        archive, report = reconcile(legacy, responses, decisions)
+        self.assertTrue(report["approved"])
+        self.assertEqual(report["counts"]["sourceResponses"], 2)
+        self.assertEqual(report["counts"]["acceptedBallots"], 3)
+        self.assertEqual([row["disposition"] for row in report["responses"]], ["linked", "excluded"])
+        self.assertEqual([rating["score"] for rating in archive["meetings"][-1]["samples"][0]["ratings"]], [90, 0])
+
+    def test_explicit_decision_reasons_survive_json_and_csv_reports(self):
+        for action in ("use-form", "keep-legacy", "exclude"):
+            with self.subTest(action=action):
+                legacy, responses, decisions = inputs([["7/25/2026 21:00:00", "Alex", "1", "78"]])
+                reason = "=Reviewed against the source"
+                decisions["responses"] = {"2": {"action": action, "reason": reason}}
+                _, report = reconcile(legacy, responses, decisions)
+                self.assertTrue(report["approved"])
+                self.assertEqual(report["responses"][0]["reason"], reason)
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "review.json"
+                    write_report(path, report)
+                    with path.with_suffix(".csv").open(encoding="utf-8-sig", newline="") as handle:
+                        self.assertEqual(next(csv.DictReader(handle))["reason"], "'" + reason)
+
     def test_dnr_is_recorded_but_not_a_ballot(self):
         _, report = reconcile(*inputs([["7/25/2026 21:00:00", "Alex", "1", "DNR"]]))
         self.assertTrue(report["approved"])

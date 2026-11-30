@@ -239,8 +239,11 @@ def reconcile(legacy_text, response_text, decisions):
     for entry in raw_entries:
         result = {field: entry[field] for field in ("row", "timestamp", "date", "sample", "rawName", "member", "score")}
         report["responses"].append(result)
-        if entry["decision"].get("action") == "exclude":
-            result.update(disposition="excluded", reason=entry["decision"]["reason"])
+        action = entry["decision"].get("action")
+        if action:
+            result["reason"] = entry["decision"]["reason"]
+        if action == "exclude":
+            result["disposition"] = "excluded"
             continue
         if entry["score"] is None:
             result["disposition"] = "not-rated"
@@ -315,7 +318,7 @@ def write_report(path, report):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dumps(report), encoding="utf-8")
     with path.with_suffix(".csv").open("w", encoding="utf-8-sig", newline="") as handle:
-        fields = ("row", "timestamp", "date", "sample", "rawName", "member", "score", "disposition", "legacyScore", "candidates")
+        fields = ("row", "timestamp", "date", "sample", "rawName", "member", "score", "disposition", "reason", "legacyScore", "candidates")
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for row in report["responses"]:

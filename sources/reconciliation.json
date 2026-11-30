@@ -7,7 +7,12 @@
   "aliases": {"alex": "Alex C."},
   "rolloverDates": ["2024-06-22", "2024-07-27", "2024-10-26", "2025-07-26"],
   "sampleRows": {},
-  "responses": {},
+  "responses": {
+    "1238": {
+      "action": "exclude",
+      "reason": "Exact repeat of response 1235: Nick, resolved as Nicholas, on 2026-03-28 sample 2, score 74. Retain response 1235 and the existing legacy ballot; keep this repeated source row in the audit report."
+    }
+  },
   "newSamples": [
     {"date":"2026-09-25","number":1,"name":"Springbank 100 Proof 5 Year","distillery":"Springbank","ageYears":5},
     {"date":"2026-09-25","number":2,"name":"Longrow 100 Proof","distillery":"Springbank"},

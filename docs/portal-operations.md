@@ -138,6 +138,9 @@ Review the following decision fields:
   silently using the last submission. Confirm new guests by their row-specific
   `member` value.
 
+Both JSON and CSV review reports retain explicit decision reasons, including
+excluded source rows and decisions to keep an existing legacy score.
+
 Every legacy ballot remains in the union unless an explicitly reviewed form
 correction replaces that member/sample value. Existing sheet-only historical
 aggregates retain their original average; matched/rebuilt samples average the
