@@ -129,7 +129,7 @@ def reconcile(legacy_text, response_text, decisions):
     response_decisions = decisions.get("responses", {})
     for row_number, row in enumerate(responses, 2):
         decision = response_decisions.get(str(row_number), {})
-        if decision.get("action") not in (None, "exclude", "use-form", "keep-legacy"):
+        if decision.get("action") not in (None, "exclude", "review", "use-form", "keep-legacy"):
             raise ValueError(f"Invalid response decision at row {row_number}")
         if decision.get("action") and not decision.get("reason", "").strip():
             raise ValueError(f"Decision requires a reason at row {row_number}")
@@ -152,7 +152,7 @@ def reconcile(legacy_text, response_text, decisions):
             "rawName": raw_name, "member": member, "score": value, "decision": decision,
         }
         raw_entries.append(entry)
-        if decision.get("action") != "exclude" and value is not None:
+        if decision.get("action") not in ("exclude", "review") and value is not None:
             groups[(day, number)].append(entry)
 
     new_samples = {}
@@ -202,6 +202,7 @@ def reconcile(legacy_text, response_text, decisions):
             del matched[group]
 
     # Score agreement supports spelling evidence; it must not merge unrelated names.
+    matching_entries = [entry for entries in groups.values() for entry in entries]
     suggestions = {}
     for raw in sorted({entry["rawName"] for entry in raw_entries if not entry["member"]}):
         candidates = []
@@ -212,7 +213,7 @@ def reconcile(legacy_text, response_text, decisions):
                 continue
             agree = conflict = 0
             uid = members[member]["id"]
-            for entry in raw_entries:
+            for entry in matching_entries:
                 sample = matched.get((entry["date"], entry["sample"]))
                 if entry["rawName"] == raw and sample:
                     prior = baseline.get((sample["id"], uid))
@@ -244,6 +245,10 @@ def reconcile(legacy_text, response_text, decisions):
             result["reason"] = entry["decision"]["reason"]
         if action == "exclude":
             result["disposition"] = "excluded"
+            continue
+        if action == "review":
+            result["disposition"] = "unresolved-review"
+            report["issues"].append({"row": entry["row"], "type": "review", "reason": result["reason"]})
             continue
         if entry["score"] is None:
             result["disposition"] = "not-rated"

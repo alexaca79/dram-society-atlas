@@ -80,6 +80,70 @@ class MigrationTests(unittest.TestCase):
         self.assertTrue(report["approved"])
         self.assertEqual(report["counts"]["acceptedBallots"], 4)
 
+    def test_review_keeps_identity_without_accepting_existing_or_missing_ballots(self):
+        for raw_name, member in (("Al", "Alex C."), ("Guest", "Guest")):
+            with self.subTest(member=member):
+                legacy, unrated, decisions = inputs([["7/25/2026 21:00:00", raw_name, "1", "DNR"]])
+                original, _ = reconcile(legacy, unrated, decisions)
+                _, responses, _ = inputs([["7/25/2026 21:00:00", raw_name, "1", "78"]])
+                reason = "=Identity resolved; pour assignment still requires review"
+                decisions["responses"] = {"2": {"member": member, "action": "review", "reason": reason}}
+                archive, report = reconcile(legacy, responses, decisions)
+                self.assertFalse(report["approved"])
+                self.assertEqual(report["issues"], [{"row": 2, "type": "review", "reason": reason}])
+                self.assertEqual(archive["meetings"], original["meetings"])
+                self.assertEqual(report["counts"]["acceptedBallots"], 3)
+                response = report["responses"][0]
+                self.assertEqual(response["member"], member)
+                self.assertEqual(response["score"], 78)
+                self.assertEqual(response["disposition"], "unresolved-review")
+                self.assertNotIn("sampleId", response)
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "review.json"
+                    write_report(path, report)
+                    with path.with_suffix(".csv").open(encoding="utf-8-sig", newline="") as handle:
+                        self.assertEqual(next(csv.DictReader(handle))["reason"], "'" + reason)
+                decisions["responses"]["2"].update(
+                    action="keep-legacy" if member == "Alex C." else "use-form",
+                    reason="Pour assignment reviewed",
+                )
+                _, approved = reconcile(legacy, responses, decisions)
+                self.assertTrue(approved["approved"])
+                self.assertEqual(approved["counts"]["acceptedBallots"], 3 if member == "Alex C." else 4)
+
+    def test_review_rows_do_not_infer_pour_numbers(self):
+        legacy = csv_text([
+            ["WHISKY", "DATE", "AVG", "STD DEV", "Alex C.", "Other", "Third"],
+            ["Old 12", "7/25/2026", "56.7", "", "0", "90", "80"],
+        ])
+        _, responses, decisions = inputs([
+            ["7/25/2026 21:00:00", "Alex", "99", "0"],
+            ["7/25/2026 21:01:00", "Other", "99", "90"],
+            ["7/25/2026 21:02:00", "Third", "99", "80"],
+        ])
+        decisions["sampleRows"] = {}
+        decisions["responses"] = {str(row): {"action": "review", "reason": "Unverified sample number"} for row in (2, 3, 4)}
+        archive, report = reconcile(legacy, responses, decisions)
+        self.assertEqual(report["sampleMatches"], [])
+        self.assertEqual(report["unresolved"], 3)
+        self.assertEqual(archive["meetings"][0]["samples"][0]["number"], 1)
+        self.assertEqual(report["responses"][0]["score"], 0)
+
+    def test_held_and_excluded_rows_do_not_supply_alias_evidence(self):
+        for action in ("review", "exclude"):
+            with self.subTest(action=action):
+                legacy, responses, decisions = inputs([
+                    ["7/25/2026 21:00:00", "Alex Cc", "1", "0"],
+                    ["7/25/2026 21:01:00", "Alex Cc", "1", "0"],
+                    ["7/25/2026 21:02:00", "Alex Cc", "1", "0"],
+                ])
+                decisions["responses"] = {str(row): {"action": action, "reason": "Not reliable identity evidence"} for row in (2, 3)}
+                _, report = reconcile(legacy, responses, decisions)
+                self.assertEqual(report["clearAliases"], [])
+                self.assertEqual(report["responses"][2]["disposition"], "unresolved")
+                self.assertIsNone(report["responses"][2]["member"])
+                self.assertFalse(report["approved"])
+
     def test_explicit_exact_duplicate_exclusion_retains_the_ballot_and_both_source_rows(self):
         legacy, responses, decisions = inputs([
             ["7/25/2026 21:00:00", "Alex", "1", "0"],

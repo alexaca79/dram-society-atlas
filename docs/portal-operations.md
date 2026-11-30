@@ -109,7 +109,7 @@ the deployment artifact, not hardcoded to an unprovisioned account.
 
 Keep original exports outside the repository. Raw CSVs are git-ignored.
 [reconciliation.json](../sources/reconciliation.json) pins their SHA-256 hashes
-and records confirmed meeting/bottle mappings, the Alex alias and rollover dates.
+and records reviewed meeting/bottle mappings, member aliases and rollover dates.
 When source files change, rerun the audit and review decisions before changing
 those hashes.
 
@@ -133,10 +133,14 @@ Review the following decision fields:
   number including its header**, not an assumed within-meeting row position.
 - `responses`: form record number -> decision. Optional `member`, `date` and
   `sample` resolve a particular row without globally merging an ambiguous name.
-- A response `action` is `use-form`, `keep-legacy` or `exclude`, with a required
+- A response `action` is `use-form`, `keep-legacy`, `exclude` or `review`, with a required
   explanatory `reason`. Exclude superseded duplicates explicitly rather than
   silently using the last submission. Confirm new guests by their row-specific
   `member` value.
+- `review` records an identity correction without accepting the score or bottle
+  assignment. The row remains a blocking review issue, even when the legacy
+  ballot is missing. Held, excluded and non-rated rows do not supply score
+  evidence for automatic member or sample matching.
 
 Both JSON and CSV review reports retain explicit decision reasons, including
 excluded source rows and decisions to keep an existing legacy score.

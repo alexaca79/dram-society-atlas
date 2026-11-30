@@ -37,6 +37,11 @@
       "action": "keep-legacy",
       "reason": "The numeric suffix in Andrew 49 repeats the rating and completes Andrew's matching 49/68/86 flight. Preserve his existing 49-point ballot without adding a global numeric-name alias."
     },
+    "66": {
+      "member": "Devon",
+      "action": "keep-legacy",
+      "reason": "Devin completes Devon's matching 92/78/82 flight. The later two submissions explicitly name Devon, with no competing Devon entry for sample 1. Preserve the published score."
+    },
     "100": {
       "action": "keep-legacy",
       "reason": "Phil m and Phil complete the 81/76/83 flight matching Phil's published ballots, with no competing same-sample Phil submissions. Preserve the existing score."
@@ -44,6 +49,71 @@
     "112": {
       "action": "keep-legacy",
       "reason": "Phil m and Phil complete the 81/76/83 flight matching Phil's published ballots, with no competing same-sample Phil submissions. Preserve the existing score."
+    },
+    "320": {
+      "member": "Mike Pang",
+      "action": "keep-legacy",
+      "reason": "The first pour explicitly names Mike pang; Mike p completes the same 75/78/81 flight recorded for Mike Pang. This middle pour agrees at 78; preserve it without deciding the other pours' reversed assignments."
+    },
+    "332": {
+      "member": "Mike Pang",
+      "action": "review",
+      "reason": "Mike p completes Mike Pang's 75/78/81 flight, but the first and third bottle-score assignments are reversed between sources. Resolve the name only; keep the score and pour assignment pending."
+    },
+    "416": {
+      "member": "Tarun",
+      "action": "keep-legacy",
+      "reason": "Turon is the middle submission between Tarun and Torun in the same flight and matches Tarun's existing 82. Preserve this exact ballot; the third pour's zero remains disputed."
+    },
+    "421": {
+      "member": "Breno",
+      "action": "keep-legacy",
+      "reason": "Breno, Brano and Reno supply the same 85/90/87 flight recorded for Breno. The middle pour agrees at 90; preserve it while leaving the reversed outer pours unresolved."
+    },
+    "435": {
+      "member": "Breno",
+      "action": "review",
+      "reason": "Reno completes the Breno/Brano 85/90/87 flight. The first and third bottle-score assignments are reversed between sources. Resolve the label within this meeting only; do not choose either score source."
+    },
+    "450": {
+      "member": "Tarun",
+      "action": "review",
+      "reason": "Torun follows Tarun and Turon in the same flight. Retain the original zero as a real submitted score, not DNR, but do not overwrite the existing 80 without resolving the bottle-score discrepancy."
+    },
+    "454": {
+      "member": "Vinay",
+      "action": "review",
+      "reason": "Vinau and Vinai complete the named Vinay response's 40/10/92 flight, matching his three recorded values in a different bottle order. Resolve identity only; the rotated assignments remain disputed."
+    },
+    "461": {
+      "member": "Breno",
+      "action": "review",
+      "reason": "Brenno/Brenna share Breno's complete 65/80/80 flight and spelling stem. The sources attach the 65 to different bottles. Resolve the name only; keep the bottle-score assignment pending."
+    },
+    "462": {
+      "member": "Breno",
+      "action": "keep-legacy",
+      "reason": "Brenno/Brenna share Breno's complete 65/80/80 flight and spelling stem. This middle pour agrees at 80; preserve it without settling the other two bottle assignments."
+    },
+    "506": {
+      "member": "Breno",
+      "action": "review",
+      "reason": "Brenna completes the two Brenno entries in Breno's 65/80/80 flight. The sources attach the 65 to different bottles. Resolve the name only; keep the bottle-score assignment pending."
+    },
+    "510": {
+      "member": "Vinay",
+      "action": "review",
+      "reason": "Vinau and Vinai complete the named Vinay response's 40/10/92 flight, matching his three recorded values in a different bottle order. Resolve identity only; the rotated assignments remain disputed."
+    },
+    "539": {
+      "member": "Howard",
+      "action": "review",
+      "reason": "The longer submitted label explicitly names Howard and complements the first pour submitted as Howard. The two recorded values appear in a different bottle order. Hold this response rather than adding a ballot to a potentially wrong bottle."
+    },
+    "572": {
+      "member": "Howard",
+      "action": "review",
+      "reason": "The repeated descriptor follows the fuller label naming Howard in this flight. The 94 has no unambiguous legacy bottle match after the earlier two assignments disagree. Resolve identity only and retain the original response for review."
     },
     "614": {
       "action": "keep-legacy",
@@ -124,6 +194,56 @@
     "1238": {
       "action": "exclude",
       "reason": "Exact repeat of response 1235: Nick, resolved as Nicholas, on 2026-03-28 sample 2, score 74. Retain response 1235 and the existing legacy ballot; keep this repeated source row in the audit report."
+    },
+    "1379": {
+      "member": "Satoshi (Brian)",
+      "action": "use-form",
+      "reason": "Sotoshi is the single first-pour spelling variant complementing Satoshi's second and third submissions. No competing Satoshi entry exists for sample 1. Retain the submitted 92."
+    },
+    "1385": {
+      "member": "Mike C",
+      "action": "use-form",
+      "reason": "Meeting-scoped only: Mike is the sole Mike-labelled participant in the first two pours, followed by the fuller Mike C label in the third. The otherwise consistent flight roster supports this 78/75/70 sequence. Do not infer a link to another existing Mike."
+    },
+    "1389": {
+      "member": "Andrea",
+      "action": "use-form",
+      "reason": "Retain the distinct submitted Andrea name across all three pours. Andrew and Andrew L separately submitted ballots throughout this same flight; do not turn Andrea into a speculative alias for either."
+    },
+    "1393": {
+      "member": "Darryl",
+      "action": "use-form",
+      "reason": "Retain the consistently submitted Darryl name and its complete 75/85/80 flight as a new roster entry. No matching existing canonical name is present; do not invent an alias."
+    },
+    "1399": {
+      "member": "Mike C",
+      "action": "use-form",
+      "reason": "Meeting-scoped only: Mike is the sole Mike-labelled participant in the first two pours, followed by the fuller Mike C label in the third. The otherwise consistent flight roster supports this 78/75/70 sequence. Do not infer a link to another existing Mike."
+    },
+    "1406": {
+      "member": "Darryl",
+      "action": "use-form",
+      "reason": "Retain the consistently submitted Darryl name and its complete 75/85/80 flight as a new roster entry. No matching existing canonical name is present; do not invent an alias."
+    },
+    "1410": {
+      "member": "Andrea",
+      "action": "use-form",
+      "reason": "Retain the distinct submitted Andrea name across all three pours. Andrew and Andrew L separately submitted ballots throughout this same flight; do not turn Andrea into a speculative alias for either."
+    },
+    "1413": {
+      "member": "Andrea",
+      "action": "use-form",
+      "reason": "Retain the distinct submitted Andrea name across all three pours. Andrew and Andrew L separately submitted ballots throughout this same flight; do not turn Andrea into a speculative alias for either."
+    },
+    "1418": {
+      "member": "Darryl",
+      "action": "use-form",
+      "reason": "Retain the consistently submitted Darryl name and its complete 75/85/80 flight as a new roster entry. No matching existing canonical name is present; do not invent an alias."
+    },
+    "1425": {
+      "member": "Mike C",
+      "action": "use-form",
+      "reason": "Retain the explicitly submitted Mike C label and 70-point third pour. This completes the meeting-scoped Mike sequence without creating a global alias for the ambiguous name Mike."
     }
   },
   "newSamples": [
