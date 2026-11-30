@@ -42,6 +42,11 @@
       "action": "keep-legacy",
       "reason": "Devin completes Devon's matching 92/78/82 flight. The later two submissions explicitly name Devon, with no competing Devon entry for sample 1. Preserve the published score."
     },
+    "98": {
+      "member": "Hussey",
+      "action": "keep-legacy",
+      "reason": "Meeting-scoped match: the first three Mike h submissions match Hussey's complete 70/69/76 flight, with a compatible surname initial and no competing Hussey entries. Preserve the existing ballot; the later 78 and other dates remain unresolved."
+    },
     "100": {
       "action": "keep-legacy",
       "reason": "Phil m and Phil complete the 81/76/83 flight matching Phil's published ballots, with no competing same-sample Phil submissions. Preserve the existing score."
@@ -49,6 +54,16 @@
     "112": {
       "action": "keep-legacy",
       "reason": "Phil m and Phil complete the 81/76/83 flight matching Phil's published ballots, with no competing same-sample Phil submissions. Preserve the existing score."
+    },
+    "114": {
+      "member": "Hussey",
+      "action": "keep-legacy",
+      "reason": "Meeting-scoped match: the first three Mike h submissions match Hussey's complete 70/69/76 flight, with a compatible surname initial and no competing Hussey entries. Preserve the existing ballot; the later 78 and other dates remain unresolved."
+    },
+    "126": {
+      "member": "Hussey",
+      "action": "keep-legacy",
+      "reason": "Meeting-scoped match: this 76 completes Hussey's matching 70/69/76 flight. Preserve the published ballot without deciding whether the later Mike h 78 is a correction or another person."
     },
     "320": {
       "member": "Mike Pang",
@@ -60,6 +75,16 @@
       "action": "review",
       "reason": "Mike p completes Mike Pang's 75/78/81 flight, but the first and third bottle-score assignments are reversed between sources. Resolve the name only; keep the score and pour assignment pending."
     },
+    "403": {
+      "member": "Andy",
+      "action": "review",
+      "reason": "The first-pour 78 would be added to Lindores, but Andy already has 78 recorded for Sakaimonato and has no other Form responses to establish his pour order. Hold the possible additional or misassigned ballot; preserve the published record."
+    },
+    "406": {
+      "member": "Tarun",
+      "action": "review",
+      "reason": "This provisional first-pour 80 repeats Tarun's 80 on the other outer bottle, while his third-pour zero conflicts with that existing score. Hold both uncertain outer assignments instead of automatically adding a second 80."
+    },
     "416": {
       "member": "Tarun",
       "action": "keep-legacy",
@@ -69,6 +94,11 @@
       "member": "Breno",
       "action": "keep-legacy",
       "reason": "Breno, Brano and Reno supply the same 85/90/87 flight recorded for Breno. The middle pour agrees at 90; preserve it while leaving the reversed outer pours unresolved."
+    },
+    "422": {
+      "member": "Steven R",
+      "action": "keep-legacy",
+      "reason": "Xsteven completes the two explicitly named Steven submissions in Steven R's matching 78/83/65 flight. Steve separately submitted his own 85/81/86 flight. Preserve the exact 83 without merging the two members."
     },
     "435": {
       "member": "Breno",
@@ -105,15 +135,50 @@
       "action": "review",
       "reason": "Vinau and Vinai complete the named Vinay response's 40/10/92 flight, matching his three recorded values in a different bottle order. Resolve identity only; the rotated assignments remain disputed."
     },
+    "535": {
+      "member": "Davin De KERGOMMEAUX",
+      "action": "review",
+      "reason": "This Davon 80 and response 548's 76 match Davin's two recorded values in a different bottle order; Devon has no recorded ballot in this meeting. Resolve only these two corroborated labels and hold their assignments. The earlier unmatched 70 remains an unresolved identity."
+    },
+    "536": {
+      "member": "Nicholas",
+      "action": "review",
+      "reason": "The other Nicholas responses in this flight have conflicting bottle assignments, and this 74 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+    },
+    "538": {
+      "member": "Josh",
+      "action": "review",
+      "reason": "The other Josh responses in this flight have conflicting bottle assignments, and this 84 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+    },
     "539": {
       "member": "Howard",
       "action": "review",
       "reason": "The longer submitted label explicitly names Howard and complements the first pour submitted as Howard. The two recorded values appear in a different bottle order. Hold this response rather than adding a ballot to a potentially wrong bottle."
     },
+    "548": {
+      "member": "Davin De KERGOMMEAUX",
+      "action": "review",
+      "reason": "This Davon 76 and response 535's 80 match Davin's two recorded values in a different bottle order; Devon has no recorded ballot in this meeting. Resolve only these two corroborated labels and hold their assignments. The earlier unmatched 70 remains an unresolved identity."
+    },
+    "553": {
+      "member": "Alex P",
+      "action": "review",
+      "reason": "The other Alex P responses in this flight have conflicting bottle assignments, and this 76 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+    },
     "572": {
       "member": "Howard",
       "action": "review",
       "reason": "The repeated descriptor follows the fuller label naming Howard in this flight. The 94 has no unambiguous legacy bottle match after the earlier two assignments disagree. Resolve identity only and retain the original response for review."
+    },
+    "582": {
+      "member": "Trevor",
+      "action": "review",
+      "reason": "Trevor's 70/75/80 Form flight matches his published Honey Barrel/Rock Hill/Rittenhouse values, but global sample 1 maps to Double Oaked. The additional 70 could be a genuine equal score or an outer-bottle misassignment; retain it for review rather than assuming both votes."
+    },
+    "584": {
+      "member": "Alex L",
+      "action": "review",
+      "reason": "Alex L's 80/88/75 Form flight matches his published Honey Barrel/Rock Hill/Rittenhouse values, but global sample 1 maps to Double Oaked. The additional 80 could be a genuine equal score or an outer-bottle misassignment; retain it for review rather than assuming both votes."
     },
     "614": {
       "action": "keep-legacy",
@@ -194,6 +259,26 @@
     "1238": {
       "action": "exclude",
       "reason": "Exact repeat of response 1235: Nick, resolved as Nicholas, on 2026-03-28 sample 2, score 74. Retain response 1235 and the existing legacy ballot; keep this repeated source row in the audit report."
+    },
+    "1347": {
+      "member": "Mike Happy",
+      "action": "review",
+      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
+    },
+    "1348": {
+      "member": "Mike Happy",
+      "action": "review",
+      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
+    },
+    "1363": {
+      "member": "Mike Happy",
+      "action": "review",
+      "reason": "This provisional Mike Happy 83 matches the same sample's published Alex C. 83, and their complete 79/10/83/87 flights coincide. Hold the addition with the other three responses until attribution is resolved; keep the existing published ballot."
+    },
+    "1377": {
+      "member": "Mike Happy",
+      "action": "review",
+      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
     },
     "1379": {
       "member": "Satoshi (Brian)",
