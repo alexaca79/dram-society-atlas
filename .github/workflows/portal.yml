@@ -52,3 +52,19 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           npx wrangler d1 migrations apply dram-ledger --remote
           npm run deploy
+      - name: Give the Worker the automation tokens Terraform created
+        if: vars.PORTAL_ENABLED == 'true'
+        working-directory: portal
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          IMPORT_TOKEN: ${{ secrets.PORTAL_IMPORT_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          # A token that is not set yet leaves the Worker's current secret alone.
+          jq -n '{PIPELINE_TOKEN: env.PIPELINE_TOKEN, IMPORT_TOKEN: env.IMPORT_TOKEN} | with_entries(select(.value != null and .value != ""))' > "$RUNNER_TEMP/worker-secrets.json"
+          if [ "$(jq length "$RUNNER_TEMP/worker-secrets.json")" != 0 ]; then
+            npx wrangler secret bulk "$RUNNER_TEMP/worker-secrets.json"
+          fi
+          rm -f "$RUNNER_TEMP/worker-secrets.json"

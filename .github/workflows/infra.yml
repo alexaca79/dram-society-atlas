@@ -1,0 +1,82 @@
+name: Plan and apply the infrastructure
+on:
+  pull_request:
+    paths: ["infra/terraform/**", ".github/workflows/infra.yml"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Plan only, or apply the reviewed plan
+        type: choice
+        options: [plan, apply]
+        default: plan
+permissions:
+  contents: read
+concurrency:
+  group: dram-infra
+  cancel-in-progress: false
+env:
+  TF_CLOUD_ORGANIZATION: ${{ vars.TF_CLOUD_ORGANIZATION }}
+  TF_WORKSPACE: ${{ vars.TF_WORKSPACE }}
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+defaults:
+  run:
+    working-directory: infra/terraform
+jobs:
+  check:
+    name: Format, validate and plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Fork pull requests never receive the HCP token, so they are not planned.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+      - name: Check formatting
+        run: terraform fmt -check -recursive -diff
+      - name: Validate against the pinned providers
+        run: |
+          terraform init -backend=false
+          terraform validate
+          rm -rf .terraform
+      - name: Plan in the free HCP Terraform workspace
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          test -n "$TF_CLOUD_ORGANIZATION"
+          test -n "$TF_WORKSPACE"
+          terraform init
+          set +e
+          terraform plan -detailed-exitcode
+          code=$?
+          set -e
+          # 2 means the plan has changes. That is expected on a pull request and
+          # on a manual plan, but on the weekly run it means someone changed a
+          # managed setting by hand.
+          if [ "$code" = 1 ]; then exit 1; fi
+          if [ "$code" = 2 ] && [ "$EVENT" = schedule ]; then
+            echo "::error::Drift: the live settings no longer match infra/terraform"
+            exit 1
+          fi
+  apply:
+    name: Apply after approval
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: infrastructure
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
+      - name: Apply
+        run: |
+          terraform init
+          terraform apply -auto-approve
