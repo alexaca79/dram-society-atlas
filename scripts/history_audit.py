@@ -2,7 +2,7 @@
 
 sources/history-decisions.json is the research ledger: one entry per whisky ID with the values found, the page
 and quote behind each one, what could not be proven, and what the club had recorded. Applying it changes whisky
-facts only; ballots, scores, members, sample IDs and whisky IDs are pinned and never touched.
+facts and cited tasting-note flavours only; ballots, scores, members, sample IDs and whisky IDs are pinned and never touched.
 """
 
 import argparse
@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 from scripts.archive import dumps, validate
 from scripts.catalogue import title_key
 from scripts.entities import BOTTLING_TYPES, CATEGORIES, tidy, uid
+from scripts.refresh import FAMILIES
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "sources" / "archive.json"
@@ -44,7 +45,12 @@ DISTILLERY_ISSUES = ("Distillery unknown or undisclosed", "Multiple distilleries
 RESEARCH_KEYS = ("name", "status", "fields", "evidence", "unresolved", "notes")
 STATUSES = ("verified", "corrected", "partial", "unresolved")
 MISSING = object()
-NOT_AN_AGE = r"(?:batch|no|number|cask|release|edition|vol|volume|series|lot|bottle|small|part|chapter)\.?\s*#?\s*$"
+# The portal's vocabulary (portal/vocabulary.json), so a written-back tag always passes the Worker's validation.
+FLAVOUR_WORDS = frozenset(word for words in FAMILIES.values() for word in words.split())
+FLAVOUR_MATCHES = ("exact", "expression")
+NEGATED = re.compile(r"\b(?:no|not|without|absence of|free of|lacks?|lacking|never|nor|neither|hardly|barely|\w+n't)\s+"
+                     r"(?:any |overly |much |very |too |a trace of |a hint of |hint of |trace of )?\w+(?:\s+or\s+\w+)?")
+NOT_AN_AGE =  r"(?:batch|no|number|cask|release|edition|vol|volume|series|lot|bottle|small|part|chapter)\.?\s*#?\s*$"
 
 
 def read_json(path):
@@ -171,6 +177,34 @@ def settle(snapshot, bottle, decision, group, keep=()):
     return entry
 
 
+def flavour_tags(quote):
+    """Vocabulary words a cited tasting note names, in order of appearance; negated ones ("no peat") are skipped."""
+    tags = []
+    for word in re.findall(r"[a-z]+", NEGATED.sub(" ", normal(quote))):
+        if word in FLAVOUR_WORDS and word not in tags:
+            tags.append(word)
+    return tags[:30]
+
+
+def settle_flavour(bottle, decision):
+    """Give a whisky with no sourced flavour the tags of its cited tasting note. Steve's own notes, his hand-picked tags,
+    an existing sourced profile and the portal's live research all win; only tags this review put there may be refreshed."""
+    note = decision.get("flavour") or {}
+    if not note.get("tags") or bottle.get("notes", "").strip() or {"notes", "flavourTags"} & set(bottle.get("manualFields", [])):
+        return None
+    if bottle.get("profile") and bottle.get("sourceKind") != "Verified research":
+        return None
+    have = bottle.get("flavourTags") or []
+    if have and "flavourTags" not in bottle.get("fieldSources", {}):
+        return None
+    unchanged = have == note["tags"] and bottle.get("flavourSources") == [note["source"]]
+    entry = {"whiskyId": bottle["id"], "name": bottle["name"], "group": "flavour", "before": have, "after": note["tags"],
+             "source": note["source"], "outcome": "confirmed" if unchanged else "corrected" if have else "filled"}
+    bottle["flavourTags"], bottle["flavourSources"] = list(note["tags"]), [note["source"]]
+    bottle.setdefault("fieldSources", {})["flavourTags"] = note["source"]
+    return entry
+
+
 def apply(snapshot, decisions):
     """Return (cleaned snapshot, one log entry per whisky field decided). The revision is kept, so a
     cleaned portal snapshot still names the publication it came from."""
@@ -187,6 +221,9 @@ def apply(snapshot, decisions):
                 entry = settle(result, bottle, decision, group, keep)
                 if entry and bottle["id"] not in seen:
                     log.append(entry)
+            entry = settle_flavour(bottle, decision)
+            if entry and bottle["id"] not in seen:
+                log.append(entry)
             for rule in decision.get("resolveIssues", []):
                 bottle["identityIssues"] = [issue for issue in bottle.get("identityIssues", []) if rule["match"] not in issue]
             if decision.get("rename"):
@@ -383,6 +420,24 @@ def decision_problems(decisions, snapshot):
         for key, reason in decision.get("acknowledge", {}).items():
             if not isinstance(reason, str) or len(reason) < 8:
                 problems.append(f"{wid}: acknowledge {key} needs a reason")
+        problems += flavour_problems(wid, decision.get("flavour"))
+    return problems
+
+
+def flavour_problems(wid, note):
+    if note is None:
+        return []
+    if not note.get("tags"):
+        return [] if len(str(note.get("unresolved", "")).strip()) >= 8 else [f"{wid}: flavour needs cited tags or a reason none were found"]
+    problems = []
+    parsed = urlsplit(note.get("source", ""))
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        problems.append(f"{wid}: flavour needs an HTTPS source")
+    tags, named = note["tags"], flavour_tags(note.get("quote", ""))
+    if not isinstance(tags, list) or len(tags) > 30 or len(set(tags)) != len(tags) or not set(tags) <= set(named):
+        problems.append(f"{wid}: flavour tags must be vocabulary words the quote names")
+    if note.get("match") not in FLAVOUR_MATCHES:
+        problems.append(f"{wid}: flavour match must be exact or expression")
     return problems
 
 
@@ -403,6 +458,24 @@ def import_research(snapshot, decisions, paths):
                 "region": bottle.get("region"), "distilleries": [names[value] for value in bottle.get("distilleryIds", [])],
                 "origin": bottle.get("origin", ""),
             })
+    return decisions
+
+
+def import_flavour(snapshot, decisions, paths):
+    """Merge tasting-note research rows {whiskyId, status, source, quote, match, why}. The tags are derived from the
+    verbatim quote, never taken from the researcher, and nothing but the whisky's flavour entry changes."""
+    present = {sample["bottle"]["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    whiskies = decisions.setdefault("whiskies", {})
+    for path in paths:
+        for row in read_json(path)["results"]:
+            if row["whiskyId"] not in present or row["whiskyId"] not in whiskies:
+                raise ValueError(f"{row['whiskyId']}: not a reviewed whisky in the archive")
+            tags = flavour_tags(row.get("quote", "")) if row.get("status") == "found" else []
+            if tags:
+                note = {"tags": tags, "source": row["source"], "quote": row["quote"], "match": row.get("match")}
+            else:
+                note = {"unresolved": tidy(row.get("why") or "The cited text names no flavour from the vocabulary.")}
+            whiskies[row["whiskyId"]]["flavour"] = note
     return decisions
 
 
@@ -442,6 +515,7 @@ def quote_in_page(quote, text):
 
 def verify_sources(decisions, workers=8):
     pairs = {(wid, field): proof for wid, decision in decisions["whiskies"].items() for field, proof in decision.get("evidence", {}).items()}
+    pairs.update({(wid, "flavour"): decision["flavour"] for wid, decision in decisions["whiskies"].items() if (decision.get("flavour") or {}).get("tags")})
     urls = sorted({proof["source"] for proof in pairs.values()})
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
         pages = dict(zip(urls, pool.map(page_text, urls)))
@@ -462,6 +536,11 @@ def prune_unverified(decisions):
             continue
         wid, field = key.split(":", 1)
         decision = decisions["whiskies"].get(wid)
+        if field == "flavour" and decision and (decision.get("flavour") or {}).get("tags"):
+            results.pop(key)
+            decision["flavour"] = {"unresolved": "The quoted tasting note was not found on the cited page when it was re-fetched."}
+            dropped.append(key)
+            continue
         if not decision or field not in decision.get("evidence", {}):
             continue
         results.pop(key)
@@ -518,13 +597,15 @@ def club_changes(snapshot, decisions):
 
 def report(snapshot, decisions, items, log):
     counts, unresolved = summarise(items)
-    outcomes = collections.Counter(entry["outcome"] for entry in log)
+    outcomes = collections.Counter(entry["outcome"] for entry in log if entry["group"] != "flavour")
     changes = club_changes(snapshot, decisions)
     filled = collections.Counter(row["group"] for row in changes if row["kind"] == "filled")
     corrected = [row for row in changes if row["kind"] == "corrected"]
     verification = collections.Counter(decisions.get("verification", {}).get("results", {}).values())
     present = {s["bottle"]["id"] for m in snapshot["meetings"] for s in m["samples"]}
     checked = sum(1 for wid in decisions["whiskies"] if wid in present)
+    flavour = {wid: decision["flavour"] for wid, decision in decisions["whiskies"].items() if wid in present and decision.get("flavour")}
+    cited = sum(1 for note in flavour.values() if note.get("tags"))
     lines = [
         "# Whisky history review", "",
         "Generated by `python scripts/history_audit.py report`; do not edit by hand. The research ledger is "
@@ -535,6 +616,7 @@ def report(snapshot, decisions, items, log):
         f"club values corrected: {len(corrected)}",
         f"- Items still needing a decision: **{unresolved}** ({counts['BLOCKER']} blocking, {counts['GAP']} unresearched gaps)",
         f"- Researched but unprovable: {counts['UNPROVABLE']}; acknowledged by the owner: {counts['ACKED']}",
+        f"- Tasting notes researched for whiskies that had no sourced flavour: {cited} cited, {len(flavour) - cited} with no published note found",
         f"- Quotes re-checked against the live page: {verification['match']} found, {verification['quote-not-found']} not found, "
         f"{sum(verification.values()) - verification['match'] - verification['quote-not-found']} unreachable from the build machine", "",
     ]
@@ -564,6 +646,10 @@ def report(snapshot, decisions, items, log):
     lines += ["## Researched but not provable", ""]
     unprovable = [item for item in items if item["severity"] == "UNPROVABLE"]
     lines += table([("Whisky", "Field", "Why")] + [(item["name"], item["code"].removeprefix("missing-"), item["detail"]) for item in unprovable]) if unprovable else ["None.", ""]
+    lines += ["## No published tasting note found", "",
+              "These whiskies keep the “no sourced flavour notes” label until a note for the same bottling is published.", ""]
+    missing = sorted((decisions["whiskies"][wid]["name"], note["unresolved"]) for wid, note in flavour.items() if not note.get("tags"))
+    lines += table([("Whisky", "Why")] + missing) if missing else ["None.", ""]
     return "\n".join(lines)
 
 
@@ -584,8 +670,15 @@ def main(argv=None):
     verify.add_argument("--prune", action="store_true", help="move fields whose quote is not on the page back to unresolved")
     merge = commands.add_parser("import-research", help="merge agent batch result files into the decisions")
     merge.add_argument("files", nargs="+", type=Path)
+    notes = commands.add_parser("import-flavour", help="merge cited tasting-note result files into the decisions")
+    notes.add_argument("files", nargs="+", type=Path)
     args = parser.parse_args(argv)
     snapshot, decisions = load()
+    if args.command == "import-flavour":
+        decisions = import_flavour(snapshot, decisions, args.files)
+        write_json(DECISIONS, decisions)
+        print(f"Tasting notes now cite {sum(1 for row in decisions['whiskies'].values() if (row.get('flavour') or {}).get('tags'))} whiskies.")
+        return 0
     if args.command == "import-research":
         decisions = import_research(snapshot, decisions, args.files)
         write_json(DECISIONS, decisions)

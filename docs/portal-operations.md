@@ -205,9 +205,9 @@ The 402 historical whiskies were researched once and the result is kept in
 [`sources/history-decisions.json`](../sources/history-decisions.json). Every publication
 layers it over the Worker's export, and after the site deploys the ledger workflow runs
 `python scripts/publish.py writeback --revision <id>`, so Steve's catalog shows the same
-corrected names, ages, regions and categories as the public site. The Worker accepts that
+corrected names, ages, regions, categories and cited flavour notes as the public site. The Worker accepts that
 call only if every ballot, score and ID is unchanged, and it never overwrites a club-recorded
-ABV or anything Steve edited by hand. D1 Time Travel (see the recovery notes below) is the
+ABV or anything Steve edited by hand (his private notes or hand-picked flavour tags included). D1 Time Travel (see the recovery notes below) is the
 undo if a write-back ever needs reversing.
 
 The write-back needs a Worker that already has the `facts` route. The portal workflow deploys the

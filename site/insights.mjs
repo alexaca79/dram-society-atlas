@@ -12,7 +12,7 @@ export function sourceKind(r) {
   return r.sourceKind || (r.source?'Producer':'Club notes');
 }
 
-export const sourceKinds=['Club notes','Other club tasting','Producer','Retailer','Independent review','Catalogue match','Missing'];
+export const sourceKinds=['Club notes','Other club tasting','Producer','Retailer','Independent review','Catalogue match','Verified research','Missing'];
 
 export function historicalCoverage(records) {
   const bins=new Map();

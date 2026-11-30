@@ -99,6 +99,9 @@ flowchart TD
   B --> C[Copilot agents research each bottle on the web]
   C --> D[Result files: value, source URL, verbatim quote]
   D --> E[history_audit.py import-research]
+  C --> T[Tasting notes: source URL, verbatim nose/palate/finish quote]
+  T --> U[history_audit.py import-flavour: tags derived from the quote]
+  U --> F
   E --> F[(sources/history-decisions.json)]
   F --> G{Owner review}
   G -->|accept a correction| F
@@ -133,6 +136,12 @@ Rules that keep it honest:
   same product; the ballots are re-pinned to the survivor and no score or rating changes).
 - A fact that disagrees with an authoritative source is held back until the owner accepts it.
 - The club's own `origin` label is never overwritten.
+- Whiskies with no sourced flavour get a `flavour` entry: one published tasting note for the same
+  bottling (`match: exact`) or the same ongoing release (`match: expression`), with its URL and
+  verbatim quote. The flavour tags are derived from the quote with the portal's vocabulary and
+  negations ("no peat") skipped; `verify-sources` re-checks the quote like any other. Steve's own
+  notes, his hand-picked tags, an existing sourced profile and the portal's live research all win.
+  Whiskies where no note was published are listed in the review report.
 - `sources/reconciliation.json` and `archive/` are frozen and hash-pinned; cleaning writes
   only to `sources/archive.json` through `sources/history-decisions.json`.
 
