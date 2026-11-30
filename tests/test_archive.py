@@ -90,6 +90,28 @@ class ArchiveTests(unittest.TestCase):
         self.assertNotIn("flavourSources", row)
         self.assertNotIn("flavourTags", public_snapshot(data)["meetings"][0]["samples"][0]["bottle"])
 
+    def test_alias_lookup_cannot_replace_published_manual_flavour_profiles(self):
+        data = fixture()
+        sample = data["meetings"][0]["samples"][0]
+        sample["sourceLabel"] = "Laphroaig 1/4 Cask"
+        sample["bottle"].update(name="Laphroaig Quarter Cask", aliases=[sample["sourceLabel"]])
+        expected = read_models(data)
+        self.assertEqual(expected[0]["tastings"][0]["profile"], {"Fruit": ["pear"], "Sweet": ["honey"]})
+        for _ in range(3):
+            data = public_snapshot(data)
+            self.assertEqual(read_models(data), expected)
+            self.assertNotIn("source", data["meetings"][0]["samples"][0]["bottle"])
+
+    def test_complete_approved_history_survives_three_publication_round_trips(self):
+        path = Path(__file__).resolve().parents[1] / "archive" / "baseline" / "approved-snapshot.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        expected = read_models(data)
+        for _ in range(3):
+            data = public_snapshot(data)
+            self.assertEqual(read_models(data), expected)
+        self.assertEqual(len(expected[0]["tastings"]), 408)
+        self.assertEqual(len(expected[1]["ratings"]), 4057)
+
     def test_research_annotations_require_known_tags_and_safe_attribution(self):
         for updates in (
             {"flavourTags": ["invented"]}, {"flavourTags": ["pear"]},
