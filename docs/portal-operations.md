@@ -210,6 +210,16 @@ call only if every ballot, score and ID is unchanged, and it never overwrites a 
 ABV or anything Steve edited by hand. D1 Time Travel (see the recovery notes below) is the
 undo if a write-back ever needs reversing.
 
+The write-back needs a Worker that already has the `facts` route. The portal workflow deploys the
+Worker only when the repository variable `PORTAL_ENABLED` is `true`; otherwise deploy it by hand
+before the ledger workflow runs (a 404 from the write-back step means the Worker is older than the
+code):
+
+```powershell
+python scripts/configure_worker.py   # needs PORTAL_D1_DATABASE_ID; do not commit the edited wrangler.jsonc
+cd portal; npx wrangler deploy --keep-vars
+```
+
 Apply **all** D1 migrations, including `0002_entities.sql`. It expands the
 existing catalog without losing its rows. No extra service or dependency is
 needed; the static product dimension contains no member ballots or raw notes.
