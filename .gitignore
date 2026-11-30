@@ -11,8 +11,3 @@ node_modules/
 .wrangler/
 .dev.vars
 .env
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
-crash.log
