@@ -558,7 +558,8 @@ def prune_unverified(decisions):
 
 
 def table(rows):
-    return [""] + ["| " + " | ".join(str(cell).replace("|", "\\|").replace("\n", " ") for cell in row) + " |" for row in rows] + [""]
+    lines = ["| " + " | ".join(str(cell).replace("|", "\\|").replace("\n", " ") for cell in row) + " |" for row in rows]
+    return lines[:1] + ["|" + " --- |" * len(rows[0])] + lines[1:] + [""]
 
 
 def show(value):

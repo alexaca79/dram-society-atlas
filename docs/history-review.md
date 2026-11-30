@@ -17,8 +17,8 @@ Nothing is waiting.
 
 The club's original label and every ballot are untouched. Each value below was replaced by a cited source.
 
-
 | Whisky | Field | Club value | Verified value | Source |
+| --- | --- | --- | --- | --- |
 | Ardmore | region | Speyside | Highland | https://www.ardmorewhisky.com/ |
 | Glenfarclas 15 | region | Highland | Speyside | https://en.wikipedia.org/wiki/Glenfarclas_distillery |
 | Highland Park Dark Origins | region | Highland | Islands | https://en.wikipedia.org/wiki/Highland_Park_distillery |
@@ -37,8 +37,8 @@ The club's original label and every ballot are untouched. Each value below was r
 
 ## Acknowledged by the owner
 
-
 | Whisky | Item | Reason |
+| --- | --- | --- |
 | Cadenhead's chairman's stock | open-issue | The producer is not disclosed by the bottler and no primary source names it, so it stays unknown rather than guessed. |
 | Dunville's palo cortado cask 10yr | open-issue | The producer is not disclosed by the bottler and no primary source names it, so it stays unknown rather than guessed. |
 | Gooderham & Worts Bonded Stock (1962) | open-issue | The producer is not disclosed by the bottler and no primary source names it, so it stays unknown rather than guessed. |
@@ -56,8 +56,8 @@ The club's original label and every ballot are untouched. Each value below was r
 
 The owner keeps the club's recorded abv; sources only fill blanks. The differing source value is listed so it can be checked against the bottle.
 
-
 | Whisky | Field | Club value (kept) | Source says | Source |
+| --- | --- | --- | --- | --- |
 | Arran Malt Robbie Burns | abv | 40 | 43 | https://www.thewhiskyexchange.com/p/19677/arran-robert-burns-single-malt |
 | Talisker 10 | abv | 46 | 45.8 | https://www.malts.com/en-us/products/talisker-10-year-old-single-malt-scotch-whisky-750ml |
 | Ardbeg Alligator | abv | 51 | 51.2 | https://www.thewhiskyexchange.com/p/17090/ardbeg-alligator |
@@ -90,8 +90,8 @@ The owner keeps the club's recorded abv; sources only fill blanks. The differing
 
 Ballots and scores are untouched; the club's original label stays on each tasting as its source label.
 
-
 | Club name | Now | Why |
+| --- | --- | --- |
 | Aberfeldy | Aberfeldy 12 | The 2014 Aberfeldy is the 12 year old; the club's 2018 and 2020 Aberfeldy is a different, 16 year old whisky that shared the name. |
 | Aberfeldy | Aberfeldy 16 | The 2018 and 2020 Aberfeldy is the 16 year old; the club's 2014 Aberfeldy is a different, 12 year old whisky that shared the name. |
 | Benriach 1998 Single Cask | Benriach 1998 Single Cask (47.2%) | Two different casks (47.2% in 2017, 56.8% in 2018) shared one name; the strength tells them apart. |
@@ -102,8 +102,8 @@ Ballots and scores are untouched; the club's original label stays on each tastin
 
 ## Researched but not provable
 
-
 | Whisky | Field | Why |
+| --- | --- | --- |
 | 19 year old Linkwood distillery | bottlingType | No page matches a 19 year old Linkwood at 48% with a named bottler: searches only show Langside Distillers 1997 (48%), Master of Malt Darkness (48.5%) and Hunter Laing Old Malt Cask 1997; Whiskybase pages 403; cannot tell which one, or whether any, is this bottle. |
 | Benriach 1998 Single Cask (47.2%) | bottlingType | BenRiach 1998 17yo single casks exist as both distillery 'Single Cask Bottling' batches (e.g. batch 12 at 57.5%, 58.2%, 48.9% TWE) and other bottlings; none found at the stored 47.2%, so the exact release cannot be matched and no fetchable page names its bottler (whiskybase/TWE/MoM blocked 403/429). |
 | Cadenhead's chairman's stock | category | Cadenhead's own Chairman's Stock page says only 'single cask, cask strength whiskies'; the series spans single malts and single grain (e.g. a North British 1985), so category cannot be inferred without the specific 16yo 57% release, which no fetchable page lists. |
@@ -145,8 +145,8 @@ Ballots and scores are untouched; the club's original label stays on each tastin
 
 These whiskies keep the “no sourced flavour notes” label until a note for the same bottling is published.
 
-
 | Whisky | Why |
+| --- | --- |
 | 19 year old Linkwood distillery | Bottler unknown and no 48% Linkwood 19 year old release identified; the only 19yo found is the Darkness PX-finished bottling at 48.5%, a different bottling/finish, so no note can be tied to this bottle. |
 | Ballechin SFTC Oloroso Finish | Single cask: matches Ballechin SFTC 2009 Oloroso cask #183 (60.3%, bottled Feb 2020); its only published notes are on Reddit r/Scotch (blocked to plain HTTP) and Whiskybase (banned); other Oloroso SFTC casks (#201 60.1%, #343 59.1%) are different casks. |
 | Ballechin STFC Bordeaux | Single cask Ballechin SFTC Bordeaux 12yo at 59.4% not identified; found notes only for other Bordeaux casks (2007-2019 58.5%, 2005 55.7%, 2007 cask 220 59.3%), which are different casks. |
