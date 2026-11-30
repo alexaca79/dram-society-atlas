@@ -6,8 +6,8 @@ import math
 from datetime import date
 from urllib.parse import urlsplit
 
-from scripts.refresh import BACKFILL, EXPRESSIONS, FAMILIES, REPEAT_EXPRESSIONS, profile
-from scripts.entities import BOTTLING_TYPES, CATEGORIES, PRODUCT_FIELDS, TEXT_FIELDS, public_entities
+from scripts.refresh import BACKFILL, EXPRESSIONS, FAMILIES, REPEAT_EXPRESSIONS, WORDS, profile
+from scripts.entities import BOTTLING_TYPES, CATEGORIES, PRODUCT_FIELDS, TEXT_FIELDS, public_entities, public_evidence
 
 
 def _require(condition, message):
@@ -130,6 +130,24 @@ def validate_product(bottle, catalogs):
         _require(evidence.get("kind", "source-label") in ("source-label", "reviewed-alias", "verified-relationship", "manual"), "Invalid evidence kind")
         if evidence.get("source"):
             _url(evidence["source"])
+    research_annotations(bottle)
+
+
+def research_annotations(bottle):
+    tags, sources = bottle.get("flavourTags", []), bottle.get("flavourSources", [])
+    _require(isinstance(tags, list) and len(tags) <= 30, "Invalid researched flavour tags")
+    _require(all(isinstance(tag, str) and tag in WORDS for tag in tags), "Unknown researched flavour tag")
+    _require(len(tags) == len(set(tags)), "Duplicate researched flavour tag")
+    _require(isinstance(sources, list) and len(sources) <= 10, "Invalid researched flavour sources")
+    for source in sources:
+        _url(source)
+    _require(not tags or sources, "Researched flavour tags require attribution")
+    fields = bottle.get("fieldSources", {})
+    _require(isinstance(fields, dict), "Invalid automatic field sources")
+    for field, source in fields.items():
+        _require(field in (*PRODUCT_FIELDS, "origin", "flavourTags"), "Unknown automatic field source")
+        _url(source)
+    return tags, sources, fields
 
 
 def read_models(snapshot):
@@ -157,6 +175,16 @@ def read_models(snapshot):
                     _require(family in FAMILIES and isinstance(words, list) and len(words) <= 20, "Invalid profile family")
                     _require(all(isinstance(word, str) and 0 < len(word) <= 50 for word in words), "Invalid profile descriptor")
                 source = bottle.get("source")
+            researched_tags, researched_sources, field_sources = research_annotations(bottle)
+            use_research = bool(researched_tags) and not notes.strip() and (
+                not bottle.get("profile") or bottle.get("sourceKind") == "Verified research")
+            if use_research:
+                tags = {}
+                for word in researched_tags:
+                    family = WORDS[word]
+                    if len(tags.setdefault(family, [])) < 3:
+                        tags[family].append(word)
+                source = researched_sources[0]
             ballots = sample["ratings"]
             average = sum(row["score"] for row in ballots) / len(ballots) if ballots else None
             if sample.get("averagePolicy") == "legacy":
@@ -175,10 +203,15 @@ def read_models(snapshot):
             tasting.update({key: copy.deepcopy(bottle[key]) for key in PRODUCT_FIELDS if key in bottle and key not in ("name", "bottler")})
             tasting["distilleries"] = [distilleries[value] for value in bottle.get("distilleryIds", [])]
             tasting["identityIssues"] = bottle.get("identityIssues", [])
+            if field_sources:
+                tasting["fieldSources"] = copy.deepcopy(field_sources)
+            if use_research:
+                tasting["flavourTags"] = list(researched_tags)
+                tasting["flavourSources"] = list(researched_sources)
             if source:
                 _require(isinstance(source, str) and source.startswith("https://"), "Invalid attribution URL")
                 default_kind = BACKFILL[profile_name][0] if profile_name in BACKFILL and profile_name not in EXPRESSIONS else "Producer"
-                tasting.update(source=source, sourceKind=bottle.get("sourceKind", default_kind))
+                tasting.update(source=source, sourceKind="Verified research" if use_research else bottle.get("sourceKind", default_kind))
             elif bottle.get("sourceKind") and tags:
                 tasting["sourceKind"] = bottle["sourceKind"]
             if bottle.get("sourceDate"):
@@ -221,8 +254,10 @@ def public_snapshot(snapshot):
             )}
             clean["notes"] = ""
             clean.update({key: copy.deepcopy(bottle[key]) for key in (*PRODUCT_FIELDS, "aliases", "evidence", "identityIssues") if key in bottle})
+            if "evidence" in clean:
+                clean["evidence"] = public_evidence(clean["evidence"])
             enriched = profiles[sample["id"]]
-            for field in ("profile", "source", "sourceKind", "sourceDate"):
+            for field in ("profile", "source", "sourceKind", "sourceDate", "flavourTags", "flavourSources", "fieldSources"):
                 if field in enriched:
                     clean[field] = copy.deepcopy(enriched[field])
             published["samples"].append({

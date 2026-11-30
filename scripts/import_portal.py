@@ -6,6 +6,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 if __package__ in (None, ""):
@@ -33,8 +34,12 @@ def main():
     request = Request(portal_origin(os.environ.get("PORTAL_URL", "")) + "/api/automation/import",
                       data=dumps(payload).encode(), headers={"Authorization": "Bearer " + token,
                       "Content-Type": "application/json", "User-Agent": "DramLedgerMigration"})
-    with urlopen(request, timeout=60) as response:
-        result = json.load(response)
+    try:
+        with urlopen(request, timeout=60) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        details = error.read(2000).decode("utf-8", errors="replace")
+        raise RuntimeError(f"Portal import failed (HTTP {error.code}): {details}") from None
     print(f"Import accepted. Approved revision: {result['revision']}. Publication is a separate verified step.")
 
 

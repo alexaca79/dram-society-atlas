@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "entityRules": {
+    "schema": 1,
+    "distilleryNames": {
+      "Glenallachie": "GlenAllachie",
+      "Glendronach": "GlenDronach"
+    },
+    "distilleries": {
+      "Asaka": {
+        "source": "https://www.sasanokawa.co.jp/asaka-distillery/index.html",
+        "country": "Japan"
+      },
+      "Glenburgie": {},
+      "St. Magdalene": {
+        "aliases": [
+          "Linlithgow"
+        ],
+        "source": "https://whiskyauctioneer.com/learn/explore-whisky/bottles/st-magdalene-linlithgow-1975-silent-stills-22-year-old"
+      }
+    },
+    "spellings": {
+      "Arbeg": "Ardbeg",
+      "Balvennie": "Balvenie",
+      "Balvenue": "Balvenie",
+      "Bunnahabain": "Bunnahabhain",
+      "Caol Isla": "Caol Ila",
+      "Craigellaichie": "Craigellachie",
+      "Erdradour": "Edradour",
+      "Glen Allachie": "GlenAllachie",
+      "Glenfarcals": "Glenfarclas",
+      "Glnemorangie": "Glenmorangie",
+      "Lagavaulin": "Lagavulin",
+      "Laphoraig": "Laphroaig",
+      "Ladaig": "Ledaig",
+      "Longtow": "Longrow",
+      "McAllan": "Macallan",
+      "Old Forrester": "Old Forester",
+      "Lindore's": "Lindores",
+      "Knappague": "Knappogue",
+      "Ballentine's": "Ballantine's",
+      "Connoissuers": "Connoisseurs",
+      "Cardeas": "Cairdeas",
+      "Rick Oak": "Rich Oak",
+      "Twisted Tatoo": "Twisted Tattoo",
+      "New Aquaintance": "New Acquaintance",
+      "Moonbrach": "Moonbroch",
+      "Two Brewer's": "Two Brewers",
+      "Writer's Tears": "Writers' Tears"
+    },
+    "organizations": {
+      "Cadenhead's": {
+        "aliases": [
+          "Cadenhead"
+        ],
+        "independent": true,
+        "source": "https://www.cadenhead.scot/"
+      },
+      "Gordon & MacPhail": {
+        "aliases": [
+          "G&M"
+        ],
+        "independent": true,
+        "source": "https://www.gordonandmacphail.com/"
+      },
+      "Hunter Laing": {
+        "aliases": [],
+        "independent": true,
+        "source": "https://hunterlaing.com/about/process/"
+      },
+      "Elixir Distillers": {
+        "aliases": [],
+        "independent": true,
+        "source": "https://elixirdistillers.com/about"
+      },
+      "Morrison Scotch Whisky Distillers": {
+        "aliases": [],
+        "independent": true,
+        "source": "https://www.morrisondistillers.com/carn-mor"
+      },
+      "Duncan Taylor": {
+        "aliases": [],
+        "independent": true,
+        "source": "https://www.duncantaylor.com/en-US/octave-collection"
+      },
+      "Signatory Vintage": {
+        "aliases": [
+          "Signatory"
+        ],
+        "independent": true
+      },
+      "Blackadder": {
+        "aliases": [
+          "Black Adder"
+        ],
+        "independent": true
+      },
+      "North Star Spirits": {
+        "aliases": [
+          "North Star"
+        ],
+        "independent": true
+      },
+      "Samaroli": {
+        "aliases": [],
+        "independent": true
+      },
+      "The Whisky Agency": {
+        "aliases": [],
+        "independent": true
+      },
+      "Single Cask Nation": {
+        "aliases": [],
+        "independent": true,
+        "source": "https://singlecasknation.com/"
+      },
+      "Independent Bottlers Group": {
+        "aliases": [],
+        "independent": false,
+        "source": "https://ibg.ltd/"
+      },
+      "Douglas Laing": {
+        "aliases": [],
+        "independent": true
+      },
+      "Liquid Treasures": {
+        "aliases": [],
+        "independent": true
+      }
+    },
+    "brands": {
+      "Longrow": {
+        "aliases": [],
+        "distillery": "Springbank",
+        "source": "https://www.springbank.scot/whisky/"
+      },
+      "Hazelburn": {
+        "aliases": [],
+        "distillery": "Springbank",
+        "source": "https://www.springbank.scot/whisky/"
+      },
+      "Port Charlotte": {
+        "aliases": [],
+        "distillery": "Bruichladdich",
+        "source": "https://www.bruichladdich.com/"
+      },
+      "Octomore": {
+        "aliases": [],
+        "distillery": "Bruichladdich",
+        "source": "https://www.bruichladdich.com/"
+      },
+      "Ledaig": {
+        "aliases": [],
+        "distillery": "Tobermory",
+        "source": "https://tobermorydistillery.com/en-us/collections/ledaig-whisky"
+      },
+      "Ballechin": {
+        "aliases": [],
+        "distillery": "Edradour",
+        "source": "https://edradour.com/shop/whisky-ranges/ballechin"
+      },
+      "Kilkerran": {
+        "aliases": [],
+        "distillery": "Glengyle",
+        "source": "https://kilkerran.scot/"
+      },
+      "anCnoc": {
+        "aliases": [],
+        "distillery": "Knockdhu",
+        "source": "https://www.ancnoc.com/"
+      },
+      "Hepburn's Choice": {
+        "aliases": [],
+        "bottler": "Hunter Laing",
+        "source": "https://hunterlaing.com/about/process/"
+      },
+      "Old Malt Cask": {
+        "aliases": [],
+        "bottler": "Hunter Laing",
+        "source": "https://hunterlaing.com/about/process/"
+      },
+      "The Single Malts of Scotland": {
+        "aliases": [
+          "SMOS"
+        ],
+        "bottler": "Elixir Distillers",
+        "source": "https://elixirdistillers.com/about"
+      },
+      "Carn Mor": {
+        "aliases": [],
+        "bottler": "Morrison Scotch Whisky Distillers",
+        "source": "https://www.morrisondistillers.com/carn-mor"
+      },
+      "Mac-Talla": {
+        "aliases": [],
+        "bottler": "Morrison Scotch Whisky Distillers",
+        "source": "https://www.morrisondistillers.com/news"
+      },
+      "The Octave": {
+        "aliases": [],
+        "bottler": "Duncan Taylor",
+        "source": "https://www.duncantaylor.com/en-US/octave-collection"
+      },
+      "Connoisseurs Choice": {
+        "aliases": [],
+        "bottler": "Gordon & MacPhail",
+        "source": "https://www.gordonandmacphail.com/"
+      },
+      "Speymalt": {
+        "aliases": [],
+        "bottler": "Gordon & MacPhail",
+        "source": "https://www.thewhiskyexchange.com/wanted/gm"
+      },
+      "Provenance": {
+        "bottler": "Douglas Laing",
+        "source": "https://www.thewhiskyexchange.com/p/11441/port-ellen-1983-26-year-old-sherry-cask-5746-provenance"
+      },
+      "Moonbroch": {
+        "owner": "Independent Bottlers Group",
+        "source": "https://ibg.ltd/"
+      },
+      "1792": {},
+      "Angel's Envy": {},
+      "Ballantine's": {},
+      "Belle Meade": {},
+      "Bellevoye": {},
+      "Blanton's": {},
+      "Blue Spot": {},
+      "Calumet": {},
+      "Chivas Regal": {},
+      "Colonel E.H. Taylor": {
+        "aliases": [
+          "Colonel EH Taylor"
+        ]
+      },
+      "Connemara": {},
+      "Copperworks": {
+        "aliases": [
+          "Copperwork's"
+        ]
+      },
+      "Crown Royal": {},
+      "Dewar's": {},
+      "Dunville's": {},
+      "Eagle Rare": {},
+      "Elijah Craig": {},
+      "Glen Breton": {},
+      "Glen Deveron": {
+        "distillery": "Macduff",
+        "source": "https://www.thedeveron.com/"
+      },
+      "Gold Spot": {},
+      "Golden Horse": {},
+      "Gooderham & Worts": {},
+      "Gooderham's": {},
+      "Ichiro's Malt": {},
+      "Jack Ryan": {},
+      "Jameson": {},
+      "Johnnie Walker": {},
+      "Kirkland": {},
+      "Knappogue Castle": {},
+      "Lismore": {},
+      "Lohin McKinnon": {},
+      "Macaloney's": {},
+      "MacNair's": {},
+      "McClelland's": {
+        "aliases": [
+          "McClelland"
+        ]
+      },
+      "Nikka": {},
+      "Nomad": {},
+      "Old Ezra": {},
+      "Old Orkney": {},
+      "Old Rip Van Winkle": {},
+      "Pappy Van Winkle": {},
+      "Redbreast": {},
+      "Rittenhouse": {},
+      "Rock Hill Farms": {},
+      "Smoke Wagon": {},
+      "Smokehead": {},
+      "Suntory": {},
+      "Teeling": {},
+      "Two Brewers": {},
+      "Two Stacks": {},
+      "Wayne Gretzky": {},
+      "Weller": {
+        "aliases": [
+          "Wellers"
+        ]
+      },
+      "Willett": {},
+      "J.P. Wiser's": {
+        "aliases": [
+          "Wiser's"
+        ]
+      },
+      "Writers' Tears": {},
+      "Yamazakura": {},
+      "Tyrconnell": {}
+    },
+    "reviewLabels": {
+      "Nikka Chita": "Conflicting producer label: verify the bottle; do not silently change Nikka to Suntory.",
+      "Tomatin Port Aged (Duplicated?)": "Possible duplicate expression; keep this tasting and its identity until reviewed.",
+      "Sakaimonato Distillery Mizunara Cask": "Verify the producer and spelling from a bottle label or reliable product source."
+    }
+  },
+  "families": {
+    "Fruit": "fruit fruits fruity apple apples pear pears peach peaches apricot apricots orange oranges citrus lemon lime grapefruit cherry cherries berry berries raspberry plum plums fig figs raisins raisin date dates currants banana pineapple mango lychee sultanas sherry",
+    "Sweet": "sweet sweetness honey vanilla caramel toffee fudge butterscotch syrup sugar molasses maple treacle chocolate cocoa marzipan",
+    "Spice": "spice spices spicy cinnamon nutmeg clove cloves ginger pepper peppery anise liquorice licorice cardamom allspice",
+    "Oak": "oak oaky wood woody cedar sandalwood tannin tannins tannic sawdust leather tobacco",
+    "Smoke": "smoke smoked smoky smokey peat peaty peated bonfire ash ashy charcoal tar iodine medicinal",
+    "Coastal": "salt salty salted salinity saline brine briny briney maritime coastal seaweed sea kelp seaspray",
+    "Floral": "floral flowers blossom blossoms rose roses heather lavender violet grassy grass herbal herbs hay",
+    "Malt & nut": "malt malty cereal cereals grain barley oat oats oatmeal biscuit biscuits nut nuts nutty almond almonds hazelnut hazelnuts walnut walnuts coffee espresso toast toasted"
+  },
+  "words": {
+    "fruit": "Fruit",
+    "fruits": "Fruit",
+    "fruity": "Fruit",
+    "apple": "Fruit",
+    "apples": "Fruit",
+    "pear": "Fruit",
+    "pears": "Fruit",
+    "peach": "Fruit",
+    "peaches": "Fruit",
+    "apricot": "Fruit",
+    "apricots": "Fruit",
+    "orange": "Fruit",
+    "oranges": "Fruit",
+    "citrus": "Fruit",
+    "lemon": "Fruit",
+    "lime": "Fruit",
+    "grapefruit": "Fruit",
+    "cherry": "Fruit",
+    "cherries": "Fruit",
+    "berry": "Fruit",
+    "berries": "Fruit",
+    "raspberry": "Fruit",
+    "plum": "Fruit",
+    "plums": "Fruit",
+    "fig": "Fruit",
+    "figs": "Fruit",
+    "raisins": "Fruit",
+    "raisin": "Fruit",
+    "date": "Fruit",
+    "dates": "Fruit",
+    "currants": "Fruit",
+    "banana": "Fruit",
+    "pineapple": "Fruit",
+    "mango": "Fruit",
+    "lychee": "Fruit",
+    "sultanas": "Fruit",
+    "sherry": "Fruit",
+    "sweet": "Sweet",
+    "sweetness": "Sweet",
+    "honey": "Sweet",
+    "vanilla": "Sweet",
+    "caramel": "Sweet",
+    "toffee": "Sweet",
+    "fudge": "Sweet",
+    "butterscotch": "Sweet",
+    "syrup": "Sweet",
+    "sugar": "Sweet",
+    "molasses": "Sweet",
+    "maple": "Sweet",
+    "treacle": "Sweet",
+    "chocolate": "Sweet",
+    "cocoa": "Sweet",
+    "marzipan": "Sweet",
+    "spice": "Spice",
+    "spices": "Spice",
+    "spicy": "Spice",
+    "cinnamon": "Spice",
+    "nutmeg": "Spice",
+    "clove": "Spice",
+    "cloves": "Spice",
+    "ginger": "Spice",
+    "pepper": "Spice",
+    "peppery": "Spice",
+    "anise": "Spice",
+    "liquorice": "Spice",
+    "licorice": "Spice",
+    "cardamom": "Spice",
+    "allspice": "Spice",
+    "oak": "Oak",
+    "oaky": "Oak",
+    "wood": "Oak",
+    "woody": "Oak",
+    "cedar": "Oak",
+    "sandalwood": "Oak",
+    "tannin": "Oak",
+    "tannins": "Oak",
+    "tannic": "Oak",
+    "sawdust": "Oak",
+    "leather": "Oak",
+    "tobacco": "Oak",
+    "smoke": "Smoke",
+    "smoked": "Smoke",
+    "smoky": "Smoke",
+    "smokey": "Smoke",
+    "peat": "Smoke",
+    "peaty": "Smoke",
+    "peated": "Smoke",
+    "bonfire": "Smoke",
+    "ash": "Smoke",
+    "ashy": "Smoke",
+    "charcoal": "Smoke",
+    "tar": "Smoke",
+    "iodine": "Smoke",
+    "medicinal": "Smoke",
+    "salt": "Coastal",
+    "salty": "Coastal",
+    "salted": "Coastal",
+    "salinity": "Coastal",
+    "saline": "Coastal",
+    "brine": "Coastal",
+    "briny": "Coastal",
+    "briney": "Coastal",
+    "maritime": "Coastal",
+    "coastal": "Coastal",
+    "seaweed": "Coastal",
+    "sea": "Coastal",
+    "kelp": "Coastal",
+    "seaspray": "Coastal",
+    "floral": "Floral",
+    "flowers": "Floral",
+    "blossom": "Floral",
+    "blossoms": "Floral",
+    "rose": "Floral",
+    "roses": "Floral",
+    "heather": "Floral",
+    "lavender": "Floral",
+    "violet": "Floral",
+    "grassy": "Floral",
+    "grass": "Floral",
+    "herbal": "Floral",
+    "herbs": "Floral",
+    "hay": "Floral",
+    "malt": "Malt & nut",
+    "malty": "Malt & nut",
+    "cereal": "Malt & nut",
+    "cereals": "Malt & nut",
+    "grain": "Malt & nut",
+    "barley": "Malt & nut",
+    "oat": "Malt & nut",
+    "oats": "Malt & nut",
+    "oatmeal": "Malt & nut",
+    "biscuit": "Malt & nut",
+    "biscuits": "Malt & nut",
+    "nut": "Malt & nut",
+    "nuts": "Malt & nut",
+    "nutty": "Malt & nut",
+    "almond": "Malt & nut",
+    "almonds": "Malt & nut",
+    "hazelnut": "Malt & nut",
+    "hazelnuts": "Malt & nut",
+    "walnut": "Malt & nut",
+    "walnuts": "Malt & nut",
+    "coffee": "Malt & nut",
+    "espresso": "Malt & nut",
+    "toast": "Malt & nut",
+    "toasted": "Malt & nut",
+    "mint": "Floral",
+    "pecan": "Malt & nut",
+    "pecans": "Malt & nut"
+  },
+  "expressions": {
+    "Pappy Van Winkle 20": {
+      "descriptors": "citrus vanilla dried fruit sherry",
+      "url": "https://www.buffalotracedistillery.com/our-brands/van-winkle/pappy-van-winkle-20-year/"
+    },
+    "Glen Scotia Victoriana": {
+      "descriptors": "caramel berries smoke spice chocolate",
+      "url": "https://www.glenscotia.com/products/victoriana-single-malt-scotch-whisky"
+    },
+    "Glenmorangie Signet Reserve": {
+      "descriptors": "coffee chocolate hazelnut orange cinnamon toffee raspberry",
+      "url": "https://www.glenmorangie.com/en-us/products/glenmorangie-signet-reserve"
+    },
+    "GlenAllachie 25": {
+      "descriptors": "sultanas pineapple chocolate spice",
+      "url": "https://theglenallachie.com/whisky/glenallachie-25-year-old/"
+    },
+    "Highland Park Valfather": {
+      "descriptors": "apple pear sweet cedar peat",
+      "url": "https://www.highlandparkwhisky.com/valfather"
+    },
+    "Pokeno Origin": {
+      "descriptors": "citrus honey grapefruit toffee",
+      "url": "https://pokenowhisky.com/product/pokeno-origin/"
+    },
+    "Pokeno Discovery": {
+      "descriptors": "chocolate cherries citrus",
+      "url": "https://pokenowhisky.com/product/pokeno-discovery/"
+    },
+    "Pokeno Totara cask": {
+      "descriptors": "wood peach lemon chocolate",
+      "url": "https://pokenowhisky.com/product/pokeno-totara-cask/"
+    }
+  },
+  "historical": {
+    "Kilchoman Machir Bay": [
+      "Producer",
+      "citrus vanilla honey malt pepper salt smoke floral",
+      "https://www.kilchomandistillery.com/our-whisky/machir-bay/"
+    ],
+    "Laphroaig Select": [
+      "Producer",
+      "peat fruit lime smoke seaweed floral sweet",
+      "https://www.laphroaig.com/whiskies/laphroaig-select-single-malt-scotch-whisky"
+    ],
+    "Glenfiddich Project XX Experimental Series": [
+      "Independent review",
+      "pineapple pear cinnamon oak chocolate hazelnut",
+      "https://maltspedia.com/whiskies/glenfiddich-project-xx/"
+    ],
+    "Chivas Regal 12": [
+      "Retailer",
+      "herbs heather honey fruit",
+      "https://craftcellars.ca/products/chivas-regal-750ml"
+    ],
+    "Glenfiddich Winter Storm": [
+      "Independent review",
+      "lychee sweet tannin",
+      "https://fosm.de/tasting-glenfiddich-winter-storm-experimental-series-3/"
+    ],
+    "Johnnie Walker Blue": [
+      "Retailer",
+      "smoke",
+      "https://craftcellars.ca/products/johnnie-walker-blue-label-750ml"
+    ],
+    "Johnnie Walker Black": [
+      "Retailer",
+      "smoke fruit malt",
+      "https://craftcellars.ca/products/johnnie-walker-black-label-750ml"
+    ],
+    "Blanton's Original": [
+      "Retailer",
+      "caramel vanilla honey citrus oak spice",
+      "https://craftcellars.ca/products/online-only-blanton-s-original"
+    ],
+    "Nikka Yoichi": [
+      "Retailer",
+      "tobacco peat floral spice nuts fruit",
+      "https://craftcellars.ca/products/nikka-yoichi-single-malt"
+    ],
+    "Laphroaig Lore": [
+      "Producer",
+      "smoke peat coastal ash chocolate spice",
+      "https://www.laphroaig.com/whiskies/laphroaig-lore-single-malt-scotch-whisky"
+    ],
+    "Ardbeg An Oa": [
+      "Producer",
+      "dates treacle cinnamon smoke seaweed floral biscuit",
+      "https://www.ardbeg.com/en-int/products/ardbeg-an-oa"
+    ],
+    "Lagavulin 16": [
+      "Producer",
+      "peat iodine seaweed wood sweet",
+      "https://www.malts.com/en-us/products/lagavulin-16-year-old-single-malt-scotch-whisky-750ml"
+    ],
+    "Glendronach 12 Original": [
+      "Retailer",
+      "vanilla ginger pear oak sherry",
+      "https://www.abbeywhisky.com/products/glendronach-12-year-old-original"
+    ],
+    "Glen Scotia 15": [
+      "Retailer",
+      "vanilla oak sea spice fruit",
+      "https://craftcellars.ca/products/glen-scotia-15-year-old-46-abv"
+    ],
+    "Glendronach 21 Parliament": [
+      "Retailer",
+      "plums orange sherry oatmeal biscuits chocolate",
+      "https://www.abbeywhisky.com/products/glendronach-parliament-21-year-old"
+    ],
+    "Laphroaig Cardeas Fino Cask Finish": [
+      "Retailer",
+      "almond peat apricot orange oak honey",
+      "https://www.masterofmalt.com/whiskies/laphroaig/laphroaig-cairdeas-fino-cask-finish-feis-ile-2018-whisky/"
+    ],
+    "Laphroaig Cairdeas Fino": [
+      "Retailer",
+      "almond peat apricot orange oak honey",
+      "https://www.masterofmalt.com/whiskies/laphroaig/laphroaig-cairdeas-fino-cask-finish-feis-ile-2018-whisky/"
+    ],
+    "Blanton's Gold": [
+      "Producer",
+      "spice tobacco caramel honey citrus oak vanilla",
+      "https://www.buffalotracedistillery.com/our-brands/blantons-single-barrel/blantons-gold-edition/"
+    ],
+    "Glen Grant 12": [
+      "Retailer",
+      "fruit almond citrus",
+      "https://craftcellars.ca/products/glen-grant-12-year-old-scotch-whisky-43-abv"
+    ],
+    "Laphroaig Quarter Cask": [
+      "Retailer",
+      "toffee caramel tannins oak",
+      "https://craftcellars.ca/products/laphroaig-quarter-cask-whisky-48-abv"
+    ],
+    "Arbeg Wee Beastie": [
+      "Retailer",
+      "smoke",
+      "https://craftcellars.ca/products/ardbeg-wee-beastie-47-4-abv"
+    ],
+    "Glengoyne 21": [
+      "Retailer",
+      "apples toffee sherry cinnamon honey oak",
+      "https://www.abbeywhisky.com/products/glengoyne-21-year-old-aw02165"
+    ],
+    "Bruichladdich OLC:01": [
+      "Retailer",
+      "peat smoke fig peach honey coffee spice oak",
+      "https://www.abbeywhisky.com/products/port-charlotte-olc-01-2010-aw02934"
+    ],
+    "Blue Spot": [
+      "Retailer",
+      "pineapple banana lime hazelnuts spice",
+      "https://craftcellars.ca/products/blue-spot-irish-whiskey-58-9-abv"
+    ],
+    "Writer's Tears Mizunara": [
+      "Retailer",
+      "apple walnut wood toffee malt",
+      "https://craftcellars.ca/products/writers-tears-japanese-mizunara-cask-55-abv"
+    ],
+    "Dalmore Port Wood Reserve": [
+      "Retailer",
+      "berries oranges toffee caramel coffee",
+      "https://www.abbeywhisky.com/products/dalmore-port-wood-reserve-aw02320"
+    ],
+    "Macallan Classic Cut 2022": [
+      "Producer",
+      "grapefruit peach caramel spice oak",
+      "https://www.themacallan.com/en-us/single-malt-scotch-whisky/classic-cut-2022-edition"
+    ],
+    "Glnemorangie A tale of the Forest": [
+      "Retailer",
+      "herbal smoke orange oak",
+      "https://craftcellars.ca/products/glenmorangie-a-tale-of-the-forest-46-abv"
+    ],
+    "Still Austin cask strength bourbon": [
+      "Retailer",
+      "cherries mint biscuit cinnamon peach",
+      "https://craftcellars.ca/products/still-austin-cask-strength-bourbon-59-abv"
+    ],
+    "Old Rip Van Winkle 10 yr": [
+      "Producer",
+      "vanilla caramel pecan oak cherries smoke spice",
+      "https://www.buffalotracedistillery.com/our-brands/van-winkle/old-rip-van-winkle-10-year/"
+    ],
+    "Morrison Mac-Talla (red wine barriques)": [
+      "Retailer",
+      "berries herbal smoke cocoa",
+      "https://craftcellars.ca/products/mac-talla-limited-edition-red-wine-barriques-cask-whisky-53-8-abv"
+    ],
+    "Isle of Harris The Hearach": [
+      "Producer",
+      "peat malt apple flowers ginger vanilla leather",
+      "https://www.harrisdistillery.com/pages/the-hearach-core"
+    ],
+    "Isle of Raasay Hebridean single malt": [
+      "Retailer",
+      "peat fruit",
+      "https://craftcellars.ca/products/isle-of-raasay-single-malt-whisky-46-4-abv"
+    ],
+    "Laphroaig Cairdeas white port and madeiras cask": [
+      "Retailer",
+      "cinnamon ginger apple bonfire honey hazelnut oak",
+      "https://craftcellars.ca/products/laphroaig-cairdeas-2023-52-3-abv"
+    ],
+    "Two Brewers Release 37": [
+      "Producer",
+      "mango ginger molasses sugar oak allspice",
+      "https://www.twobrewerswhisky.com/bottles/release-37"
+    ],
+    "Two Brewers Release 41 PX finish": [
+      "Retailer",
+      "sherry oak smoke",
+      "https://craftcellars.ca/products/two-brewers-yukon-single-malt-release-41-43-abv"
+    ],
+    "Bunnahabhain Feis Ile 2023 Canasta Cask": [
+      "Retailer",
+      "fruit honey nuts spices maple vanilla figs",
+      "https://craftcellars.ca/products/bunnahabhain-feis-ile-2023-canasta-cask-51-2-abv"
+    ],
+    "Rittenhouse Straight Rye": [
+      "Retailer",
+      "spice",
+      "https://craftcellars.ca/products/rittenhouse-rye"
+    ],
+    "Arran Signature Series Edition 2 - Barrel Bonfire": [
+      "Producer",
+      "hazelnuts caramel orange vanilla smoke cinnamon oak",
+      "https://www.arranwhisky.com/shop-whiskies/arran-limited-editions/154-arran-single-malt-signature-series-edition-2-barrel-bonfire"
+    ],
+    "Kavalan Solist peated whisky": [
+      "Retailer",
+      "nuts vanilla honey smoke sea apples pears",
+      "https://craftcellars.ca/products/kavalan-solist-peated-single-malt-whisky-54-abv"
+    ],
+    "Glenmorangie Tale of Cake": [
+      "Retailer",
+      "peach honey vanilla almond oak orange",
+      "https://www.htfw.com/glenmorangie-a-tale-of-cake-limited-edition-single-malt-scotch-whisky"
+    ],
+    "Glengoyne White Oak": [
+      "Retailer",
+      "citrus fruit vanilla spice",
+      "https://craftcellars.ca/products/glengoyne-white-oak"
+    ],
+    "Laphroaig Cardeas Lore Cask Strength": [
+      "Retailer",
+      "peat citrus sweet herbal pepper",
+      "https://craftcellars.ca/products/laphroaig-cairdeas-2025"
+    ],
+    "MacAllan 12yr 110 Proof Sherry cask": [
+      "Retailer",
+      "dates cinnamon oak chocolate ginger",
+      "https://craftcellars.ca/products/the-macallan-sherry-oak-12-year-old-110-proof"
+    ],
+    "Arran Signature Series Edition 3 Duero Discovery": [
+      "Producer",
+      "hazelnuts berries oak vanilla fruit",
+      "https://www.arranwhisky.com/signature-series"
+    ],
+    "Glen Allachie 50th anniversary future edition": [
+      "Retailer",
+      "cinnamon pears almonds honey tobacco smoke barley",
+      "https://www.abbeywhisky.com/products/glenallachie-future-edition-billy-walker-50th-anniversary"
+    ],
+    "Dewar’s 21 year Oloroso cask": [
+      "Producer",
+      "cinnamon fruit",
+      "https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process"
+    ],
+    "Dewar’s 27 year Palo Cortado": [
+      "Producer",
+      "floral honey fruit spice",
+      "https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process"
+    ],
+    "Dewar’s 32 year px": [
+      "Producer",
+      "treacle smoke",
+      "https://dewars.bacardilimited.com/en/p/4735/achieving-ultimate-smoothness-dewars-blended-scotch-whisky-introduces-new-double-double-whisky-series-crafted-with-unprecedented-four-step-aging-process"
+    ]
+  },
+  "catalogue": {},
+  "repeatExpressions": [
+    "Glenlivet Master Dist. Reserve",
+    "Glenmorangie Nectar D'Or",
+    "Yamazaki 12"
+  ],
+  "distilleries": [
+    "Aberfeldy",
+    "Aberlour",
+    "Amrut",
+    "Ardbeg",
+    "Ardmore",
+    "Ardnamurchan",
+    "Arran",
+    "Auchentoshan",
+    "Aultmore",
+    "Balblair",
+    "Balmenach",
+    "Balvenie",
+    "Ben Nevis",
+    "Benriach",
+    "Benromach",
+    "Bowmore",
+    "Bruichladdich",
+    "Buffalo Trace",
+    "Bunnahabhain",
+    "Burnt Church",
+    "Caol Ila",
+    "Cardhu",
+    "Chichibu",
+    "Clynelish",
+    "Cragganmore",
+    "Craigellachie",
+    "Daftmill",
+    "Dailuaine",
+    "Dalmore",
+    "Dalwhinnie",
+    "Deanston",
+    "Dingle",
+    "Edradour",
+    "Glen Elgin",
+    "Glen Grant",
+    "Glen Mhor",
+    "Glen Scotia",
+    "Glenallachie",
+    "Glencadam",
+    "Glendronach",
+    "Glenfarclas",
+    "Glenfiddich",
+    "Glengoyne",
+    "Glenkinchie",
+    "Glenlivet",
+    "Glenlossie",
+    "Glenmorangie",
+    "Glenrothes",
+    "Glenturret",
+    "Hellyers Road",
+    "High Coast",
+    "Highland Park",
+    "Inchgower",
+    "Indri",
+    "Isle of Harris",
+    "Isle of Raasay",
+    "Jura",
+    "Kavalan",
+    "Kilchoman",
+    "Lagavulin",
+    "Laphroaig",
+    "Lindores",
+    "Linkwood",
+    "Longmorn",
+    "Macallan",
+    "Macduff",
+    "Miltonduff",
+    "Mortlach",
+    "Oban",
+    "Old Forester",
+    "Old Pulteney",
+    "Pokeno",
+    "Port Ellen",
+    "Rosebank",
+    "Royal Brackla",
+    "Scapa",
+    "Springbank",
+    "Starlight",
+    "Still Austin",
+    "Strathisla",
+    "Talisker",
+    "Tamdhu",
+    "Teaninich",
+    "Tobermory",
+    "Tomatin",
+    "Tomintoul",
+    "Tormore",
+    "Tullibardine",
+    "Waterford",
+    "Yamazaki",
+    "Yoichi"
+  ],
+  "aliases": {
+    "balvennie": "Balvenie",
+    "balvenue": "Balvenie",
+    "bunnahabain": "Bunnahabhain",
+    "glen allachie": "Glenallachie",
+    "glenfarcals": "Glenfarclas",
+    "glnemorangie": "Glenmorangie",
+    "caol isla": "Caol Ila",
+    "craigellaichie": "Craigellachie",
+    "laphoraig": "Laphroaig",
+    "lagavaulin": "Lagavulin",
+    "mcallan": "Macallan",
+    "arbeg": "Ardbeg",
+    "erdradour": "Edradour",
+    "old forrester": "Old Forester",
+    "lindore s": "Lindores",
+    "longrow": "Springbank",
+    "hazelburn": "Springbank",
+    "longtow red": "Springbank",
+    "port charlotte": "Bruichladdich",
+    "octomore": "Bruichladdich",
+    "ledaig": "Tobermory",
+    "ladaig": "Tobermory"
+  }
+}

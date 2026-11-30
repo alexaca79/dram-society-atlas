@@ -1,0 +1,27 @@
+topic,key,choice,reason
+additions,historical form-only,add,"Accept otherwise resolved Form-only additions, including the nine September-November 2026 samples."
+identities,blank answers,omit,"Owner left identities blank; unresolved identities are omitted from accepted ballots, never from raw sources/audit."
+july,2026-07-25,alex,Keep Alex C.'s published four-ballot flight; do not add a separate Mike Happy flight.
+meeting,2023-03-03,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-03-31,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-07-28,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-08-24,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-09-22,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-11-24,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2023-12-15,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-01-26,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-03-22,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-04-26,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-05-31,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-06-21,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-07-26,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-08-23,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-09-20,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-10-25,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2024-12-20,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2025-03-28,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2025-07-25,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2026-05-29,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+meeting,2026-07-25,published,Keep published scores and assignments for this meeting's conflicts; retain differing Form entries in the audit.
+pending,review,0,No pending answers or manual follow-up remain in this owner review.
+sample,unmatched pour,omit,Owner supplied no bottle match; omit the unmatched pour from accepted ballots and retain the source row.

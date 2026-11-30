@@ -1,3 +1,5 @@
+import vocabulary from "./vocabulary.json" with {type: "json"};
+const flavourWords = new Set(Object.values(vocabulary).flatMap(words => words.split(" ")));
 export class HttpError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
@@ -43,6 +45,28 @@ export function validateProduct(bottle, catalog) {
     text(evidence.value, "evidence value", 10000);
     check(["source-label", "reviewed-alias", "verified-relationship", "manual"].includes(evidence.kind ?? "source-label"), "Invalid evidence kind.");
     if (evidence.source) sourceUrl(evidence.source);
+  }
+  if (bottle.manualFields !== undefined) {
+    const editable = ["distilleryId", "distilleryIds", "ageStatement", "ageYears", "abv", "origin", "bottler", "cask", "notes", "flavourTags"];
+    check(Array.isArray(bottle.manualFields) && bottle.manualFields.length <= editable.length
+      && bottle.manualFields.every(field => editable.includes(field)), "Invalid manual field ownership.");
+  }
+  if (bottle.flavourTags !== undefined) {
+    check(Array.isArray(bottle.flavourTags) && bottle.flavourTags.length <= 30
+      && new Set(bottle.flavourTags).size === bottle.flavourTags.length
+      && bottle.flavourTags.every(tag => typeof tag === "string" && flavourWords.has(tag)), "Invalid researched flavour tags.");
+    check(!bottle.flavourTags.length || bottle.flavourSources?.length > 0, "Researched flavour tags require sources.");
+  }
+  if (bottle.flavourSources !== undefined) {
+    check(Array.isArray(bottle.flavourSources) && bottle.flavourSources.length <= 10, "Invalid flavour sources.");
+    for (const source of bottle.flavourSources) sourceUrl(source);
+  }
+  if (bottle.fieldSources !== undefined) {
+    check(bottle.fieldSources && typeof bottle.fieldSources === "object" && !Array.isArray(bottle.fieldSources), "Invalid field sources.");
+    for (const [field, source] of Object.entries(bottle.fieldSources)) {
+      check([...productFields, "origin", "flavourTags"].includes(field), "Invalid field source.");
+      sourceUrl(source);
+    }
   }
 }
 export function validateMeeting(meeting, catalog, publish = false) {

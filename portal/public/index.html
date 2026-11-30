@@ -20,6 +20,7 @@
       <p class="muted">Your password is checked by the server, never stored on your phone.</p>
     </section>
     <section id="desk" hidden>
+      <p id="setup-status" class="muted" role="status"></p>
       <div class="card meeting-picker">
         <label>Resume a meeting<select id="meeting-picker"><option value="">Choose a meeting</option></select></label>
         <form id="new-meeting"><label>New meeting date<input id="meeting-date" type="date" required></label><button>Create meeting</button></form>
@@ -40,6 +41,9 @@
         <div class="card">
           <h3 id="reveal-heading">3. Reveal the bottle</h3>
           <div id="bottle-editor"></div>
+          <p id="research-status" class="muted" role="status"></p>
+          <div id="research-suggestions"></div>
+          <button id="check-research" class="secondary" type="button">Check bottle research</button>
         </div>
         <div class="publish-bar">
           <div><strong id="save-status">Saved</strong><p id="publish-status" role="status"></p></div>

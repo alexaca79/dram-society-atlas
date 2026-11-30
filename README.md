@@ -12,6 +12,18 @@ The [mobile meeting portal](docs/portal-operations.md) provides member/distiller
 
 **Product identities:** [reviewed naming rules](sources/entities.json) and the [lightweight entity model](docs/portal-api.md#lightweight-product-entities) separate whisky releases, brands, distilleries and bottling companies. They support independent/private-label bottlings, contributing distilleries, age/NAS, ABV, geography and release/cask details. Original labels remain available; uncertain producers and releases are flagged, not guessed. Optional editor fields keep routine entry short.
 
+### Downloadable historical data
+
+The [approved historical archive](docs/history-archive.md) contains normalized CSV tables, frozen source exports, an exact approved snapshot/review pair, a data dictionary and reproducible checksums. It covers **168 meetings, 408 samples and 4,057 accepted ratings**, preserving all **3,907 previously published scores**. All 1,495 Form responses remain in the audit, including entries explicitly excluded by the owner.
+
+The [annotated version](archive/annotated) adds reviewed flavour tags and source attribution without changing rating keys or values: **210 samples have profiles; 198 remain explicitly unprofiled**. Unknown bottle details and missing flavour evidence are not invented. Run `python scripts/export_history.py --check` to verify the complete frozen archive.
+
+### Evidence-backed bottle research
+
+The meeting editor supports optional background research using Cloudflare Workers AI and Tavily. A deterministic verifier, not the model, decides whether a sourced field may fill a blank. Exact release matching, verbatim evidence, source agreement and numeric checks are required; manual values and explicitly cleared fields remain protected. Quotes stay private in D1; public data contains only accepted fields, vocabulary tags and attribution URLs.
+
+Research and publishing availability are shown explicitly in the editor. Missing service credentials do not prevent saving a draft and do not trigger a paid upgrade. See [research setup and verification](docs/portal-research.md). A working draft editor or passing fixture tests alone does **not** certify live research, publication acknowledgement or permission to retire Google Sheets.
+
 [![Sample of the whisky analytics dashboard](docs/analytics.png)](https://alexaca79.github.io/dram-society-atlas/#analytics)
 
 ## Explore

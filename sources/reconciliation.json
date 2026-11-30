@@ -17,8 +17,15 @@
     "nck": "Nicholas",
     "nock": "Nicholas"
   },
-  "rolloverDates": ["2024-06-22", "2024-07-27", "2024-10-26", "2025-07-26"],
-  "sampleRows": {"2024-07-26#4": 333},
+  "rolloverDates": [
+    "2024-06-22",
+    "2024-07-27",
+    "2024-10-26",
+    "2025-07-26"
+  ],
+  "sampleRows": {
+    "2024-07-26#4": 333
+  },
   "responses": {
     "2": {
       "action": "exclude",
@@ -72,18 +79,18 @@
     },
     "332": {
       "member": "Mike Pang",
-      "action": "review",
-      "reason": "Mike p completes Mike Pang's 75/78/81 flight, but the first and third bottle-score assignments are reversed between sources. Resolve the name only; keep the score and pour assignment pending."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 75; the Form assignment is not applied."
     },
     "403": {
       "member": "Andy",
-      "action": "review",
-      "reason": "The first-pour 78 would be added to Lindores, but Andy already has 78 recorded for Sakaimonato and has no other Form responses to establish his pour order. Hold the possible additional or misassigned ballot; preserve the published record."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "406": {
       "member": "Tarun",
-      "action": "review",
-      "reason": "This provisional first-pour 80 repeats Tarun's 80 on the other outer bottle, while his third-pour zero conflicts with that existing score. Hold both uncertain outer assignments instead of automatically adding a second 80."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "416": {
       "member": "Tarun",
@@ -102,23 +109,23 @@
     },
     "435": {
       "member": "Breno",
-      "action": "review",
-      "reason": "Reno completes the Breno/Brano 85/90/87 flight. The first and third bottle-score assignments are reversed between sources. Resolve the label within this meeting only; do not choose either score source."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85; the Form assignment is not applied."
     },
     "450": {
       "member": "Tarun",
-      "action": "review",
-      "reason": "Torun follows Tarun and Turon in the same flight. Retain the original zero as a real submitted score, not DNR, but do not overwrite the existing 80 without resolving the bottle-score discrepancy."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 80; the Form assignment is not applied."
     },
     "454": {
       "member": "Vinay",
-      "action": "review",
-      "reason": "Vinau and Vinai complete the named Vinay response's 40/10/92 flight, matching his three recorded values in a different bottle order. Resolve identity only; the rotated assignments remain disputed."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 92; the Form assignment is not applied."
     },
     "461": {
       "member": "Breno",
-      "action": "review",
-      "reason": "Brenno/Brenna share Breno's complete 65/80/80 flight and spelling stem. The sources attach the 65 to different bottles. Resolve the name only; keep the bottle-score assignment pending."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 80; the Form assignment is not applied."
     },
     "462": {
       "member": "Breno",
@@ -127,58 +134,58 @@
     },
     "506": {
       "member": "Breno",
-      "action": "review",
-      "reason": "Brenna completes the two Brenno entries in Breno's 65/80/80 flight. The sources attach the 65 to different bottles. Resolve the name only; keep the bottle-score assignment pending."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 65; the Form assignment is not applied."
     },
     "510": {
       "member": "Vinay",
-      "action": "review",
-      "reason": "Vinau and Vinai complete the named Vinay response's 40/10/92 flight, matching his three recorded values in a different bottle order. Resolve identity only; the rotated assignments remain disputed."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 40; the Form assignment is not applied."
     },
     "535": {
       "member": "Davin De KERGOMMEAUX",
-      "action": "review",
-      "reason": "This Davon 80 and response 548's 76 match Davin's two recorded values in a different bottle order; Devon has no recorded ballot in this meeting. Resolve only these two corroborated labels and hold their assignments. The earlier unmatched 70 remains an unresolved identity."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 76; the Form assignment is not applied."
     },
     "536": {
       "member": "Nicholas",
-      "action": "review",
-      "reason": "The other Nicholas responses in this flight have conflicting bottle assignments, and this 74 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "538": {
       "member": "Josh",
-      "action": "review",
-      "reason": "The other Josh responses in this flight have conflicting bottle assignments, and this 84 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "539": {
       "member": "Howard",
-      "action": "review",
-      "reason": "The longer submitted label explicitly names Howard and complements the first pour submitted as Howard. The two recorded values appear in a different bottle order. Hold this response rather than adding a ballot to a potentially wrong bottle."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "548": {
       "member": "Davin De KERGOMMEAUX",
-      "action": "review",
-      "reason": "This Davon 76 and response 535's 80 match Davin's two recorded values in a different bottle order; Devon has no recorded ballot in this meeting. Resolve only these two corroborated labels and hold their assignments. The earlier unmatched 70 remains an unresolved identity."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "553": {
       "member": "Alex P",
-      "action": "review",
-      "reason": "The other Alex P responses in this flight have conflicting bottle assignments, and this 76 is already recorded for him on another bottle. Hold the provisional additional ballot until the complete flight is reconciled."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "572": {
       "member": "Howard",
-      "action": "review",
-      "reason": "The repeated descriptor follows the fuller label naming Howard in this flight. The 94 has no unambiguous legacy bottle match after the earlier two assignments disagree. Resolve identity only and retain the original response for review."
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78; the Form assignment is not applied."
     },
     "582": {
       "member": "Trevor",
-      "action": "review",
-      "reason": "Trevor's 70/75/80 Form flight matches his published Honey Barrel/Rock Hill/Rittenhouse values, but global sample 1 maps to Double Oaked. The additional 70 could be a genuine equal score or an outer-bottle misassignment; retain it for review rather than assuming both votes."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "584": {
       "member": "Alex L",
-      "action": "review",
-      "reason": "Alex L's 80/88/75 Form flight matches his published Honey Barrel/Rock Hill/Rittenhouse values, but global sample 1 maps to Double Oaked. The additional 80 could be a genuine equal score or an outer-bottle misassignment; retain it for review rather than assuming both votes."
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: not part of the published record; retained in the audit only."
     },
     "614": {
       "action": "keep-legacy",
@@ -261,24 +268,24 @@
       "reason": "Exact repeat of response 1235: Nick, resolved as Nicholas, on 2026-03-28 sample 2, score 74. Retain response 1235 and the existing legacy ballot; keep this repeated source row in the audit report."
     },
     "1347": {
-      "member": "Mike Happy",
-      "action": "review",
-      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
+      "member": "Alex C.",
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: retain the published July 25 2026 attribution to Alex C.; do not add the Form flight separately."
     },
     "1348": {
-      "member": "Mike Happy",
-      "action": "review",
-      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
+      "member": "Alex C.",
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: retain the published July 25 2026 attribution to Alex C.; do not add the Form flight separately."
     },
     "1363": {
-      "member": "Mike Happy",
-      "action": "review",
-      "reason": "This provisional Mike Happy 83 matches the same sample's published Alex C. 83, and their complete 79/10/83/87 flights coincide. Hold the addition with the other three responses until attribution is resolved; keep the existing published ballot."
+      "member": "Alex C.",
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: retain the published July 25 2026 attribution to Alex C.; do not add the Form flight separately."
     },
     "1377": {
-      "member": "Mike Happy",
-      "action": "review",
-      "reason": "Meeting-scoped identity from the explicit Mike happy third-pour label. The complete 79/10/83/87 Form flight is credited to Alex C. in the worksheet. Do not merge those people, move published scores or add duplicate ballots without resolving the attribution."
+      "member": "Alex C.",
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: retain the published July 25 2026 attribution to Alex C.; do not add the Form flight separately."
     },
     "1379": {
       "member": "Satoshi (Brian)",
@@ -329,17 +336,487 @@
       "member": "Mike C",
       "action": "use-form",
       "reason": "Retain the explicitly submitted Mike C label and 70-point third pour. This completes the meeting-scoped Mike sequence without creating a global alias for the ambiguous name Mike."
+    },
+    "5": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 70 rather than the Form 60."
+    },
+    "31": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 87 rather than the Form 78."
+    },
+    "41": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 87; retained in the audit."
+    },
+    "56": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 87."
+    },
+    "130": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 75 rather than the Form 83."
+    },
+    "145": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 85."
+    },
+    "154": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 85; retained in the audit."
+    },
+    "146": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 84."
+    },
+    "153": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 84; retained in the audit."
+    },
+    "147": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 82."
+    },
+    "152": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 82; retained in the audit."
+    },
+    "148": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 86."
+    },
+    "151": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 86; retained in the audit."
+    },
+    "184": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 86; retained in the audit."
+    },
+    "185": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 86."
+    },
+    "220": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 68 rather than the Form 78."
+    },
+    "226": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 25."
+    },
+    "228": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 87."
+    },
+    "229": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 88 rather than the Form 68."
+    },
+    "232": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 80 rather than the Form 70."
+    },
+    "233": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 88 rather than the Form 63."
+    },
+    "235": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 63 rather than the Form 88."
+    },
+    "236": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 70 rather than the Form 80."
+    },
+    "239": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 68 rather than the Form 88."
+    },
+    "240": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 87 rather than the Form 85."
+    },
+    "242": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 25 rather than the Form 85."
+    },
+    "248": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 68."
+    },
+    "256": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 86 rather than the Form 89."
+    },
+    "268": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 90 rather than the Form 85."
+    },
+    "272": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 90."
+    },
+    "276": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 89 rather than the Form 86."
+    },
+    "295": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 82 rather than the Form 2."
+    },
+    "304": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 81 rather than the Form 75."
+    },
+    "315": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 77 rather than the Form 60."
+    },
+    "343": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 60 rather than the Form 77."
+    },
+    "363": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 80."
+    },
+    "374": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 80; retained in the audit."
+    },
+    "364": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 79 rather than the Form 76."
+    },
+    "390": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 87 rather than the Form 85."
+    },
+    "393": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 81 rather than the Form 78."
+    },
+    "405": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 70 rather than the Form 82."
+    },
+    "407": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 85."
+    },
+    "408": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 90 rather than the Form 75."
+    },
+    "409": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 81 rather than the Form 45."
+    },
+    "432": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 75 rather than the Form 90."
+    },
+    "433": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 45 rather than the Form 81."
+    },
+    "438": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 81."
+    },
+    "449": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 82 rather than the Form 70."
+    },
+    "451": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 90 rather than the Form 50."
+    },
+    "452": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 81 rather than the Form 90."
+    },
+    "453": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 10 rather than the Form 40."
+    },
+    "468": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 88 rather than the Form 75."
+    },
+    "475": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 62 rather than the Form 80."
+    },
+    "476": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 82 rather than the Form 62."
+    },
+    "479": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 55 rather than the Form 70."
+    },
+    "480": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 55."
+    },
+    "487": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 81 rather than the Form 68."
+    },
+    "488": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 79 rather than the Form 81."
+    },
+    "493": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 68 rather than the Form 79."
+    },
+    "497": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 70 rather than the Form 85."
+    },
+    "499": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 85; retained in the audit."
+    },
+    "507": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 85."
+    },
+    "503": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 75 rather than the Form 88."
+    },
+    "513": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 50 rather than the Form 81."
+    },
+    "528": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 84 rather than the Form 78."
+    },
+    "529": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 84 rather than the Form 85."
+    },
+    "531": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 74 rather than the Form 78."
+    },
+    "532": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 80."
+    },
+    "552": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 76 rather than the Form 78."
+    },
+    "573": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 91."
+    },
+    "575": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 68."
+    },
+    "578": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 78 rather than the Form 83."
+    },
+    "622": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 91 rather than the Form 92."
+    },
+    "631": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 92 rather than the Form 91."
+    },
+    "659": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 86 rather than the Form 75."
+    },
+    "666": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 75 rather than the Form 86."
+    },
+    "718": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 75; retained in the audit."
+    },
+    "725": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 75."
+    },
+    "784": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 92."
+    },
+    "798": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 92; retained in the audit."
+    },
+    "790": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 91; retained in the audit."
+    },
+    "792": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 91."
+    },
+    "891": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 85 rather than the Form 84."
+    },
+    "962": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 85; retained in the audit."
+    },
+    "963": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 85."
+    },
+    "969": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: repeated submission; keep the published 48."
+    },
+    "973": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: repeated submission superseded by the published 48; retained in the audit."
+    },
+    "1284": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 86 rather than the Form 87."
+    },
+    "1350": {
+      "action": "keep-legacy",
+      "reason": "Owner history review 2026-11-30: keep the published 1 rather than the Form 0."
+    },
+    "12": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Sandra' could not be identified; not added to the published record."
+    },
+    "15": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "17": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: the pour number cannot be matched to a bottle with certainty; not added."
+    },
+    "18": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Steve b' could not be identified; not added to the published record."
+    },
+    "21": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "32": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "44": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "48": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "132": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mike h' could not be identified; not added to the published record."
+    },
+    "413": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Mandeep' could not be identified; not added to the published record."
+    },
+    "417": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Fran' could not be identified; not added to the published record."
+    },
+    "431": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'France' could not be identified; not added to the published record."
+    },
+    "534": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Davon' could not be identified; not added to the published record."
+    },
+    "711": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Gab' could not be identified; not added to the published record."
+    },
+    "954": {
+      "action": "exclude",
+      "reason": "Owner history review 2026-11-30: 'Jj' could not be identified; not added to the published record."
     }
   },
   "newSamples": [
-    {"date":"2026-09-25","number":1,"name":"Springbank 100 Proof 5 Year","distillery":"Springbank","ageYears":5},
-    {"date":"2026-09-25","number":2,"name":"Longrow 100 Proof","distillery":"Springbank"},
-    {"date":"2026-09-25","number":3,"name":"Teeling Wonders of Wood #4","distillery":"Teeling","cask":"Carpathian Oak"},
-    {"date":"2026-10-30","number":1,"name":"Glenallachie Sinteis - French Virgin Oak and Oloroso","distillery":"Glenallachie","cask":"French Virgin Oak and Oloroso"},
-    {"date":"2026-10-30","number":2,"name":"Glenallachie Sinteis - Scottish Virgin Oak and Oloroso","distillery":"Glenallachie","cask":"Scottish Virgin Oak and Oloroso"},
-    {"date":"2026-10-30","number":3,"name":"Glenallachie Sinteis - Chinquapin and PX","distillery":"Glenallachie","cask":"Chinquapin and PX"},
-    {"date":"2026-10-30","number":4,"name":"Yamazakura Asaka Sakura Cask","source":"https://dekanta.com/products/yamazakura-asaka-sakura-cask"},
-    {"date":"2026-11-27","number":1,"name":"Cadenhead Malt Festival Glenlossie 17 Year Bourbon Hogshead","distillery":"Glenlossie","ageYears":17,"bottler":"Cadenhead","cask":"Bourbon Hogshead"},
-    {"date":"2026-11-27","number":2,"name":"Ardbeg 10 Cask Strength","distillery":"Ardbeg","ageYears":10}
+    {
+      "date": "2026-09-25",
+      "number": 1,
+      "name": "Springbank 100 Proof 5 Year",
+      "distillery": "Springbank",
+      "ageYears": 5
+    },
+    {
+      "date": "2026-09-25",
+      "number": 2,
+      "name": "Longrow 100 Proof",
+      "distillery": "Springbank"
+    },
+    {
+      "date": "2026-09-25",
+      "number": 3,
+      "name": "Teeling Wonders of Wood #4",
+      "distillery": "Teeling",
+      "cask": "Carpathian Oak"
+    },
+    {
+      "date": "2026-10-30",
+      "number": 1,
+      "name": "Glenallachie Sinteis - French Virgin Oak and Oloroso",
+      "distillery": "Glenallachie",
+      "cask": "French Virgin Oak and Oloroso"
+    },
+    {
+      "date": "2026-10-30",
+      "number": 2,
+      "name": "Glenallachie Sinteis - Scottish Virgin Oak and Oloroso",
+      "distillery": "Glenallachie",
+      "cask": "Scottish Virgin Oak and Oloroso"
+    },
+    {
+      "date": "2026-10-30",
+      "number": 3,
+      "name": "Glenallachie Sinteis - Chinquapin and PX",
+      "distillery": "Glenallachie",
+      "cask": "Chinquapin and PX"
+    },
+    {
+      "date": "2026-10-30",
+      "number": 4,
+      "name": "Yamazakura Asaka Sakura Cask",
+      "source": "https://dekanta.com/products/yamazakura-asaka-sakura-cask"
+    },
+    {
+      "date": "2026-11-27",
+      "number": 1,
+      "name": "Cadenhead Malt Festival Glenlossie 17 Year Bourbon Hogshead",
+      "distillery": "Glenlossie",
+      "ageYears": 17,
+      "bottler": "Cadenhead",
+      "cask": "Bourbon Hogshead"
+    },
+    {
+      "date": "2026-11-27",
+      "number": 2,
+      "name": "Ardbeg 10 Cask Strength",
+      "distillery": "Ardbeg",
+      "ageYears": 10
+    }
   ]
 }

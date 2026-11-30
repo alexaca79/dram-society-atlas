@@ -59,6 +59,50 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(clean["meetings"][0]["samples"][0]["bottle"]["profile"], {"Fruit": ["pear"], "Sweet": ["honey"]})
         self.assertEqual(read_models(clean), read_models(data))
 
+    def test_verified_flavours_round_trip_without_private_evidence(self):
+        data = fixture()
+        bottle = data["meetings"][0]["samples"][0]["bottle"]
+        bottle.update(notes="", flavourTags=["vanilla", "pear"],
+                      flavourSources=["https://producer.example/bottle", "https://retailer.example/bottle"],
+                      fieldSources={"abv": "https://producer.example/bottle"},
+                      manualFields=["notes"], research={"quote": "PRIVATE RESEARCH QUOTE"})
+        bottle["evidence"] = {"abv": {"value": "46", "kind": "manual",
+                                    "source": "https://producer.example/bottle", "quote": "PRIVATE RESEARCH QUOTE"}}
+        before = copy.deepcopy(data["meetings"][0]["samples"][0]["ratings"])
+        ledger, _ = read_models(data)
+        row = ledger["tastings"][0]
+        self.assertEqual(row["profile"], {"Sweet": ["vanilla"], "Fruit": ["pear"]})
+        self.assertEqual(row["sourceKind"], "Verified research")
+        self.assertEqual(row["flavourSources"], bottle["flavourSources"])
+        public = public_snapshot(data)
+        for secret in ("PRIVATE RESEARCH QUOTE", "manualFields", '"research"', '"quote"'):
+            self.assertNotIn(secret, json.dumps(public))
+            self.assertNotIn(secret, json.dumps(ledger))
+        self.assertEqual(read_models(public), read_models(data))
+        self.assertEqual(public["meetings"][0]["samples"][0]["ratings"], before)
+
+    def test_manual_notes_take_precedence_over_researched_flavours(self):
+        data = fixture()
+        bottle = data["meetings"][0]["samples"][0]["bottle"]
+        bottle.update(flavourTags=["peat"], flavourSources=["https://producer.example/bottle"])
+        row = read_models(data)[0]["tastings"][0]
+        self.assertEqual(row["profile"], {"Fruit": ["pear"], "Sweet": ["honey"]})
+        self.assertNotIn("flavourSources", row)
+        self.assertNotIn("flavourTags", public_snapshot(data)["meetings"][0]["samples"][0]["bottle"])
+
+    def test_research_annotations_require_known_tags_and_safe_attribution(self):
+        for updates in (
+            {"flavourTags": ["invented"]}, {"flavourTags": ["pear"]},
+            {"flavourTags": ["pear", "pear"], "flavourSources": ["https://producer.example"]},
+            {"flavourTags": ["pear"], "flavourSources": ["javascript:alert(1)"]},
+            {"fieldSources": {"abv": {"url": "https://producer.example", "quote": "private"}}},
+            {"fieldSources": {"password": "https://producer.example"}},
+        ):
+            data = fixture()
+            data["meetings"][0]["samples"][0]["bottle"].update(updates)
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                validate(data)
+
 
 if __name__ == "__main__":
     unittest.main()
