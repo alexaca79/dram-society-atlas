@@ -61,12 +61,12 @@ jobs:
         run: python scripts/publish.py build --source "$LEDGER_DATA_SOURCE" --publication-id "$PUBLICATION_ID" --input "$RUNNER_TEMP/approved.json"
       - name: Save only changed public aggregates
         run: |
-          if [[ -n "$(git status --porcelain -- site/data/ledger.json site/data/members.json sources/archive.json sources/catalogue.json)" ]]; then
+          if [[ -n "$(git status --porcelain -- site/data/ledger.json site/data/members.json site/data/history.csv sources/archive.json sources/catalogue.json)" ]]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -- site/data/ledger.json sources/catalogue.json
             if [[ -f sources/archive.json ]]; then
-              git add -- sources/archive.json site/data/members.json
+              git add -- sources/archive.json site/data/members.json site/data/history.csv
             fi
             git commit -m "Refresh club tasting aggregates"
             git push origin HEAD:main
@@ -162,6 +162,13 @@ jobs:
           REVISION: ${{ needs.refresh.outputs.revision }}
           PAGE_URL: ${{ steps.publish.outputs.page_url }}
         run: python scripts/publish.py status --revision "$REVISION" --state published --verify-url "$PAGE_URL" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Write the cleaned whisky facts back to the portal database
+        if: needs.refresh.outputs.revision != '' && vars.LEDGER_DATA_SOURCE == 'worker'
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+          PORTAL_PIPELINE_TOKEN: ${{ secrets.PORTAL_PIPELINE_TOKEN }}
+          REVISION: ${{ needs.refresh.outputs.revision }}
+        run: python scripts/publish.py writeback --revision "$REVISION"
   report-failure:
     needs: [refresh, deploy]
     if: always() && inputs.publication_id != '' && (needs.refresh.result == 'failure' || needs.deploy.result == 'failure')

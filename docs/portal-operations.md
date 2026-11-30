@@ -75,7 +75,10 @@ in commits, Pages assets, Actions inputs or chat.
 | `GITHUB_TOKEN` | Repository-scoped fine-grained GitHub token with Actions write permission for workflow dispatch |
 
 Use at least 32 random characters for each automation token. Tokens are not the
-shared portal password. Configure the requested password privately:
+shared portal password. Terraform generates `PIPELINE_TOKEN` and `IMPORT_TOKEN`
+(see [infra/README.md](../infra/README.md)); the portal workflow then copies them to
+the Worker with `wrangler secret bulk`, so you never type or see them. Without
+Terraform, create them by hand as above. Configure the requested password privately:
 
 ```powershell
 python scripts\portal_password.py
@@ -87,7 +90,8 @@ existing sessions. If one secret update fails, rerun the command; login remains
 unavailable until both match. Sessions expire, logout revokes the current token,
 and repeated failed login attempts are throttled.
 
-Configure repository **Actions variables**:
+Configure repository **Actions variables** (Terraform manages them when you use
+[infra/](../infra/README.md); otherwise set them by hand):
 
 - `CLOUDFLARE_ACCOUNT_ID`: chosen free account ID.
 - `PORTAL_D1_DATABASE_ID`: real database UUID.
@@ -100,8 +104,10 @@ Configure repository **Actions variables**:
 Configure repository **Actions secrets**:
 
 - `CLOUDFLARE_API_TOKEN`: scoped to the selected account's Workers Scripts and D1
-  editing required by deployment.
+  editing required by deployment. Always created by hand.
 - `PORTAL_PIPELINE_TOKEN`: exactly the Worker `PIPELINE_TOKEN`.
+- `PORTAL_IMPORT_TOKEN`: exactly the Worker `IMPORT_TOKEN`, used only to push it to the
+  Worker.
 
 The portal workflow validates on relevant source changes, and deploys only when
 `PORTAL_ENABLED=true`. The existing ledger workflow retains Pages deployment and
@@ -192,6 +198,17 @@ distilleries, category, ABV, origin and release/cask details. New entities requi
 confirmation. Select release disambiguates bottles with the same display name.
 Editing a known release creates a separate identity, preserving other tastings.
 New names are explicitly entered/confirmed; there is no fuzzy auto-merge.
+
+### Cleaned history in the portal database
+
+The 402 historical whiskies were researched once and the result is kept in
+[`sources/history-decisions.json`](../sources/history-decisions.json). Every publication
+layers it over the Worker's export, and after the site deploys the ledger workflow runs
+`python scripts/publish.py writeback --revision <id>`, so Steve's catalog shows the same
+corrected names, ages, regions and categories as the public site. The Worker accepts that
+call only if every ballot, score and ID is unchanged, and it never overwrites a club-recorded
+ABV or anything Steve edited by hand. D1 Time Travel (see the recovery notes below) is the
+undo if a write-back ever needs reversing.
 
 Apply **all** D1 migrations, including `0002_entities.sql`. It expands the
 existing catalog without losing its rows. No extra service or dependency is

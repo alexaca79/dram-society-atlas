@@ -124,6 +124,19 @@ Use Bearer `PIPELINE_TOKEN`, never a browser cookie, for the following routes:
   matching job after deployment. An optional enriched snapshot must retain every
   ID and accepted ballot, and may update bottle metadata only. Preserve newer
   drafts. Status updates are idempotent and must not regress published jobs.
+- POST `/api/automation/jobs/:id/facts`:
+  `{snapshot, merges?: [{sampleId, from, into}]}`. Allowed only for a `published` job, with a
+  cleaned schema-2 snapshot whose `revision` is that job's ID. It writes cleaned whisky
+  **facts** (name, distilleries, bottling type, age, ABV only where blank, country, region,
+  category, identity issues, evidence and field sources) into `meetings.data`,
+  `meetings.published_data` and the job's snapshot, and inserts any new distilleries. It
+  refuses, and writes nothing, unless the stored ballots are identical: every member, sample,
+  rating, number, revision and brand/bottler link must match (a declared `merge` is the only
+  permitted change of a sample's whisky ID, and the tasting keeps its own notes). It never
+  overwrites a club-recorded ABV or a field Steve has edited by hand, only touches a meeting
+  copy whose revision still equals the snapshot's, never bumps revisions, and validates the
+  whole result before the single transaction. Repeating it changes nothing
+  (`unchanged: true`). The response is `{revision, meetings, samples, distilleries, unchanged}`.
 
 Use a separate Bearer `IMPORT_TOKEN` for one-time initialization:
 
@@ -152,6 +165,23 @@ Python generates:
   request; reject mismatched ledger/member revisions.
 - `sources/archive.json`: a portable, public schema-2 snapshot of approved history,
   with notes replaced by derived short profiles and secrets/drafts excluded.
+- `site/data/history.csv`: the whole approved history in one flat, spreadsheet-safe
+  file (UTF-8 with BOM; one row per ballot, plus one row per unrated tasting; text
+  that a spreadsheet could run as a formula is prefixed with an apostrophe). It is
+  linked from the site footer and, like the other read models, includes meetings
+  added after the archive was frozen.
+
+Every publication is built from `reviewed(snapshot)`: `sources/history-decisions.json`
+is layered over whatever snapshot the pipeline received, whether the Worker's export
+or the committed file. Ballots, scores, whisky IDs and the revision are never
+changed, and the build fails if an unedited reviewed meeting's ballots have moved.
+Whiskies the review never saw (new ones Steve enters) pass through unchanged. The
+acknowledgement step omits the enriched snapshot whenever a decisions file exists (the cleaned
+snapshot would rightly fail the status route's ballot-signature check, which also covers
+distillery IDs), and a following `publish.py writeback` step sends the cleaned facts to the
+`facts` route above. D1, `archive.json`, `ledger.json` and `history.csv` therefore all carry the
+reviewed values, and Steve sees them in the portal. If a write-back is ever rejected, the site
+is already correct and the workflow run is left red so someone looks.
 
 Public pages do not call D1. Source imports and historical conflict reports are
 not deployed. GitHub snapshots are a published-history restore source, not a

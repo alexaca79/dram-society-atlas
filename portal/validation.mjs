@@ -140,6 +140,23 @@ export function validateSnapshot(snapshot) {
   }
   return snapshot;
 }
+// Everything a ballot is: who voted, what they scored, which tasting. Whisky facts are left out on purpose;
+// `moved` maps a sample ID to the bottle ID it was originally filed under, so a merge reads as no change.
+export function ballotCore(snapshot, moved = new Map()) {
+  const pairs = rows => (rows ?? []).map(item => [item.id, item.name]).sort();
+  return JSON.stringify({
+    members: pairs(snapshot.members), brands: pairs(snapshot.brands), organizations: pairs(snapshot.organizations),
+    meetings: snapshot.meetings.map(meeting => [
+      meeting.id, meeting.date, meeting.revision,
+      meeting.samples.map(sample => [
+        sample.id, sample.number, moved.get(sample.id) ?? sample.bottle.id,
+        sample.bottle.brandId ?? null, sample.bottle.bottlerId ?? null, sample.bottle.bottledForId ?? null,
+        sample.averagePolicy ?? "ballots", sample.legacyAvg ?? null, sample.sourceLabel ?? null,
+        sample.ratings.map(rating => [rating.memberId, rating.score]).sort(),
+      ]).sort(),
+    ]).sort(),
+  });
+}
 export function ballotSignature(snapshot) {
   return JSON.stringify({
     members: snapshot.members.map(item => [item.id, item.name]).sort(),

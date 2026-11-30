@@ -14,6 +14,8 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.archive import dumps, public_snapshot, read_models
+from scripts.history_audit import DECISIONS, clean_published
+from scripts.history_csv import history_csv
 from scripts.refresh import EXPORT, ROOT, build as build_legacy, save
 
 
@@ -44,11 +46,12 @@ def build_snapshot(snapshot, root=ROOT, allow_shrink=False):
     public = public_snapshot(snapshot)
     # Run the loss guard before replacing any of the coupled output files.
     save(ledger, root / "site" / "data" / "ledger.json", allow_shrink)
-    for path, data in ((root / "site" / "data" / "members.json", members),
-                       (root / "sources" / "archive.json", public)):
+    for path, data in ((root / "site" / "data" / "members.json", dumps(members)),
+                       (root / "sources" / "archive.json", dumps(public)),
+                       (root / "site" / "data" / "history.csv", "\ufeff" + history_csv(ledger, members))):
         path.parent.mkdir(parents=True, exist_ok=True)
         temporary = path.with_suffix(".tmp")
-        temporary.write_text(dumps(data), encoding="utf-8")
+        temporary.write_text(data, encoding="utf-8", newline="")
         temporary.replace(path)
     return ledger
 
@@ -64,6 +67,14 @@ def output_revision(revision):
 def check_current(revision):
     if api("export").get("revision") != revision:
         raise ValueError("A newer approved publication exists; refusing to deploy a stale revision")
+
+
+def reviewed(source):
+    """Apply the cited whisky-fact review to the snapshot, so a portal that still holds the club's original
+    spellings cannot publish them again. Ballots, whisky IDs and the revision are untouched."""
+    if not DECISIONS.exists():
+        return source
+    return clean_published(source, json.loads(DECISIONS.read_text(encoding="utf-8")))
 
 
 def build(args):
@@ -96,9 +107,25 @@ def build(args):
     else:
         if args.publication_id and source.get("revision") != args.publication_id:
             raise ValueError("Export returned a different publication")
-        ledger = build_snapshot(source)
+        ledger = build_snapshot(reviewed(source))
         output_revision(ledger["revision"])
     print(f"Validated {len(ledger['tastings'])} tastings and {sum(row['votes'] for row in ledger['tastings'])} ratings.")
+
+
+def writeback(revision, root=ROOT):
+    """Give the portal's database the same cleaned whisky facts the site publishes.
+
+    Only facts travel: the Worker refuses anything that changes a ballot, a score, an ID or a club-recorded ABV."""
+    snapshot = json.loads((root / "sources" / "archive.json").read_text(encoding="utf-8"))
+    if snapshot["revision"] != revision:
+        raise ValueError("Checked-out snapshot differs from publication")
+    path = root / "sources" / "history-decisions.json"
+    if not path.exists():
+        return None
+    samples = {sample["id"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
+    merges = [{"sampleId": sample, "from": move["was"], "into": move["into"]}
+              for sample, move in sorted(json.loads(path.read_text(encoding="utf-8")).get("merges", {}).items()) if sample in samples]
+    return api(f"jobs/{revision}/facts", {"snapshot": snapshot, "merges": merges})
 
 
 def verify_deployment(base_url, revision):
@@ -131,6 +158,8 @@ def main():
     status.add_argument("--state", choices=("published", "failed"), required=True)
     status.add_argument("--verify-url")
     status.add_argument("--run-url", required=True)
+    facts = commands.add_parser("writeback", help="send the cleaned whisky facts back to the portal database")
+    facts.add_argument("--revision", required=True)
     args = parser.parse_args()
     if args.command == "build":
         build(args)
@@ -140,6 +169,12 @@ def main():
         return
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,150}", args.revision):
         raise ValueError("Invalid publication revision")
+    if args.command == "writeback":
+        result = writeback(args.revision)
+        print("No decisions file; nothing to write back." if result is None else
+              f"Portal facts written back: {result['meetings']} meetings, {result['samples']} samples, {result['distilleries']} distilleries"
+              + (" (already up to date)." if result["unchanged"] else "."))
+        return
     data = {"status": args.state, "runUrl": args.run_url}
     if args.state == "published":
         if not args.verify_url:
@@ -148,7 +183,10 @@ def main():
         snapshot = json.loads((ROOT / "sources" / "archive.json").read_text(encoding="utf-8"))
         if snapshot["revision"] != args.revision:
             raise ValueError("Checked-out snapshot differs from publication")
-        data["snapshot"] = snapshot
+        # The review corrects whisky facts, which the portal rightly refuses as an "enrichment"; the
+        # approved meetings stay exactly as they were published.
+        if not DECISIONS.exists():
+            data["snapshot"] = snapshot
     else:
         data["error"] = "The publication workflow failed. Open its run for details, then retry."
     api(f"jobs/{args.revision}/status", data)
