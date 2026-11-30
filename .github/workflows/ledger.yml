@@ -68,8 +68,11 @@ jobs:
             if [[ -f sources/archive.json ]]; then
               git add -- sources/archive.json site/data/members.json site/data/history.csv
             fi
-            git commit -m "Refresh club tasting aggregates"
-            git push origin HEAD:main
+            # The CSV is written with CRLF, which git reports as modified until it is normalised on add.
+            if ! git diff --cached --quiet; then
+              git commit -m "Refresh club tasting aggregates"
+              git push origin HEAD:main
+            fi
           fi
       - name: Record the exact published snapshot commit
         id: snapshot

@@ -92,6 +92,37 @@ class PagesTests(unittest.TestCase):
         self.run_script("Save the generated website to gh-pages")
         self.assertEqual(self.run_git(self.remote, "rev-parse", "gh-pages"), second)
 
+    def aggregate_repo(self):
+        """Tracked read models, normalised to LF like the real repository."""
+        self.run_git(self.repo, "config", "core.autocrlf", "false")
+        (self.repo / ".gitattributes").write_text("* text=auto eol=lf\n")
+        for name in ("site/data/ledger.json", "site/data/members.json", "site/data/history.csv",
+                     "sources/archive.json", "sources/catalogue.json"):
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"line one\nline two\n")
+        self.run_git(self.repo, "add", "--all")
+        self.run_git(self.repo, "commit", "-m", "Tracked aggregates")
+        self.run_git(self.repo, "push", "origin", "HEAD:main")
+        return self.run_git(self.repo, "rev-parse", "HEAD")
+
+    def test_aggregates_that_differ_only_by_line_endings_are_not_a_failed_commit(self):
+        head = self.aggregate_repo()
+        # The CSV writer emits CRLF; git reports the file as modified but normalises it back to the commit.
+        (self.repo / "site/data/history.csv").write_bytes(b"line one\r\nline two\r\n")
+        self.run_script("Save only changed public aggregates")
+        self.assertEqual(self.run_git(self.repo, "rev-parse", "HEAD"), head)
+        self.assertEqual(self.run_git(self.remote, "rev-parse", "main"), head)
+
+    def test_changed_aggregates_are_committed_and_pushed(self):
+        head = self.aggregate_repo()
+        (self.repo / "site/data/ledger.json").write_bytes(b"line one\nchanged\n")
+        self.run_script("Save only changed public aggregates")
+        pushed = self.run_git(self.remote, "rev-parse", "main")
+        self.assertNotEqual(pushed, head)
+        self.assertEqual(self.run_git(self.repo, "rev-parse", "HEAD"), pushed)
+        self.assertEqual(self.run_git(self.remote, "show", "main:site/data/ledger.json"), "line one\nchanged")
+
     def test_push_and_manual_always_publish_but_unchanged_schedule_skips(self):
         prefix = 'curl() { cp site/data/ledger.json "$RUNNER_TEMP/live.json"; }\n'
         (self.site / "data").mkdir()
