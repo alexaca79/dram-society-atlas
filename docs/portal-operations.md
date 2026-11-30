@@ -6,10 +6,13 @@ release. Published member names and scores are intentionally public and fetched
 only when a visitor requests their favourites.
 
 **Do not retire Google Forms or Sheets merely because this code is installed.**
-Finish the historical review, provisioning and live publication checks below.
-Until cutover, `LEDGER_DATA_SOURCE` defaults to `legacy`; the existing site and
-worksheet workflow remain operational. No production database ID or credentials
-are included in the repository.
+The approved historical import has been published and acknowledged; this
+deployment uses `LEDGER_DATA_SOURCE=worker`. Pages no longer reads live Sheets.
+Steve's automatic dispatch and live research still need their private provider
+credentials and end-to-end verification before retiring the old entry points.
+New Form responses are not automatically incorporated into the frozen archive.
+For a fresh installation, the source defaults to `legacy` until reviewed cutover.
+No production database ID or credentials are included in the repository.
 
 ## Free-only operation
 
@@ -107,7 +110,10 @@ the deployment artifact, not hardcoded to an unprovisioned account.
 
 ## Reconcile every historical record
 
-Keep original exports outside the repository. Raw CSVs are git-ignored.
+Working exports are git-ignored. The owner-approved frozen source exports are
+intentionally tracked in [the historical archive](history-archive.md), with raw
+bytes, review decisions and checksums preserved. Do not replace that baseline
+with new, unreviewed exports.
 [reconciliation.json](../sources/reconciliation.json) pins their SHA-256 hashes
 and records reviewed meeting/bottle mappings, member aliases and rollover dates.
 When source files change, rerun the audit and review decisions before changing
