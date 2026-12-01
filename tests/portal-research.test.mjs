@@ -7,14 +7,14 @@ import {runResearch, LIMITS, MODEL} from "../portal/research.mjs";
 import {validateSnapshot} from "../portal/validation.mjs";
 
 const bottleName = "Example Reserve Batch B4", url = "https://www.thewhiskyexchange.com/p/123/example";
-const lines = ["ABV: 46%", "Age: 12 years", "Distillery: Example Distillery", "Origin: Scotland",
+const lines = ["ABV: 46%", "Age: 12 years", "Distillery: Example Distillery", "Region: Speyside",
   "Bottler: Independent Company", "Cask: Bourbon", "Nose: pear and honey."];
-const sources = () => [{url, title: bottleName, raw_content: `# ${bottleName}\n${lines.join("\n")}`}];
+const sources = () => [{url, title: `${bottleName} | The Whisky Exchange`, content: `# ${bottleName}\n${lines.join("\n")}`, score: 0.9}];
 const candidates = () => [
   {field: "abv", value: 46, quote: lines[0], url},
   {field: "ageYears", value: 12, quote: lines[1], url},
   {field: "distillery", value: "Example Distillery", quote: lines[2], url},
-  {field: "origin", value: "Scotland", quote: lines[3], url},
+  {field: "origin", value: "Speyside", quote: lines[3], url},
   {field: "bottler", value: "Independent Company", quote: lines[4], url},
   {field: "cask", value: "Bourbon", quote: lines[5], url},
   {field: "flavourTags", value: "pear", quote: "pear", url},
@@ -106,7 +106,7 @@ test("durable enrichment uses public-only bounded requests, persists private evi
   assert.equal(enriched.revision, 2);
   assert.equal(bottle.abv, 46); assert.equal(bottle.ageYears, 12); assert.equal(bottle.ageStatement, "years");
   assert.equal(bottle.distilleryId, "distillery-example"); assert.deepEqual(bottle.distilleryIds, ["distillery-example"]);
-  assert.equal(bottle.origin, "Scotland"); assert.equal(bottle.bottler, "Independent Company"); assert.equal(bottle.cask, "Bourbon");
+  assert.equal(bottle.origin, "Speyside"); assert.equal(bottle.bottler, "Independent Company"); assert.equal(bottle.cask, "Bourbon");
   assert.equal(bottle.notes, ""); assert.deepEqual(bottle.flavourTags, ["honey", "pear"]);
   assert.deepEqual(bottle.flavourSources, [url]); assert.equal(bottle.fieldSources.abv, url);
   assert.notEqual(bottle.id, meeting.samples[0].bottle.id);
@@ -119,7 +119,9 @@ test("durable enrichment uses public-only bounded requests, persists private evi
   assert.match(privateState.auto_fields, /ABV: 46%/);
   assert.equal(h.calls.search.length, 1); assert.equal(h.calls.ai.length, 1);
   const search = h.calls.search[0].body;
-  assert.equal(search.search_depth, "basic"); assert.equal(search.max_results, 3); assert.equal(search.include_raw_content, true);
+  assert.equal(search.search_depth, "basic"); assert.equal(search.max_results, LIMITS.results);
+  assert.equal(search.chunks_per_source, LIMITS.chunks); assert.equal(search.include_raw_content, false);
+  assert.ok(search.query.startsWith(bottleName));
   assert.equal(h.calls.ai[0].model, MODEL); assert.equal(h.calls.ai[0].input.max_tokens, LIMITS.maxTokens);
   const publicInput = JSON.parse(h.calls.ai[0].input.messages[1].content);
   assert.deepEqual(Object.keys(publicInput).sort(), ["bottle", "sources"]);
@@ -192,7 +194,7 @@ test("selecting a researched release carries only authoritative annotations and 
 });
 test("unknown distillery names are safe suggestions and never create catalog entries", async t => {
   const h = await setup(t, {
-    search: () => Response.json({results: [{url, title: bottleName, raw_content: `# ${bottleName}\nDistillery: New Distillery`}]}),
+    search: () => Response.json({results: [{url, title: bottleName, content: `# ${bottleName}\nDistillery: New Distillery`}]}),
     ai: () => ({response: JSON.stringify({candidates: [{field: "distillery", value: "New Distillery", quote: "Distillery: New Distillery", url}]})}),
   });
   const meeting = await draft(h); await h.save(meeting); await h.flush();
@@ -229,7 +231,7 @@ test("daily and monthly budgets defer without spending or attempts, and resume a
     assert.equal(h.calls.search.length, 1);
   }
 });
-test("AI budget retry reuses cached Tavily raw pages rather than spending another credit", async t => {
+test("AI budget retry reuses cached Tavily excerpts rather than spending another credit", async t => {
   const h = await setup(t, {env: {RESEARCH_AI_DAILY_LIMIT: 0}}), meeting = await draft(h);
   await h.save(meeting); await h.flush();
   assert.equal((await h.status(meeting.id)).samples[0].status, "budget_limited");
@@ -328,11 +330,27 @@ test("invalid or fabricated AI output is retried or withheld, never silently app
   assert.equal((await h.status(meeting.id)).samples[0].status, "no_evidence");
   assert.equal((await h.get(meeting.id)).samples[0].bottle.abv, null);
 });
-test("snippet-only search results never reach AI or become trusted evidence", async t => {
-  const h = await setup(t, {search: () => Response.json({results: [{title: bottleName, url, content: "ABV: 46%"}]})}), meeting = await draft(h);
+test("search results about other bottles never reach AI or become evidence", async t => {
+  const h = await setup(t, {search: () => Response.json({results: [
+    {title: "Example Reserve 18 Year Old", url, content: "ABV: 46%"},
+    {title: `${bottleName} Cask Strength`, url, content: "ABV: 58%"},
+    {title: bottleName, url, raw_content: "ABV: 46%"},
+  ]})}), meeting = await draft(h);
   await h.save(meeting); await h.flush();
   assert.equal(h.calls.ai.length, 0);
   assert.equal((await h.status(meeting.id)).samples[0].status, "no_evidence");
+  assert.equal((await h.sql("SELECT COUNT(*) AS n FROM research_reservations WHERE provider='ai'").first()).n, 0);
+});
+test("only matching pages are sent to AI, and OpenAI-style fenced responses are parsed", async t => {
+  const other = {url: "https://shop.example/other", title: "Example Reserve 18 Year Old", content: "ABV: 40%"};
+  const h = await setup(t, {search: () => Response.json({results: [other, ...sources()]}),
+    ai: () => ({choices: [{message: {content: `\`\`\`json\n${JSON.stringify({candidates: candidates()})}\n\`\`\``}}]})});
+  const meeting = await draft(h); await h.save(meeting); await h.flush();
+  const sent = JSON.parse(h.calls.ai[0].input.messages[1].content).sources;
+  assert.deepEqual(sent.map(source => source.url), [url]);
+  assert.equal((await h.status(meeting.id)).samples[0].status, "complete");
+  const bottle = (await h.get(meeting.id)).samples[0].bottle;
+  assert.equal(bottle.abv, 46); assert.equal(bottle.origin, "Speyside");
 });
 test("manual edits during in-flight research preserve explicit blanks and ratings", async t => {
   const started = deferred(), release = deferred();
@@ -346,7 +364,7 @@ test("manual edits during in-flight research preserve explicit blanks and rating
   assert.equal(after.samples[0].bottle.abv, null); assert.equal(after.samples[0].bottle.ageYears, null);
   assert.equal(after.samples[0].bottle.ageStatement, "unknown"); assert.equal(after.samples[0].bottle.notes, "Steve's manual note");
   assert.equal(after.samples[0].bottle.flavourTags, undefined); assert.equal(after.samples[0].ratings[0].score, 99);
-  assert.equal(after.samples[0].bottle.origin, "Scotland");
+  assert.equal(after.samples[0].bottle.origin, "Speyside");
 });
 test("auto-only revision rebase preserves unsaved edits without forcing reload; user conflicts remain 409", async t => {
   const h = await setup(t), meeting = await draft(h), initial = await h.save(meeting);
