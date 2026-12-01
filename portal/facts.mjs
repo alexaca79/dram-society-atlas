@@ -2,8 +2,8 @@ import {HttpError, check, nameKey, validateMeeting, validateSnapshot, ballotCore
 import {expandManual, stripPrivate} from "./research.mjs";
 
 // The cleaning pass may rewrite whisky facts and cited flavour tags, nothing else. Ballots, ratings, IDs and revisions stay as the club recorded them.
-const factFields = ["name", "distilleryId", "distilleryIds", "bottlingType", "ageStatement", "ageYears", "abv", "country", "region", "category", "identityIssues",
-  "flavourTags", "flavourSources"];
+const factFields = ["name", "distilleryId", "distilleryIds", "bottlingType", "ageStatement", "ageYears", "abv", "origin", "country", "region", "category",
+  "identityIssues", "flavourTags", "flavourSources"];
 const keyedFields = ["evidence", "fieldSources"];
 const clone = value => structuredClone(value);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -11,6 +11,8 @@ const conflict = message => new HttpError(409, "conflict", message);
 
 function patchBottle(old, fresh) {
   const owned = expandManual(old.manualFields ?? []), bottle = clone(old);
+  // The editor marks origin, country and region together as "origin" when Steve types any of them.
+  if (owned.has("origin")) { owned.add("country"); owned.add("region"); }
   for (const field of factFields) {
     if (owned.has(field) || fresh[field] === undefined) continue;
     if (field === "identityIssues" && owned.has("distilleryId")) continue;

@@ -112,6 +112,20 @@ test("cited flavour tags reach the portal, but never over Steve's own notes or h
     assert.equal(kept.category, "single-malt");
   }
 });
+test("the tidied origin label reaches the portal, but never over a place Steve typed himself", () => {
+  const tidied = () => {
+    const w = world();
+    for (const meeting of w.cleaned.meetings) Object.assign(meeting.samples[0].bottle, {origin: "Speyside"});
+    return w;
+  };
+  const stored = w => plan(w).patches.find(patch => patch.id === "meeting-example").data.samples[0].bottle;
+  assert.deepEqual([stored(tidied()).origin, stored(tidied()).country, stored(tidied()).region], ["Speyside", "Scotland", "Speyside"]);
+  const w = tidied();
+  Object.assign(w.rows[0].data.samples[0].bottle, {manualFields: ["origin"], origin: "Highlands", country: "", region: ""});
+  const kept = stored(w);
+  assert.deepEqual([kept.origin, kept.country, kept.region], ["Highlands", "", ""]);
+  assert.equal(kept.category, "single-malt");
+});
 test("planning twice is a no-op, and the cleaned snapshot must be internally consistent", () => {
   const w = world(), first = plan(w);
   const after = {...w.existing, distilleries: [...w.existing.distilleries, ...first.created]};

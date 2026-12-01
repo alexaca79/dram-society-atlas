@@ -42,7 +42,6 @@ FIELD_NAMES = {"age": ("ageStatement", "ageYears"), "distillery": ("distilleryId
 EVIDENCE_NAMES = {"age": ("ageStatement", "ageYears"), "distillery": ("distillery",)}
 DISTILLERY_KINDS = ("single", "multiple", "blend", "undisclosed")
 DISTILLERY_ISSUES = ("Distillery unknown or undisclosed", "Multiple distilleries named")
-RESEARCH_KEYS = ("name", "status", "fields", "evidence", "unresolved", "notes")
 STATUSES = ("verified", "corrected", "partial", "unresolved")
 MISSING = object()
 # The portal's vocabulary (portal/vocabulary.json), so a written-back tag always passes the Worker's validation.
@@ -205,6 +204,39 @@ def settle_flavour(bottle, decision):
     return entry
 
 
+# The club's "origin / style" vocabulary: a Scotch region (Islands written "Island"), "Blend" for a blended Scotch,
+# "Bourbon" or "American" for US whiskey, otherwise the country.
+ORIGIN_SPELLINGS = {"speyside": "Speyside", "highland": "Highland", "highlands": "Highland", "islay": "Islay", "island": "Island",
+                    "islands": "Island", "campbeltown": "Campbeltown", "lowland": "Lowland", "lowlands": "Lowland", "blend": "Blend",
+                    "blended": "Blend", "bourbon": "Bourbon", "american": "American", "amercian": "American", "irish": "Ireland",
+                    "ireland": "Ireland", "canadian": "Canada", "canada": "Canada", "japanese": "Japan", "japan": "Japan"}
+SCOTCH_LABELS = frozenset(("Speyside", "Highland", "Islay", "Island", "Campbeltown", "Lowland", "Blend"))
+US_LABELS = frozenset(("Bourbon", "American"))
+
+
+def origin_from_facts(bottle):
+    country, region, category = bottle.get("country") or "", bottle.get("region") or "", bottle.get("category") or ""
+    if country == "Scotland":
+        if category.startswith("blended") and len(bottle.get("distilleryIds") or []) != 1:
+            return "Blend"
+        return {"Islands": "Island"}.get(region, region)
+    if country == "United States":
+        return "Bourbon" if category == "bourbon" else "American"
+    return country
+
+
+def tidy_origin(bottle):
+    """The club's origin label in its own vocabulary. A blank is derived from the cleaned facts, and a Scotch region or
+    US style label that the cited facts contradict follows them. Any other label the club chose (e.g. Spain) is kept."""
+    label = " ".join(str(bottle.get("origin") or "").split())
+    label = ORIGIN_SPELLINGS.get(label.casefold(), label)
+    derived = origin_from_facts(bottle)
+    if not label or (derived and (label in SCOTCH_LABELS and bottle.get("country") == "Scotland" or
+                                  label in US_LABELS and bottle.get("country") == "United States")):
+        return derived or label
+    return label
+
+
 def apply(snapshot, decisions):
     """Return (cleaned snapshot, one log entry per whisky field decided). The revision is kept, so a
     cleaned portal snapshot still names the publication it came from."""
@@ -215,20 +247,20 @@ def apply(snapshot, decisions):
         for sample in meeting["samples"]:
             bottle = sample["bottle"]
             decision = decisions.get("whiskies", {}).get(bottle["id"])
-            if decision is None or decision.get("mergeInto"):
-                continue
-            for group in GROUPS:
-                entry = settle(result, bottle, decision, group, keep)
+            if decision is not None and not decision.get("mergeInto"):
+                for group in GROUPS:
+                    entry = settle(result, bottle, decision, group, keep)
+                    if entry and bottle["id"] not in seen:
+                        log.append(entry)
+                entry = settle_flavour(bottle, decision)
                 if entry and bottle["id"] not in seen:
                     log.append(entry)
-            entry = settle_flavour(bottle, decision)
-            if entry and bottle["id"] not in seen:
-                log.append(entry)
-            for rule in decision.get("resolveIssues", []):
-                bottle["identityIssues"] = [issue for issue in bottle.get("identityIssues", []) if rule["match"] not in issue]
-            if decision.get("rename"):
-                bottle["name"] = decision["rename"]["to"]
-            seen.add(bottle["id"])
+                for rule in decision.get("resolveIssues", []):
+                    bottle["identityIssues"] = [issue for issue in bottle.get("identityIssues", []) if rule["match"] not in issue]
+                if decision.get("rename"):
+                    bottle["name"] = decision["rename"]["to"]
+                seen.add(bottle["id"])
+            bottle["origin"] = tidy_origin(bottle)
     survivors = {sample["bottle"]["id"]: sample["bottle"] for meeting in result["meetings"] for sample in meeting["samples"]}
     for meeting in result["meetings"]:
         for sample in meeting["samples"]:
@@ -258,8 +290,8 @@ def merge_map(snapshot, decisions):
 def clean_published(snapshot, decisions):
     """Layer the reviewed decisions over any approved snapshot, whatever its source, so each publication stays clean.
 
-    Whiskies the decisions do not mention (new ones Steve enters) pass through untouched. Meetings edited since
-    the review are free to change; an unedited meeting whose ballots moved is a hard error."""
+    Whiskies the decisions do not mention (new ones Steve enters) only get their origin label tidied into the club's
+    vocabulary. Meetings edited since the review are free to change; an unedited meeting whose ballots moved is a hard error."""
     drift = [problem for problem in ballot_drift(snapshot, decisions.get("ballots", {}), decisions.get("merges")) if not problem.endswith("was removed")]
     if drift:
         raise ValueError("Reviewed ballots changed: " + "; ".join(drift[:5]))
@@ -340,9 +372,11 @@ def findings(snapshot, decisions, log=None):
         for issue in bottle.get("identityIssues", []):
             items.append(finding("BLOCKER", "open-issue", bottle, issue, "open-issue"))
         researched = unproven(decision)
+        # A blend draws on several distilleries and regions, so a single Scotch region does not apply to it.
+        regional = bottle.get("country") == "Scotland" and not str(bottle.get("category", "")).startswith("blended")
         needs = {"abv": bottle.get("abv") is None, "ageStatement": bottle.get("ageStatement", "unknown") == "unknown",
                  "category": bottle.get("category", "unknown") == "unknown", "bottlingType": bottle.get("bottlingType", "unknown") == "unknown",
-                 "country": not bottle.get("country"), "region": bottle.get("country") == "Scotland" and not bottle.get("region"),
+                 "country": not bottle.get("country"), "region": regional and not bottle.get("region"),
                  "distillery": not bottle.get("distilleryIds") and "distilleryId" not in bottle.get("evidence", {})}
         for field, missing in needs.items():
             if missing:
@@ -442,7 +476,9 @@ def flavour_problems(wid, note):
 
 
 def import_research(snapshot, decisions, paths):
-    """Merge agent batch results; curation keys (accept, acknowledge, resolveIssues) are never overwritten."""
+    """Fold agent batch results into the decisions. A follow-up batch that researched only the gaps adds its fields
+    and evidence to what is already there; it never drops a fact an earlier batch proved. A field it filled or retried
+    replaces that field's old unresolved note. Curation keys (accept, acknowledge, resolveIssues) are never overwritten."""
     bottles = {sample["bottle"]["id"]: sample["bottle"] for meeting in snapshot["meetings"] for sample in meeting["samples"]}
     names = {row["id"]: row["name"] for row in snapshot["distilleries"]}
     whiskies = decisions.setdefault("whiskies", {})
@@ -450,7 +486,17 @@ def import_research(snapshot, decisions, paths):
         for row in read_json(path)["results"]:
             bottle = bottles[row["whiskyId"]]
             entry = whiskies.setdefault(row["whiskyId"], {})
-            entry.update({key: row[key] for key in RESEARCH_KEYS[1:] if key in row})
+            fields, evidence = row.get("fields", {}), row.get("evidence", {})
+            settled = set(fields) | {item["field"] for item in row.get("unresolved", [])}
+            entry["unresolved"] = [item for item in entry.get("unresolved", []) if item["field"] not in settled] + row.get("unresolved", [])
+            entry.setdefault("fields", {}).update(fields)
+            entry.setdefault("evidence", {}).update(evidence)
+            if row.get("notes") and row["notes"] not in entry.get("notes", ""):
+                entry["notes"] = (entry.get("notes", "") + " | " + row["notes"]).strip(" |")
+            if row.get("status") == "corrected" or "status" not in entry:
+                entry["status"] = row.get("status", "partial")
+            if entry["status"] == "unresolved" and entry["fields"]:
+                entry["status"] = "partial"
             entry["name"] = bottle["name"]
             entry.setdefault("club", {
                 "abv": bottle.get("abv"), "ageStatement": bottle.get("ageStatement"), "ageYears": bottle.get("ageYears"),
