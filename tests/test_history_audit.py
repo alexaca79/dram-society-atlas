@@ -169,6 +169,18 @@ class FindingTests(unittest.TestCase):
                                 ("missing-ageStatement", "Mystery Blend"), ("missing-abv", "Fresh 10"), ("missing-category", "Fresh 10"),
                                 ("missing-bottlingType", "Fresh 10"), ("missing-country", "Fresh 10")})
 
+    def test_a_blended_scotch_needs_no_single_region(self):
+        value = decisions()
+        value["whiskies"]["w-blend"]["fields"]["country"] = "Scotland"
+        value["whiskies"]["w-blend"]["evidence"]["country"] = proof("A blended Scotch whisky")
+        cleaned, log = audit.apply(snapshot(), value)
+        codes = {item["code"] for item in audit.findings(cleaned, value, log) if item["name"] == "Mystery Blend"}
+        self.assertNotIn("missing-region", codes)
+        value["whiskies"]["w-blend"]["fields"]["category"] = "single-malt"
+        value["whiskies"]["w-blend"]["accept"] = ["category"]
+        cleaned, log = audit.apply(snapshot(), value)
+        self.assertIn("missing-region", {item["code"] for item in audit.findings(cleaned, value, log) if item["name"] == "Mystery Blend"})
+
     def test_researched_but_unprovable_is_not_an_unresolved_gap(self):
         value = decisions()
         value["whiskies"]["w-new"]["unresolved"] = [{"field": field, "why": "No page lists it"} for field in ("abv", "category", "bottlingType", "country")]
@@ -234,6 +246,13 @@ class PublishedOverlayTests(unittest.TestCase):
         cleaned = audit.clean_published(portal, self.pinned())
         self.assertEqual(cleaned["meetings"][2]["samples"][0]["bottle"], portal["meetings"][2]["samples"][0]["bottle"])
 
+    def test_a_new_whiskys_origin_is_written_the_clubs_way(self):
+        portal = snapshot()
+        portal["meetings"].append({"id": "m3", "date": "2024-03-01", "revision": 1, "samples": [
+            sample(1, bottle("w-later", "Later 15", origin=" irish ", country="Ireland"), prefix="c")]})
+        cleaned = audit.clean_published(portal, self.pinned())
+        self.assertEqual(cleaned["meetings"][2]["samples"][0]["bottle"]["origin"], "Ireland")
+
     def test_an_edited_meeting_may_change_but_a_silently_altered_one_may_not(self):
         portal = snapshot()
         portal["meetings"][0]["samples"][0]["ratings"][0]["score"] = 99
@@ -262,6 +281,39 @@ class PublishedOverlayTests(unittest.TestCase):
                 self.assertIs(publish.reviewed(portal), portal)
                 path.write_text(json.dumps(self.pinned()), encoding="utf-8")
                 self.assertEqual(publish.reviewed(portal)["meetings"][0]["samples"][0]["bottle"]["country"], "Scotland")
+
+
+class OriginTests(unittest.TestCase):
+    def origin(self, **fields):
+        return audit.tidy_origin(bottle("w", "W", **fields))
+
+    def test_spellings_become_the_clubs_labels(self):
+        self.assertEqual(self.origin(origin="Amercian", country="United States", category="single-malt"), "American")
+        self.assertEqual(self.origin(origin="irish", country="Ireland"), "Ireland")
+        self.assertEqual(self.origin(origin="  Speyside ", country="Scotland", region="Speyside"), "Speyside")
+
+    def test_a_blank_origin_comes_from_the_cleaned_facts(self):
+        self.assertEqual(self.origin(country="Scotland", region="Islands", category="single-malt", distilleryIds=["d"]), "Island")
+        self.assertEqual(self.origin(country="Scotland", category="blended"), "Blend")
+        self.assertEqual(self.origin(country="United States", category="bourbon"), "Bourbon")
+        self.assertEqual(self.origin(country="Japan"), "Japan")
+        self.assertEqual(self.origin(), "")
+
+    def test_a_region_label_follows_the_cited_region(self):
+        self.assertEqual(self.origin(origin="Highland", country="Scotland", region="Islands", category="single-malt", distilleryIds=["d"]), "Island")
+        self.assertEqual(self.origin(origin="Highland", country="Scotland", region="Highland", category="blended"), "Blend")
+        self.assertEqual(self.origin(origin="Speyside", country="Scotland", region="Speyside", category="blended-malt", distilleryIds=["d"]), "Speyside")
+        self.assertEqual(self.origin(origin="Bourbon", country="United States", category="rye"), "American")
+
+    def test_a_label_the_facts_do_not_cover_is_kept(self):
+        self.assertEqual(self.origin(origin="Spain", country="Spain"), "Spain")
+        self.assertEqual(self.origin(origin="Highland", country="Scotland"), "Highland")
+        self.assertEqual(self.origin(origin="Speyside"), "Speyside")
+
+    def test_tidying_twice_changes_nothing(self):
+        item = bottle("w", "W", origin="Highland", country="Scotland", region="Islands", category="single-malt", distilleryIds=["d"])
+        item["origin"] = audit.tidy_origin(item)
+        self.assertEqual(audit.tidy_origin(item), item["origin"])
 
 
 class OwnerDecisionTests(unittest.TestCase):
@@ -471,6 +523,27 @@ class LedgerTests(unittest.TestCase):
             merged = audit.import_research(snapshot(), value, [path])["whiskies"]["w-new"]
         self.assertEqual((merged["accept"], merged["status"], merged["name"]), (["abv"], "partial", "Fresh 10"))
         self.assertEqual(merged["club"]["ageStatement"], "unknown")
+
+    def test_a_gap_batch_adds_to_what_earlier_research_proved(self):
+        import json
+        import tempfile
+        from pathlib import Path
+
+        earlier = {"status": "verified", "notes": "First pass.",
+                   "fields": {"abv": 46}, "evidence": {"abv": {"source": "https://a.example/", "quote": "46% ABV"}},
+                   "unresolved": [{"field": "bottlingType", "why": "No page said."}, {"field": "region", "why": "Unclear."}]}
+        gap = {"whiskyId": "w-new", "status": "verified", "notes": "Gap pass.",
+               "fields": {"bottlingType": "official"},
+               "evidence": {"bottlingType": {"source": "https://b.example/", "quote": "Distillery bottling"}},
+               "unresolved": [{"field": "category", "why": "Still unclear."}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "gap.json"
+            path.write_text(json.dumps({"results": [gap]}))
+            merged = audit.import_research(snapshot(), {"schema": 1, "whiskies": {"w-new": earlier}}, [path])["whiskies"]["w-new"]
+        self.assertEqual(merged["fields"], {"abv": 46, "bottlingType": "official"})
+        self.assertEqual(set(merged["evidence"]), {"abv", "bottlingType"})
+        self.assertEqual([item["field"] for item in merged["unresolved"]], ["region", "category"])
+        self.assertEqual((merged["status"], merged["notes"]), ("verified", "First pass. | Gap pass."))
 
 
 if __name__ == "__main__":

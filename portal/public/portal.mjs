@@ -330,6 +330,13 @@ function renderBottle() {
     select.onchange = () => { bottle[property] = select.value; changed(); };
     label.append(select); grid.append(label);
   }
+  const places = ["origin", "country", "region"];
+  for (const property of places) {
+    const list = element("datalist"); list.id = `${property}-options`;
+    const values = new Set(state.catalog.bottles.map(item => String(item[property] ?? "").trim()).filter(Boolean));
+    for (const value of [...values].sort((a, b) => a.localeCompare(b))) { const option = element("option"); option.value = value; list.append(option); }
+    grid.append(list);
+  }
   for (const [property, caption] of [["abv", "ABV (%)"], ["origin", "Origin"], ["country", "Country"], ["region", "Region"],
     ["cask", "Cask maturation"], ["finish", "Cask finish"], ["batch", "Batch"], ["release", "Release / edition"],
     ["caskNumber", "Cask number"], ["distilledYear", "Distilled year"], ["bottledYear", "Bottled year"], ["volumeMl", "Bottle size (ml)"]]) {
@@ -337,7 +344,7 @@ function renderBottle() {
     const control = field(caption, bottle[property], value => {
       if (!numeric) {
         bottle[property] = value.trim();
-        if (["origin", "country", "region"].includes(property)) markManual(bottle, "origin");
+        if (places.includes(property)) markManual(bottle, "origin");
         if (property === "cask") markManual(bottle, "cask");
         return;
       }
@@ -346,7 +353,7 @@ function renderBottle() {
         throw new Error(`Enter a valid ${caption.toLowerCase()}, or leave it blank.`);
       bottle[property] = number;
       if (property === "abv") markManual(bottle, "abv");
-    }, numeric ? {inputMode: property === "abv" ? "decimal" : "numeric"} : {});
+    }, numeric ? {inputMode: property === "abv" ? "decimal" : "numeric"} : places.includes(property) ? {list: `${property}-options`} : {});
     attribution(control.label, bottle, property);
     grid.append(control.label);
   }
