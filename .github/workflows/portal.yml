@@ -52,7 +52,7 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID"
           npx wrangler d1 migrations apply dram-ledger --remote
           npm run deploy
-      - name: Give the Worker the automation tokens Terraform created
+      - name: Give the Worker the automation tokens
         if: vars.PORTAL_ENABLED == 'true'
         working-directory: portal
         env:
@@ -68,3 +68,8 @@ jobs:
             npx wrangler secret bulk "$RUNNER_TEMP/worker-secrets.json"
           fi
           rm -f "$RUNNER_TEMP/worker-secrets.json"
+      - name: Check the deployed portal answers
+        if: vars.PORTAL_ENABLED == 'true' && vars.PORTAL_URL != ''
+        env:
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors "$PORTAL_URL/api/session" | jq -e '.authenticated == false'

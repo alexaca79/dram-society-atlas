@@ -1,8 +1,8 @@
 # Architecture
 
 Everything runs on free tiers: GitHub (public repository, Pages, Actions), Cloudflare
-(Workers Free, one D1 database, Workers AI), Tavily (free search) and HCP Terraform
-(free, at most 500 managed resources). There are no servers to look after.
+(Workers Free, one D1 database, Workers AI) and Tavily (free search). There are no servers to
+look after.
 
 The diagrams are Mermaid; GitHub renders them in place.
 
@@ -145,45 +145,39 @@ Rules that keep it honest:
 - `sources/reconciliation.json` and `archive/` are frozen and hash-pinned; cleaning writes
   only to `sources/archive.json` through `sources/history-decisions.json`.
 
-## 4. Who owns what (infrastructure as code)
+## 4. Who owns what (deployment)
 
 ```mermaid
 flowchart LR
-  subgraph TF[Terraform, in HCP free workspace]
-    D1R[cloudflare_d1_database]
-    Tok[random_password: pipeline and import tokens]
-    Sec[github_actions_secret x2]
-    Var[github_actions_variable x5]
-  end
-
-  subgraph Wr[wrangler, from portal.yml]
-    Mig[d1 migrations]
-    Dep[Worker code, cron, bindings]
-    SB[secret bulk: tokens]
-  end
-
-  subgraph Hand[Typed once by a human]
-    CFT[CLOUDFLARE_API_TOKEN]
-    GHT[GitHub token in HCP workspace]
+  subgraph Once[Created once by a human]
+    D1R[D1 database: wrangler d1 create]
+    Vars[Actions variables: account, D1 id, PORTAL_URL, PORTAL_ENABLED, LEDGER_DATA_SOURCE]
+    CFT[Actions secret CLOUDFLARE_API_TOKEN]
+    Tok[Actions secret PORTAL_PIPELINE_TOKEN]
     Tav[TAVILY_API_KEY]
     Pw[portal password via portal_password.py]
     WGH[Worker GITHUB_TOKEN, Actions write]
   end
 
-  D1R -->|id| Var
-  Tok --> Sec
-  Sec -->|PORTAL_PIPELINE_TOKEN, PORTAL_IMPORT_TOKEN| SB
-  Var -->|PORTAL_D1_DATABASE_ID| Mig
+  subgraph Wr[portal.yml on every merge to main]
+    Mig[d1 migrations]
+    Dep[Worker code, cron, bindings]
+    SB[secret bulk: tokens]
+    Chk[check the portal answers]
+  end
+
+  D1R -->|id| Vars
+  Vars -->|PORTAL_D1_DATABASE_ID| Mig
   Mig --> Dep
   CFT --> Dep
-  CFT -.-> TF
-  GHT -.-> TF
+  Tok --> SB
+  Dep --> SB --> Chk
   Tav -.-> Dep
   Pw -.-> Dep
   WGH -.-> Dep
 ```
 
-Terraform owns the D1 database and the shared settings. Wrangler keeps owning the Worker, its
-cron and the schema migrations, because the migration command needs the explicit database ID
-in `portal/wrangler.jsonc`. Secrets that only a person can create stay out of Terraform
-state. See [infra/README.md](../infra/README.md) for the runbook.
+The portal workflow owns the Worker, its cron, the schema migrations and the copy of the
+automation tokens; it deploys on every merge to `main` that touches the portal. The database,
+the repository settings and every credential are created once by hand and never committed. See
+[portal-operations.md](portal-operations.md) for the setup and rotation steps.

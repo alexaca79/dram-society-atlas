@@ -75,10 +75,12 @@ in commits, Pages assets, Actions inputs or chat.
 | `GITHUB_TOKEN` | Repository-scoped fine-grained GitHub token with Actions write permission for workflow dispatch |
 
 Use at least 32 random characters for each automation token. Tokens are not the
-shared portal password. Terraform generates `PIPELINE_TOKEN` and `IMPORT_TOKEN`
-(see [infra/README.md](../infra/README.md)); the portal workflow then copies them to
-the Worker with `wrangler secret bulk`, so you never type or see them. Without
-Terraform, create them by hand as above. Configure the requested password privately:
+shared portal password. Keep each one in two places: the Worker secret above and the
+matching GitHub Actions secret (`PORTAL_PIPELINE_TOKEN`, `PORTAL_IMPORT_TOKEN`). The portal
+workflow copies the GitHub secrets to the Worker with `wrangler secret bulk` on every deploy,
+so to rotate a token, set a new value in the GitHub secret and run **Validate and deploy the
+meeting portal**. Until that run finishes, the ledger workflow and the Worker hold different
+tokens. Configure the requested password privately:
 
 ```powershell
 python scripts\portal_password.py
@@ -90,8 +92,7 @@ existing sessions. If one secret update fails, rerun the command; login remains
 unavailable until both match. Sessions expire, logout revokes the current token,
 and repeated failed login attempts are throttled.
 
-Configure repository **Actions variables** (Terraform manages them when you use
-[infra/](../infra/README.md); otherwise set them by hand):
+Configure repository **Actions variables** by hand:
 
 - `CLOUDFLARE_ACCOUNT_ID`: chosen free account ID.
 - `PORTAL_D1_DATABASE_ID`: real database UUID.
@@ -103,14 +104,16 @@ Configure repository **Actions variables** (Terraform manages them when you use
 
 Configure repository **Actions secrets**:
 
-- `CLOUDFLARE_API_TOKEN`: scoped to the selected account's Workers Scripts and D1
-  editing required by deployment. Always created by hand.
+- `CLOUDFLARE_API_TOKEN`: scoped to the selected account, with Workers Scripts Edit, D1 Edit
+  and Account Settings Read, as deployment requires.
 - `PORTAL_PIPELINE_TOKEN`: exactly the Worker `PIPELINE_TOKEN`.
-- `PORTAL_IMPORT_TOKEN`: exactly the Worker `IMPORT_TOKEN`, used only to push it to the
-  Worker.
+- `PORTAL_IMPORT_TOKEN` (optional): exactly the Worker `IMPORT_TOKEN`, used only to push it to
+  the Worker. Leave it unset once the history has been imported; the Worker keeps its value.
 
-The portal workflow validates on relevant source changes, and deploys only when
-`PORTAL_ENABLED=true`. The existing ledger workflow retains Pages deployment and
+The portal workflow validates on relevant source changes. When `PORTAL_ENABLED=true` it also
+applies the migrations, deploys the Worker, copies the tokens and checks that the deployed
+portal answers, so every merge to `main` that touches `portal/` goes live without a manual
+step. The existing ledger workflow retains Pages deployment and
 the generated `gh-pages` branch. The configured portal link is inserted into
 the deployment artifact, not hardcoded to an unprovisioned account.
 
@@ -211,9 +214,11 @@ ABV or anything Steve edited by hand (his private notes or hand-picked flavour t
 undo if a write-back ever needs reversing.
 
 The write-back needs a Worker that already has the `facts` route. The portal workflow deploys the
-Worker only when the repository variable `PORTAL_ENABLED` is `true`; otherwise deploy it by hand
-before the ledger workflow runs (a 404 from the write-back step means the Worker is older than the
-code):
+Worker on every merge to `main` that touches `portal/`, but it runs alongside the ledger
+workflow, so when one change updates both the Worker and the data the write-back can reach the
+old Worker first. A 404 from the write-back step means exactly that: wait for **Validate and
+deploy the meeting portal** to finish, then rerun the ledger workflow. If CI deployment is
+switched off (`PORTAL_ENABLED` not `true`), deploy by hand instead:
 
 ```powershell
 python scripts/configure_worker.py   # needs PORTAL_D1_DATABASE_ID; do not commit the edited wrangler.jsonc
