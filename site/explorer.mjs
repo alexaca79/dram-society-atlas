@@ -2,7 +2,7 @@ import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions
 import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs';
 import {analyzeRatings,ratingDatasetCSV,ratingImportanceSVG} from './rating-model.mjs';
 
-const defaults={query:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
+const defaults={query:'',whisky:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
 const empty=s=>`<p class="empty">${s}</p>`;
 const card=(over,title,sub,body)=>`<article class="card chart-card"><div class="eyebrow accent">${over}</div><h3>${title}</h3><p class="sub">${sub}</p>${body}</article>`;
@@ -70,6 +70,7 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
   const choices=(key,label,html)=>`<label>${label}<select name="${key}">${html}</select></label>`;
   root.innerHTML=`<form class="lens" aria-label="${mine?'Personal':'Club'} chart filters"><div class="lens-title"><div><span class="eyebrow gold">Interactive controls</span><h3>Set your tasting flight</h3></div><button type="reset">Reset controls</button></div><div class="lens-grid">
     <label>Whisky search<input name="query" type="search" placeholder="Bottle or distillery"></label>
+    ${choices('whisky','Focus on one whisky',opts(unique(r=>r.name),'All whiskies'))}
     ${choices('distillery','Distillery',opts(unique(r=>r.distillery),'All distilleries'))}
     ${choices('family','Flavour family',opts(families,'All flavours'))}
     ${choices('origin','Origin / style',opts(unique(r=>r.origin),'All origins'))}

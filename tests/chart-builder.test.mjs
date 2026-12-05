@@ -4,10 +4,10 @@ import {buildChart,chartValues,chartVariables,groupStats,metricLabel,niceTicks,c
 import {toCSV} from '../site/insights.mjs';
 
 const rows=[
-  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']}},
-  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',origin:'Islay',profile:{Oak:['oak']}},
+  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',region:'Islay',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']}},
+  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',region:'Islay',origin:'Islay',profile:{Oak:['oak']}},
   {name:'Other',date:'2025-02-03',avg:100,votes:20,distillery:null,origin:'',profile:{}},
-  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',origin:'Canada',profile:{}}
+  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',region:'Manitoba',origin:'Canada',profile:{}}
 ];
 test('scatter keeps zeros and omits only missing values; whisky focus includes repeat pours',()=>{
   const result=buildChart(rows,{type:'scatter',x:'votes',y:'avg',whisky:'Repeat'});
@@ -33,6 +33,15 @@ test('family and descriptor groups overlap without duplicating a tasting within 
   assert.equal(result.points.find(p=>p.label==='oak').count,2);
   assert.equal(result.skipped,2);
   assert.equal(chartValues(rows[2],'distillery')[0],'Unassigned');
+});
+test('region and region-to-distillery dimensions preserve geographic hierarchy',()=>{
+  assert.deepEqual(chartValues(rows[0],'region'),['Islay']);
+  assert.deepEqual(chartValues(rows[0],'regionDistillery'),['Islay → A']);
+  assert.deepEqual(chartValues(rows[2],'regionDistillery'),['Unassigned region → Unassigned distillery']);
+  const result=buildChart(rows,{type:'bar',x:'regionDistillery',y:'count'});
+  assert.deepEqual(result.points.map(p=>[p.label,p.count]),[
+    ['Islay → A',2],['Manitoba → B',1],['Unassigned region → Unassigned distillery',1]
+  ]);
 });
 test('date and year lines are chronological regardless of bar sorting; limits are explicit',()=>{
   const result=buildChart(rows,{type:'line',x:'date',y:'avg',limit:1});

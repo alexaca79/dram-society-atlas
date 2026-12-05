@@ -8,6 +8,8 @@ export const chartVariables=[
   {key:'families',label:'Flavour family count',numeric:true},
   {key:'name',label:'Whisky'},
   {key:'distillery',label:'Distillery'},
+  {key:'region',label:'Region'},
+  {key:'regionDistillery',label:'Region → Distillery'},
   {key:'origin',label:'Origin / style'},
   {key:'family',label:'Flavour family'},
   {key:'descriptor',label:'Tasting descriptor'},
@@ -33,7 +35,8 @@ const presets={
   bottles:{label:'Compare whiskies',type:'bar',x:'name',y:'avg'},
   history:{label:'Whisky over time',type:'line',x:'date',y:'avg',variation:'none',axis:'fit'},
   flavours:{label:'Flavour score spread',type:'bar',x:'family',y:'avg',aggregate:'median',variation:'box',axis:'fit'},
-  spread:{label:'Most variable distilleries',type:'bar',x:'distillery',y:'avg',sort:'sd-desc',minimum:3,axis:'fit'}
+  spread:{label:'Most variable distilleries',type:'bar',x:'distillery',y:'avg',sort:'sd-desc',minimum:3,axis:'fit'},
+  regions:{label:'Region → distillery',type:'bar',x:'regionDistillery',y:'avg',sort:'axis',axis:'fit'}
 };
 const number=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const label=(key,value)=>key==='date'?new Date(value).toISOString().slice(0,10):typeof value==='number'?number(value):String(value);
@@ -89,6 +92,7 @@ export function chartValues(r,key) {
   if (key==='family') return Object.keys(r.profile);
   if (key==='descriptor') return [...new Set(Object.values(r.profile).flat())];
   if (key==='source') return [sourceKind(r)];
+  if (key==='regionDistillery') return [`${r.region || 'Unassigned region'} → ${r.distillery || 'Unassigned distillery'}`];
   if (variable(key)?.numeric) return Number.isFinite(r[key])?[r[key]]:[];
   return [r[key] || 'Unassigned'];
 }

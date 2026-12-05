@@ -57,6 +57,13 @@ test('chart controls intersect; bin drill-down preserves decimal boundaries and 
   assert.equal(scoreBins(rows,'avg').reduce((a,b)=>a+b),3);
   assert.equal(scoreBins(rows,'mine')[4],4);
 });
+test('exact whisky focus keeps repeat tastings and excludes partial name matches',()=>{
+  const rows=['Ardbeg 10','Ardbeg 10','Ardbeg 10 (committee release)'].map((name,i)=>({
+    name,avg:80+i,mine:70,date:`2025-01-0${i+1}`,origin:'Islay',votes:5,distillery:'Ardbeg',profile:{}
+  }));
+  const f={low:0,high:100,votes:0,year:'',origin:'',distillery:'',family:'',query:'',band:'',whisky:'Ardbeg 10'};
+  assert.equal(selection(rows,'avg',f).length,2);
+});
 test('annual means use the chosen score and retain sample size',()=>{
   const rows=[{date:'2025-01-03',mine:80},{date:'2012-09-27',mine:55},{date:'2025-02-28',mine:90}];
   assert.deepEqual(byYear(rows,'mine').map(p=>[p.year,p.mean,p.count]),[['2012',55,1],['2025',85,2]]);
