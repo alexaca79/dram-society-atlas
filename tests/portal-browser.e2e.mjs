@@ -94,12 +94,18 @@ try {
       assert.equal(await page.getByLabel("Example A, sample 1", {exact: true}).evaluate(input => input.checkValidity()), false);
       await page.getByLabel("Example A, sample 1", {exact: true}).fill("0");
       await page.getByLabel("Browser Guest, sample 1", {exact: true}).fill("42");
-      await page.getByLabel("Whisky name", {exact: true}).fill("Browser Fixture Cask 12");
+      await page.getByLabel("Whisky name", {exact: true}).fill("Example Distillery Browser Fixture 12 Year Old Single Malt 46% ABV Batch 3 Cask #27 700ml");
       await page.getByLabel("Whisky name", {exact: true}).press("Tab");
-      await page.getByLabel("Age statement", {exact: true}).selectOption("years");
-      await page.getByLabel("Age in years", {exact: true}).fill("12");
-      await page.getByLabel("Age in years", {exact: true}).press("Tab");
-      await page.getByText("Optional bottle details", {exact: true}).click();
+      assert.equal(await page.getByLabel("Age statement", {exact: true}).inputValue(), "years");
+      assert.equal(await page.getByLabel("Age in years", {exact: true}).inputValue(), "12");
+      assert.equal(await page.getByLabel("Distillery (blank if unknown)", {exact: true}).inputValue(), "Example Distillery");
+      assert.match(await page.locator(".label-parse").textContent(), /12 years.*46% ABV.*batch 3.*cask 27/);
+      assert.equal(await page.locator("#bottle-editor details.wide").evaluate(details => details.open), true);
+      assert.equal(await page.getByLabel("ABV (%)", {exact: true}).inputValue(), "46");
+      assert.equal(await page.getByLabel("Whisky category", {exact: true}).inputValue(), "single-malt");
+      assert.equal(await page.getByLabel("Batch", {exact: true}).inputValue(), "3");
+      assert.equal(await page.getByLabel("Cask number", {exact: true}).inputValue(), "27");
+      assert.equal(await page.getByLabel("Bottle size (ml)", {exact: true}).inputValue(), "700");
       await page.getByLabel("ABV (%)", {exact: true}).fill("101");
       await page.getByLabel("ABV (%)", {exact: true}).press("Tab");
       assert.equal(await page.getByLabel("ABV (%)", {exact: true}).evaluate(input => input.checkValidity()), false);
@@ -115,6 +121,9 @@ try {
       assert.equal(meeting.samples[0].ratings.find(row => row.memberId === "member-a").score, 0);
       assert.equal(meeting.samples[0].bottle.ageYears, 12);
       assert.equal(meeting.samples[0].bottle.abv, 46);
+      assert.equal(meeting.samples[0].bottle.batch, "3");
+      assert.equal(meeting.samples[0].bottle.caskNumber, "27");
+      assert.equal(meeting.samples[0].bottle.volumeMl, 700);
       assert.equal(meeting.samples[0].bottle.bottler, "An unlisted bottler");
       for (const field of ["abv", "origin", "bottler", "cask", "notes", "ageYears"]) {
         assert.ok(saves.at(-1).meeting.samples[0].bottle.manualFields.includes(field), field);
@@ -149,7 +158,7 @@ try {
       await page.locator("#desk").waitFor({state: "visible"});
       await page.getByLabel("Resume a meeting").selectOption(id);
       await page.getByLabel("Whisky name", {exact: true}).waitFor({state: "visible"});
-      assert.equal(await page.getByLabel("Whisky name", {exact: true}).inputValue(), "Browser Fixture Cask 12");
+      assert.equal(await page.getByLabel("Whisky name", {exact: true}).inputValue(), "Example Distillery Browser Fixture 12 Year Old Single Malt 46% ABV Batch 3 Cask #27 700ml");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.getByRole("button", {name: "Review & publish", exact: true}).click();
       await page.waitForFunction(() => /Queued|Publishing/.test(document.getElementById("publish-status").textContent));
@@ -178,7 +187,7 @@ try {
       await page.getByRole("button", {name: "Sign out", exact: true}).click();
       await page.locator("#login-panel").waitFor({state: "visible"});
       assert.deepEqual(errors, []);
-      console.log(`PASS ${width}px: login, alias/new guest, dates, scores/zero/blank, invalid input, 2 pours, age/NAS, bottle details, manual ownership, saved reload, guest removal, immutable publication and acknowledgement.`);
+      console.log(`PASS ${width}px: login, alias/new guest, dates, scores/zero/blank, invalid input, 2 pours, one-label bottle parsing, age/NAS, manual review, saved reload, guest removal, immutable publication and acknowledgement.`);
     } finally {
       await flush(); await context.close(); db.close();
     }

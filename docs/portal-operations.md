@@ -202,6 +202,16 @@ confirmation. Select release disambiguates bottles with the same display name.
 Editing a known release creates a separate identity, preserving other tastings.
 New names are explicitly entered/confirmed; there is no fuzzy auto-merge.
 
+For a new bottle, Steve can paste the full label into **Whisky name** and move
+on. An exact catalogue release still loads first. Otherwise, the editor
+immediately reads explicit age or NAS, ABV, batch, cask number, cask/finish,
+distilled and bottled years, bottle size, category, geography, and known
+distillery/brand relationships. The detail section opens with a short summary
+for review. Values that are not explicit are left blank; vague prose, a
+percentage after “cask”, and “Bourbon Cask” are not treated as a cask number or
+bourbon category. Background research remains a separate, source-verified
+check after the draft is saved.
+
 ### Cleaned history in the portal database
 
 The 402 historical whiskies were researched once and the result is kept in

@@ -1,11 +1,11 @@
-import {key, findMembers, exactMember, parseScore, attendees, newSample, publicationProblems} from "./model.mjs";
+import {key, findMembers, exactMember, parseBottleLabel, parseScore, attendees, newSample, publicationProblems} from "./model.mjs";
 import {bottlingTypes, categories, forkChangedProduct, catalogProduct} from "./entities.mjs";
 import {markManual, autoSource, reconcileSavedMeeting} from "./research-ui.mjs";
 
 const $ = id => document.getElementById(id);
 const state = {catalog: {members: [], distilleries: [], brands: [], organizations: [], bottles: []}, meeting: null, active: null,
   dirty: false, serial: 0, saving: null, saveTimer: null, pollTimer: null, job: null,
-  research: [], researchTimer: null, researching: null, publishing: false};
+  research: [], researchTimer: null, researching: null, publishing: false, labelParse: new Map(), openDetails: new Set()};
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -102,6 +102,7 @@ async function loadMeeting(id, discard = false) {
   clearTimeout(state.saveTimer); clearTimeout(state.pollTimer); clearTimeout(state.researchTimer);
   state.meeting = await api(`/meetings/${encodeURIComponent(id)}`);
   state.dirty = false; state.active = state.meeting.samples[0]?.id ?? null; state.job = null;
+  state.labelParse.clear(); state.openDetails.clear();
   $("save-status").textContent = "Saved"; $("publish-status").textContent = ""; $("job-actions").hidden = true;
   state.research = [];
   notice(); render();
@@ -190,14 +191,27 @@ function renderBottle() {
     if (matches.length === 1) {
       sample.bottle = structuredClone(matches[0]);
       if (sample.bottle.id === bottle.id) sample.bottle.notes = bottle.notes;
+      state.labelParse.delete(sample.id); state.openDetails.delete(sample.id);
       renderBottle();
     }
     else {
       if (matches.length > 1) throw new Error("Several releases share this label. Use Select release below, or enter a distinct release name.");
-      sample.bottle = {...newSample(state.meeting).bottle, name: value.trim(), notes: bottle.notes};
+      const parsed = parseBottleLabel(value, state.catalog);
+      sample.bottle = {...newSample(state.meeting).bottle, name: value.trim(), notes: bottle.notes, ...parsed.bottle};
+      parsed.manualFields.forEach(property => markManual(sample.bottle, property));
+      state.labelParse.set(sample.id, parsed.details);
+      if (parsed.details.length) state.openDetails.add(sample.id);
       renderBottle();
     }
   }, {wide: true, list: "bottle-options"});
+  name.input.autocomplete = "off";
+  name.input.maxLength = 300;
+  name.input.placeholder = "Paste the full bottle label";
+  name.input.setAttribute("aria-label", "Whisky name");
+  const nameHint = element("small", "Paste the full label, then tap away. Exact releases load first; explicit age, ABV, batch, cask and release details fill automatically.", "muted");
+  nameHint.id = `name-help-${sample.id}`;
+  name.input.setAttribute("aria-describedby", nameHint.id);
+  name.label.append(nameHint);
   const options = element("datalist"); options.id = "bottle-options";
   for (const item of state.catalog.bottles) {
     for (const alias of new Set([item.name, ...(item.aliases ?? [])])) {
@@ -205,6 +219,13 @@ function renderBottle() {
     }
   }
   target.append(name.label, options);
+  const parsed = state.labelParse.get(sample.id);
+  if (parsed) {
+    const summary = parsed.length
+      ? `Read from this label: ${parsed.join(" · ")}. Review before saving.`
+      : "No explicit age, ABV, batch, cask or release details were found. Add them below or let research check the saved name.";
+    target.append(element("p", summary, "wide label-parse"));
+  }
   const releaseLabel = element("label", "Select release", "wide"), releases = element("select");
   releases.setAttribute("aria-label", "Select release");
   const empty = element("option", "New whisky / choose a known release"); empty.value = ""; releases.append(empty);
@@ -218,6 +239,7 @@ function renderBottle() {
     const selected = state.catalog.bottles.find(item => item.id === releases.value);
     if (!selected) return;
     sample.bottle = {...structuredClone(selected), notes: bottle.id === selected.id ? bottle.notes : ""};
+    state.labelParse.delete(sample.id); state.openDetails.delete(sample.id);
     changed(); renderBottle();
   };
   releaseLabel.append(releases); target.append(releaseLabel);
@@ -273,6 +295,11 @@ function renderBottle() {
     target.append(yearsControl.label);
   }
   const details = element("details", undefined, "wide");
+  details.open = state.openDetails.has(sample.id);
+  details.addEventListener("toggle", () => {
+    if (details.open) state.openDetails.add(sample.id);
+    else state.openDetails.delete(sample.id);
+  });
   details.append(element("summary", "Optional bottle details"));
   const grid = element("div", undefined, "bottle-details"); details.append(grid); target.append(details);
   const contributorsLabel = element("label", "Contributing distilleries (for a known blend)", "wide"), contributors = element("select");
