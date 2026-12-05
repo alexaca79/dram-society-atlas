@@ -33,6 +33,10 @@ test("chart intent validation rejects fields and combinations the workbench cann
   }).chart;
   assert.deepEqual([displayLabels.type,displayLabels.x,displayLabels.y,displayLabels.aggregate,displayLabels.limit],
     ["bar","regionDistillery","avg","mean",20]);
+  const regional=validateChartIntent({chart:{...chartDefaults}},"Compare average club scores by region and distillery").chart;
+  assert.deepEqual([regional.type,regional.x,regional.y],["bar","regionDistillery","avg"]);
+  const timeline=validateChartIntent({chart:{...chartDefaults,type:"line",x:"name"}},"Show Glenmorangie Signet scores over time").chart;
+  assert.deepEqual([timeline.type,timeline.x,timeline.variation],["line","date","none"]);
   assert.throws(()=>validateChartIntent({...intent,unexpected:true}),/unsupported response/);
   assert.throws(()=>validateChartIntent({chart:{...chartDefaults,type:"scatter",x:"name",y:"avg"}}),/numeric axes/);
 });

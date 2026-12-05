@@ -63,7 +63,25 @@ function choice(key,value) {
   return value;
 }
 
-export function validateChartIntent(value) {
+function refineObviousIntent(prompt,chart) {
+  const request=prompt.toLocaleLowerCase();
+  if (/\b(all archive|entire archive|whole archive)\b/.test(request)) chart.scope="all";
+  if (request.includes("distribution") || request.includes("histogram")) {
+    chart.type="histogram";chart.x=request.includes("vote")?"votes":"avg";chart.y="count";chart.bins=10;
+  } else if ((request.includes("score") || request.includes("rating")) && request.includes("vote")) {
+    chart.type="scatter";chart.x="votes";chart.y="avg";chart.axis="fit";
+  } else if (/\b(over time|trend|changed|change|history|timeline|by year|by date)\b/.test(request)) {
+    chart.type="line";chart.x=request.includes("year")?"year":"date";chart.y="avg";chart.variation="none";chart.axis="fit";
+  } else if (request.includes("region") && request.includes("distiller")) {
+    chart.type="bar";chart.x="regionDistillery";chart.y="avg";chart.aggregate="mean";chart.sort="axis";chart.axis="fit";
+  } else if (/\bby region\b|\bcompare regions?\b/.test(request)) {
+    chart.type="bar";chart.x="region";chart.y="avg";chart.aggregate="mean";chart.sort="value-desc";chart.axis="fit";
+  } else if (/\bdistilleries\b|\bby distillery\b/.test(request)) {
+    chart.type="bar";chart.x="distillery";chart.y="avg";chart.aggregate="mean";chart.sort="value-desc";chart.axis="fit";
+  }
+}
+
+export function validateChartIntent(value,prompt="") {
   check(value && typeof value === "object" && !Array.isArray(value), "Chart assistant returned an invalid response.", 502, "ai_response");
   check(Object.keys(value).every(key => outputKeys.has(key)), "Chart assistant returned an unsupported response.", 502, "ai_response");
   check(value.chart && typeof value.chart === "object" && !Array.isArray(value.chart), "Chart assistant returned an invalid chart.", 502, "ai_response");
@@ -72,6 +90,7 @@ export function validateChartIntent(value) {
   const chart = {...chartDefaults, ...supplied};
   for (const [key, allowed] of Object.entries(choices))
     check(allowed.includes(chart[key]), `Chart assistant selected an unsupported ${key}.`, 502, "ai_response");
+  refineObviousIntent(prompt,chart);
   text(chart.whisky, "whisky focus", 160, true);
   check(numeric.has(chart.x) || variables.includes(chart.x), "Chart assistant selected an invalid X axis.", 502, "ai_response");
   if (chart.type === "scatter") check(numeric.has(chart.x) && numeric.has(chart.y), "Scatter plots require numeric axes.", 502, "ai_response");
@@ -129,5 +148,5 @@ export async function chartIntent(env, requestBody) {
     if (error instanceof HttpError) throw error;
     throw new HttpError(502, "ai_response", "Chart assistant returned an invalid response. Try rephrasing the request.");
   }
-  return validateChartIntent(parsed);
+  return validateChartIntent(parsed,requestBody.prompt);
 }

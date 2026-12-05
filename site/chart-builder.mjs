@@ -341,6 +341,12 @@ export function mountChartBuilder(root,archive,{esc,named,chartIntentURL=''}) {
     if (!chartIntentURL) return;
     const prompt=aiForm.elements.namedItem('prompt'), button=aiForm.querySelector('button');
     if (!prompt.value.trim()) return;
+    const promptText=prompt.value.toLocaleLowerCase();
+    const whiskyOptions=[...form.elements.namedItem('whisky').options].filter(option=>option.value);
+    const namedMatches=whiskyOptions.filter(option=>promptText.includes(option.value.toLocaleLowerCase()));
+    const longest=namedMatches.reduce((size,option)=>Math.max(size,option.value.length),0);
+    const whiskyHints=namedMatches.filter(option=>option.value.length===longest);
+    const whiskyHint=whiskyHints.length===1?whiskyHints[0].value:'';
     const original=button.textContent;
     button.disabled=true; prompt.disabled=true; aiForm.setAttribute('aria-busy','true');
     aiStatus.dataset.state='busy'; aiStatus.textContent='Building the chart…';
@@ -367,6 +373,7 @@ export function mountChartBuilder(root,archive,{esc,named,chartIntentURL=''}) {
           throw new Error(`The chart assistant selected an unsupported ${key} value.`);
         resolved[key]=typeof defaults[key]==='number'?Number(selected):selected;
       }
+      if (whiskyHint) resolved.whisky=whiskyHint;
       for (const [key,value] of Object.entries(resolved)) set(key,value);
       draw();
       aiStatus.dataset.state='success';
