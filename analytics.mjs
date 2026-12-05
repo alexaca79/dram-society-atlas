@@ -107,6 +107,7 @@ export function selection(records, field, f) {
       (f.band==='' || f.band==null || Math.min(9,Math.floor(r[field]/10))===Number(f.band)) &&
       r.votes>=f.votes && (!f.year || r.date.startsWith(f.year)) && (!f.origin || r.origin===f.origin) &&
       (!f.distillery || r.distillery===f.distillery) && (!f.family || Object.hasOwn(r.profile,f.family)) &&
+      (!f.whisky || r.name===f.whisky) &&
       (!f.query || productSearchText(r).includes(f.query.trim().toLowerCase())));
   }
 
