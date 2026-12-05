@@ -1,8 +1,8 @@
-import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=a36e1ae7624681b967c06c1c4491d78465d1f354';
-import {matchMembers} from './member-data.mjs?v=a36e1ae7624681b967c06c1c4491d78465d1f354';
-import {mountExplorer} from './explorer.mjs?v=a36e1ae7624681b967c06c1c4491d78465d1f354';
-import {mountChartBuilder} from './chart-builder.mjs?v=a36e1ae7624681b967c06c1c4491d78465d1f354';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=a36e1ae7624681b967c06c1c4491d78465d1f354';
+import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {matchMembers} from './member-data.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {mountExplorer} from './explorer.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {mountChartBuilder} from './chart-builder.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,7 +156,7 @@ async function loadMembers(file) {
   $('load').disabled=true; $('csv-file').disabled=true; $('member-status').textContent='Reading member ratings…';
   try {
     if (ledger.schema === 2 && !file) {
-      const response = await fetch('./data/members.json?v=a36e1ae7624681b967c06c1c4491d78465d1f354',{credentials:'omit',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./data/members.json?v=76a1730a2c5575419f93c31d97ef9d39db5341f6',{credentials:'omit',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error(`Member archive returned HTTP ${response.status}`);
       setMemberSheet(matchMembers(await response.json(),rows,ledger.revision));
       return;
@@ -186,7 +186,7 @@ function personal() {
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=a36e1ae7624681b967c06c1c4491d78465d1f354');
+  const res=await fetch('./data/ledger.json?v=76a1730a2c5575419f93c31d97ef9d39db5341f6');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
