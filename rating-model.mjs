@@ -1,4 +1,4 @@
-import {toCSV} from './insights.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
+import {toCSV} from './insights.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
 
 export const minimumRatingRows=20;
 

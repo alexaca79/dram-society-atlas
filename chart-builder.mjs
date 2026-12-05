@@ -1,4 +1,4 @@
-import {sourceKind,toCSV} from './insights.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
+import {sourceKind,toCSV} from './insights.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
 
 export const chartVariables=[
   {key:'avg',label:'Club score',numeric:true},
@@ -248,13 +248,18 @@ export function chartSVG(result,c,esc) {
   return svg(380,body);
 }
 
-export function mountChartBuilder(root,archive,{esc,named}) {
+export function mountChartBuilder(root,archive,{esc,named,chartIntentURL=''}) {
   const c={...defaults};
   let filtered=archive, result, detailPage=0, detailRecords=[];
   const options=items=>items.map(([value,title])=>`<option value="${esc(value)}">${esc(title)}</option>`).join('');
   const select=(key,title,items)=>`<label>${title}<select name="${key}">${options(items)}</select></label>`;
   root.innerHTML=`<div class="section-title"><div><div class="eyebrow accent">Your tasting workbench</div><h2>Build your own chart</h2></div></div>
     <article class="card chart-builder"><p class="sub">Choose your axes, compare each group's typical score with its spread, sort by value or consistency, or focus on a whisky and its repeat pours. Every point starts with a recorded tasting.</p>
+    <form class="builder-ai" aria-label="Describe a whisky chart" ${chartIntentURL?'':'data-unavailable'}>
+      <label for="chart-request">Describe the chart you want</label>
+      <div class="builder-ai-row"><input id="chart-request" name="prompt" type="text" maxlength="240" required placeholder="e.g. Compare average club scores by region and distillery" ${chartIntentURL?'':'disabled'}><button type="submit" class="primary" ${chartIntentURL?'':'disabled'}>Build chart</button></div>
+      <p class="builder-ai-status" role="status">${chartIntentURL?'Ask in plain language; the assistant only fills in the controls below.':'Natural-language chart building is available on the deployed site.'}</p>
+    </form>
     <div class="builder-presets" aria-label="Whisky chart starting points">${Object.entries(presets).map(([key,p])=>`<button type="button" data-preset="${key}">${esc(p.label)}</button>`).join('')}</div>
     <form class="builder-controls" aria-label="Custom whisky chart controls">
     ${select('scope','Data selection',[['filtered','Use analytics filters above'],['all','All archive tastings (including unscored)']])}
@@ -274,8 +279,9 @@ export function mountChartBuilder(root,archive,{esc,named}) {
     <p class="builder-legend" hidden></p><div class="builder-plot"></div>
     <p class="fine">Select or keyboard-activate a mark to inspect its tastings. Variation marks show the spread between tastings in each group: sample standard deviation (n − 1) and 25th/75th percentiles interpolated like Excel PERCENTILE.INC. The archive keeps one club average per tasting, not individual ballots, so this is not the spread of members' scores for a single pour. Groups with one tasting have no spread and sort last by variability. Scores are not attendance-weighted. Missing numeric values are excluded, not treated as zero. Flavour and descriptor groups overlap; their counts must not be added together. Date lines connect recorded meetings, not estimates between them.</p>
     <details class="builder-data"><summary>Chart values, spread statistics and tasting details</summary><div class="builder-values"></div><div class="builder-tastings" aria-live="polite"></div></details></article>`;
-  const form=root.querySelector('form'), plot=root.querySelector('.builder-plot'), details=root.querySelector('details');
+  const form=root.querySelector('.builder-controls'), plot=root.querySelector('.builder-plot'), details=root.querySelector('details');
   const legend=root.querySelector('.builder-legend'), download=root.querySelector('[data-chart-download]');
+  const aiForm=root.querySelector('.builder-ai'), aiStatus=root.querySelector('.builder-ai-status');
   const set=(key,value)=>{c[key]=value;form.elements.namedItem(key).value=String(value);};
   function controls() {
     if (['scatter','histogram','line'].includes(c.type)&&!variable(c.x).numeric) set('x',c.type==='line'?'date':'votes');
@@ -330,6 +336,49 @@ export function mountChartBuilder(root,archive,{esc,named}) {
     set(name,typeof defaults[name]==='number'?Number(value):value);draw();
   };
   form.onreset=e=>{e.preventDefault();for (const [key,value] of Object.entries(defaults)) set(key,value);draw();};
+  aiForm.onsubmit=async e=>{
+    e.preventDefault();
+    if (!chartIntentURL) return;
+    const prompt=aiForm.elements.namedItem('prompt'), button=aiForm.querySelector('button');
+    if (!prompt.value.trim()) return;
+    const original=button.textContent;
+    button.disabled=true; prompt.disabled=true; aiForm.setAttribute('aria-busy','true');
+    aiStatus.dataset.state='busy'; aiStatus.textContent='Building the chart…';
+    try {
+      const response=await fetch(chartIntentURL,{method:'POST',credentials:'omit',headers:{'content-type':'application/json'},
+        body:JSON.stringify({prompt:prompt.value})});
+      const result=await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(result.error || `The chart assistant returned HTTP ${response.status}.`);
+      if (!result.chart || typeof result.chart!=='object' || Array.isArray(result.chart))
+        throw new Error('The chart assistant returned an unsupported chart.');
+      const resolved={};
+      for (const [key,value] of Object.entries(result.chart)) {
+        if (!(key in defaults)) throw new Error(`The chart assistant returned an unsupported control: ${key}.`);
+        const control=form.elements.namedItem(key);
+        if (!control?.options) throw new Error(`The chart assistant cannot set ${key}.`);
+        let selected=String(value);
+        if (key==='whisky' && selected) {
+          const normalized=selected.toLocaleLowerCase();
+          const match=[...control.options].find(option=>option.value.toLocaleLowerCase()===normalized);
+          if (!match) throw new Error(`No whisky named “${selected}” is in this archive. Try the exact archive name.`);
+          selected=match.value;
+        }
+        if (![...control.options].some(option=>option.value===selected))
+          throw new Error(`The chart assistant selected an unsupported ${key} value.`);
+        resolved[key]=typeof defaults[key]==='number'?Number(selected):selected;
+      }
+      for (const [key,value] of Object.entries(resolved)) set(key,value);
+      draw();
+      aiStatus.dataset.state='success';
+      aiStatus.textContent=result.explanation || 'Chart updated. Review the controls below to fine-tune it.';
+    } catch (error) {
+      aiStatus.dataset.state='error';
+      aiStatus.textContent=`Could not build that chart: ${error.message}`;
+    } finally {
+      aiForm.removeAttribute('aria-busy'); button.disabled=false; prompt.disabled=false; button.textContent=original;
+      prompt.focus();
+    }
+  };
   root.onclick=e=>{
     const link=e.target.closest('a[data-chart-download]');
     if (link) {

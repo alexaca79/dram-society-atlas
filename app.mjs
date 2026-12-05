@@ -1,8 +1,8 @@
-import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
-import {matchMembers} from './member-data.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
-import {mountExplorer} from './explorer.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
-import {mountChartBuilder} from './chart-builder.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0';
+import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
+import {matchMembers} from './member-data.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
+import {mountExplorer} from './explorer.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
+import {mountChartBuilder} from './chart-builder.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,7 +156,7 @@ async function loadMembers(file) {
   $('load').disabled=true; $('csv-file').disabled=true; $('member-status').textContent='Reading member ratings…';
   try {
     if (ledger.schema === 2 && !file) {
-      const response = await fetch('./data/members.json?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0',{credentials:'omit',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./data/members.json?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a',{credentials:'omit',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error(`Member archive returned HTTP ${response.status}`);
       setMemberSheet(matchMembers(await response.json(),rows,ledger.revision));
       return;
@@ -186,12 +186,14 @@ function personal() {
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=6c2c3ffef9a261cad443d76f6d16bf16e9f4cce0');
+  const res=await fetch('./data/ledger.json?v=2a2dce22ad43971ee9e891e3da5bb851b93a6f0a');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
   families=ledger.families; rows=ledger.tastings.map((r,index)=>({...r,index})); dates=[...new Set(rows.map(r=>r.date))].sort();
-  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named});
+  const portalLink=$('portal-link');
+  const chartIntentURL=!portalLink.hidden ? new URL('/api/chart-intent',portalLink.href).href : '';
+  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named,chartIntentURL});
   const years=[...new Set(dates.map(d=>d.slice(0,4)))].reverse(), latest=dates.at(-1), flight=rows.filter(r=>r.date===latest);
   if (ledger.schema===1) {
     sourceCSV=`${ledger.sheet}/export?format=csv&gid=0`; $('csv-source').href=sourceCSV;
