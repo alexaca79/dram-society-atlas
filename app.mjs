@@ -1,8 +1,8 @@
-import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
-import {matchMembers} from './member-data.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
-import {mountExplorer} from './explorer.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
-import {mountChartBuilder} from './chart-builder.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
+import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {matchMembers} from './member-data.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {mountExplorer} from './explorer.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {mountChartBuilder} from './chart-builder.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -140,7 +140,7 @@ function methodology() {
   const scoring=ledger.schema===2?'Reviewed ballots determine club averages; explicitly retained historical averages keep their source values.':'The archive uses the unadjusted <b>AVG</b> out of 100.';
   const updates=ledger.schema===2?'Steve publishes completed meetings through the meeting portal. Named ratings are public GitHub-hosted data, loaded separately only when you request them.':'GitHub Actions checks the public worksheet weekly. Named ballots are fetched separately, on request, into this tab. Anyone with access to the underlying public worksheet can read them.';
   const link=ledger.schema===1?`<p><a href="${ledger.sheet}/edit?gid=0">Open the source worksheet ↗</a></p>`:'';
-  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting. ${scoring} A meeting’s score is the mean of its scored pours, not of all ballots. Missing scores never count as zero.</p><p><b>Flavour wheels:</b> coloured sectors on a bottle mark families mentioned. On group wheels, radius shows the share of profiled pours mentioning a family. Multiple families can occur together. Notes from the tasting take precedence over a reviewed external expression match. A note from a repeat club tasting is explicitly dated. No source means no profile.</p><p><b>Favourites:</b> by default your top quarter, including ties, feeds the wheel. Use the rating group and order controls to explore your top ten, lowest quarter or differences from the club. The club score includes your vote; comparisons omit missing club scores.</p><p><b>Updates:</b> ${updates}</p>${link}`);
+  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting. ${scoring} A meeting’s score is the mean of its scored pours, not of all ballots. Missing scores never count as zero.</p><p><b>Flavour wheels:</b> coloured sectors on a bottle mark families mentioned. On group wheels, radius shows the share of profiled pours mentioning a family. Multiple families can occur together. Notes from the tasting take precedence over a reviewed external expression match. A note from a repeat club tasting is explicitly dated. No source means no profile.</p><p><b>Favourites:</b> by default your top quarter, including ties, feeds the wheel. Use the rating group and order controls to explore your top ten, lowest quarter or differences from the club. The club score includes your vote; comparisons omit missing club scores.</p><p><b>Rating drivers:</b> the club and member explorers rebuild a small random forest in your browser from at least 20 scored pours with sourced profiles. Relative importance is the held-out rating error increase when each variable is shuffled; the one-tree snapshot shows the strongest full-data split. The score is only a target, never a predictor, and personal models exclude the club average. Importance is association, not cause; correlated bottle details and flavour tags can share the signal.</p><p><b>Updates:</b> ${updates}</p>${link}`);
 }
 
 function setSheet(text) {
@@ -156,7 +156,7 @@ async function loadMembers(file) {
   $('load').disabled=true; $('csv-file').disabled=true; $('member-status').textContent='Reading member ratings…';
   try {
     if (ledger.schema === 2 && !file) {
-      const response = await fetch('./data/members.json?v=dc7782484cff02805c7fda9c52952d8749db0c5f',{credentials:'omit',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./data/members.json?v=98a9e14821e433a056ff692a726592e3a7be0645',{credentials:'omit',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error(`Member archive returned HTTP ${response.status}`);
       setMemberSheet(matchMembers(await response.json(),rows,ledger.revision));
       return;
@@ -186,7 +186,7 @@ function personal() {
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=dc7782484cff02805c7fda9c52952d8749db0c5f');
+  const res=await fetch('./data/ledger.json?v=98a9e14821e433a056ff692a726592e3a7be0645');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');

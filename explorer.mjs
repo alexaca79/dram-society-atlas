@@ -1,5 +1,6 @@
-import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
-import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=dc7782484cff02805c7fda9c52952d8749db0c5f';
+import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
+import {analyzeRatings,ratingDatasetCSV,ratingImportanceSVG} from './rating-model.mjs?v=98a9e14821e433a056ff692a726592e3a7be0645';
 
 const defaults={query:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
@@ -29,6 +30,39 @@ function histogram(records,field) {
   return `<div class="histogram">${bins.map((n,i)=>`<button title="${i*10} to ${i===9?'100':'under '+(i+1)*10}: ${n} tastings" aria-label="Filter scores ${i*10} to ${i===9?'100':'under '+(i+1)*10}, ${n} tastings" data-bin="${i}" ${n?'':'disabled'}><span class="hist-num">${n}</span><i style="height:${Math.round(88*n/max)}px"></i><small>${i*10}+</small></button>`).join('')}</div><p class="fine">Select a bar to isolate its score band. The last includes 100.</p>`;
 }
 
+function ratingModelCard(analysis,mine,esc) {
+  const count=analysis.dataset.rows.length, noun=count===1?'rating':'ratings';
+  const subject=mine?'your':'the club’s';
+  const download=count?`<a class="quiet" data-model-download download="${mine?'my':'club'}-rating-model-data.csv" href="#">Download model dataset (CSV)</a>`:'';
+  const heading=`<div class="eyebrow accent">Tree-based rating model</div><h3>What matters to ${subject} score?</h3><p class="sub">A quick, local analysis of the scored, profiled tastings in this selection. It is an association guide, not a claim about cause.</p>`;
+  const summary=`<div class="rating-model-meta"><span>${count} of ${count+analysis.dataset.excluded} selected ${noun} can be modelled</span>${download}</div>`;
+  if (analysis.status!=='ready') {
+    return `<article class="card chart-card rating-model-card">${heading}${summary}<p class="empty">${esc(analysis.reason)}</p>`+
+      `<p class="fine">The model only uses sourced whisky details and flavour families as predictors. Missing ratings and unprofiled pours are excluded, never treated as zero.</p></article>`;
+  }
+  const chart=ratingImportanceSVG(analysis,esc);
+  const root=analysis.root, fit=analysis.quality.rmse<=analysis.quality.baselineRmse?
+    'The tree model improved on a predict-the-mean baseline for held-out rows.':
+    'The held-out forest did not improve on a predict-the-mean baseline; treat the ranking as exploratory.';
+  const variables=analysis.variables.map(variable=>{
+    const split=variable.best;
+    const comparison=split?`${esc(split.left.label)}: ${tick(split.left.mean)} (n=${split.left.count}) vs ${esc(split.right.label)}: ${tick(split.right.mean)} (n=${split.right.count})`:'No eligible split';
+    return `<tr><td>${esc(variable.label)}</td><td>${variable.importance.toFixed(1)}%</td><td>${comparison}</td></tr>`;
+  }).join('');
+  return `<article class="card chart-card rating-model-card">${heading}${summary}
+    <div class="rating-model-grid"><div><h4>Relative variable importance</h4>${chart||'<p class="empty">No variable produced a repeatable positive held-out error increase.</p>'}
+      <p class="fine">Bar length is relative to the positive increase in held-out root-mean-square error after one variable is shuffled. The percentages sum to 100 across the useful variables. Correlated variables can share the signal.</p></div>
+      <figure class="tree-snapshot"><figcaption>A single-tree snapshot</figcaption>
+        <div class="tree-root"><small>All model rows</small><strong>${tick(analysis.root.left.mean*(analysis.root.left.count/count)+analysis.root.right.mean*(analysis.root.right.count/count))}</strong><span>mean ${mine?'personal':'club'} score</span></div>
+        <div class="tree-question">${esc(root.question)}?</div>
+        <div class="tree-branches"><div><span>${esc(root.left.label)}</span><b>${tick(root.left.mean)}</b><small>n=${root.left.count}</small></div><div><span>${esc(root.right.label)}</span><b>${tick(root.right.mean)}</b><small>n=${root.right.count}</small></div></div>
+      </figure></div>
+    <p class="model-fit"><b>${esc(fit)}</b> Held-out RMSE ${analysis.quality.rmse.toFixed(2)} / 100; mean-only RMSE ${analysis.quality.baselineRmse.toFixed(2)}. Out-of-bag R² ${analysis.quality.r2.toFixed(2)} across ${analysis.quality.covered} rows.</p>
+    <details class="model-details"><summary>All variables, best splits and method</summary><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Relative importance</th><th>Strongest full-data separation</th></tr></thead><tbody>${variables}</tbody></table></div>
+      <p class="fine">${analysis.treeCount} bootstrap regression trees, at most four splits deep, were rebuilt locally from this selection. Each variable’s importance is the average held-out error increase across three deterministic permutations. The score is the target, never a predictor; personal analysis also excludes the club average, so it is not learning from the answer. Flavour families are sourced tags, not intensity scores. Minimum leaf: ${analysis.minLeaf} rows. Results are descriptive and not causal.</p>
+    </details></article>`;
+}
+
 export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel,onSelection}) {
   const mine=field==='mine', f={...defaults};
   const opts=(items,all)=>`<option value="">${all}</option>${items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
@@ -55,7 +89,7 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     </div></details></form>
     <div class="lens-summary" role="status"></div><div class="lens-output"></div>`;
   const form=root.querySelector('form'), output=root.querySelector('.lens-output');
-  let page=0, ref='', current=[];
+  let page=0, ref='', current=[], ratingAnalysis;
   const set=(key,v)=>{f[key]=v; const control=form.elements.namedItem(key); if(control) control.value=String(v);};
   function draw() {
     const filtered=selection(base,field,f).filter(r=>(!f.date||r.date===f.date)&&(!f.source||sourceKind(r)===f.source)&&
@@ -83,12 +117,14 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
       const gaps=pairs.map(gap),mean=gaps.reduce((a,b)=>a+b)/pairs.length;
       html+=`<div class="meeting-story"><strong>You versus the table</strong><p>On ${pairs.length} comparable tasting${pairs.length===1?'':'s'}, your average difference was <b>${signed(mean)} points</b>. Higher on ${gaps.filter(d=>d>0).length}, lower on ${gaps.filter(d=>d<0).length}, tied on ${gaps.filter(d=>d===0).length}. The club average includes your score.</p></div>`;
     }
+    ratingAnalysis=analyzeRatings(current,field,families);
     html+=`<div class="chart-grid">${card('By year','Score over time','Annual mean / 100, with one vote per scored tasting.',trend(current,field))}
       ${card('By score band','Score distribution','Number of scored tastings in each ten-point band.',histogram(current,field))}
       ${card('Rank and drill down','Highest-rated distilleries','Mean score / 100 · select a distillery to filter all charts.',bars(ranks,'distillery'))}
       ${card('Rank and drill down','Highest-rated flavours','Mean score / 100 · select a family to find the bottles behind it.',bars(flav,'family'))}
       ${card('Palate map',f.scope==='bottom'?'Flavours of the lowest quarter':mine?'Your favourite flavours':'Flavours of the favourites',`${seedLabel}, ties included: ${seedGroup.length} tasting${seedGroup.length===1?'':'s'}.`,wheel(seedGroup,false))}
-      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'} Matches reflect the selected reference, even if it is low-rated.</p><label>Match flavours from<select class="reference"><option value="">${seedLabel}</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article></div>`;
+      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'} Matches reflect the selected reference, even if it is low-rated.</p><label>Match flavours from<select class="reference"><option value="">${seedLabel}</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article>
+      ${ratingModelCard(ratingAnalysis,mine,esc)}</div>`;
     const ordered=compareRows(current,field,f.order);
     html+=`<div class="section-title"><div><div class="eyebrow accent">${mine?'Your scores':'Club averages'} · ${esc(form.elements.namedItem('order').selectedOptions[0].text)}</div><h2>${mine?'Your whisky ratings':'Whiskies in this selection'}</h2></div>${mine?'<a class="quiet" data-download download="my-filtered-ratings.csv" href="#">Download these ratings (CSV)</a>':''}</div>${table(ordered.slice(page*20,(page+1)*20),mine)}${n>20?`<div class="pager"><button data-turn="-1" ${page?'':'disabled'}>Previous</button><span>Page ${page+1} of ${Math.ceil(n/20)}</span><button data-turn="1" ${(page+1)*20>=n?'disabled':''}>Next</button></div>`:''}`;
     output.innerHTML=html;
@@ -116,6 +152,11 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
   };
   form.onreset=e=>{e.preventDefault(); for (const [k,v] of Object.entries(defaults)) set(k,v); ref=''; page=0; sync();};
   output.onclick=e=>{
+    const modelLink=e.target.closest('a[data-model-download]');
+    if (modelLink&&ratingAnalysis?.dataset.rows.length) {
+      const url=URL.createObjectURL(new Blob([ratingDatasetCSV(ratingAnalysis.dataset)],{type:'text/csv;charset=utf-8'}));
+      modelLink.href=url; setTimeout(()=>URL.revokeObjectURL(url),30000); return;
+    }
     const link=e.target.closest('a[data-download]');
     if (link&&mine) {
       const url=URL.createObjectURL(new Blob([ratingsCSV(compareRows(current,field,f.order))],{type:'text/csv;charset=utf-8'}));
