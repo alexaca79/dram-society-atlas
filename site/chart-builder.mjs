@@ -8,8 +8,8 @@ export const chartVariables=[
   {key:'families',label:'Flavour family count',numeric:true},
   {key:'name',label:'Whisky'},
   {key:'distillery',label:'Distillery'},
-  {key:'region',label:'Region'},
-  {key:'regionDistillery',label:'Region → Distillery'},
+  {key:'region',label:'Region / country'},
+  {key:'regionDistillery',label:'Region / country → Distillery'},
   {key:'origin',label:'Origin / style'},
   {key:'family',label:'Flavour family'},
   {key:'descriptor',label:'Tasting descriptor'},
@@ -36,7 +36,7 @@ const presets={
   history:{label:'Whisky over time',type:'line',x:'date',y:'avg',variation:'none',axis:'fit'},
   flavours:{label:'Flavour score spread',type:'bar',x:'family',y:'avg',aggregate:'median',variation:'box',axis:'fit'},
   spread:{label:'Most variable distilleries',type:'bar',x:'distillery',y:'avg',sort:'sd-desc',minimum:3,axis:'fit'},
-  regions:{label:'Region → distillery',type:'bar',x:'regionDistillery',y:'avg',sort:'axis',axis:'fit'}
+  regions:{label:'Region / country → distillery',type:'bar',x:'regionDistillery',y:'avg',sort:'axis',axis:'fit'}
 };
 const number=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const label=(key,value)=>key==='date'?new Date(value).toISOString().slice(0,10):typeof value==='number'?number(value):String(value);
@@ -85,6 +85,13 @@ export function niceTicks(lo,hi,integer=false) {
   return ticks;
 }
 
+export function geographyBucket(r) {
+  const country=r.country?.trim(), region=r.region?.trim();
+  if (country==='Scotland') return region || country;
+  if (country==='United States' && (r.category==='bourbon' || r.origin?.trim()==='Bourbon')) return 'Bourbon';
+  return country || region || r.origin?.trim() || 'Unassigned';
+}
+
 export function chartValues(r,key) {
   if (key==='year') return [Number(r.date.slice(0,4))];
   if (key==='date') return [Date.parse(`${r.date}T00:00:00Z`)];
@@ -92,7 +99,8 @@ export function chartValues(r,key) {
   if (key==='family') return Object.keys(r.profile);
   if (key==='descriptor') return [...new Set(Object.values(r.profile).flat())];
   if (key==='source') return [sourceKind(r)];
-  if (key==='regionDistillery') return [`${r.region || 'Unassigned region'} → ${r.distillery || 'Unassigned distillery'}`];
+  if (key==='region') return [geographyBucket(r)];
+  if (key==='regionDistillery') return [`${geographyBucket(r)} → ${r.distillery || 'Unassigned distillery'}`];
   if (variable(key)?.numeric) return Number.isFinite(r[key])?[r[key]]:[];
   return [r[key] || 'Unassigned'];
 }

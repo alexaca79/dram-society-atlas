@@ -1,13 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {buildChart,chartValues,chartVariables,groupStats,metricLabel,niceTicks,chartTable,chartSVG} from '../site/chart-builder.mjs';
+import {buildChart,chartValues,chartVariables,geographyBucket,groupStats,metricLabel,niceTicks,chartTable,chartSVG} from '../site/chart-builder.mjs';
 import {toCSV} from '../site/insights.mjs';
 
 const rows=[
-  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',region:'Islay',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']}},
-  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',region:'Islay',origin:'Islay',profile:{Oak:['oak']}},
+  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']}},
+  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak']}},
   {name:'Other',date:'2025-02-03',avg:100,votes:20,distillery:null,origin:'',profile:{}},
-  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',region:'Manitoba',origin:'Canada',profile:{}}
+  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',country:'Canada',region:'Manitoba',category:'single-malt',origin:'Canada',profile:{}}
 ];
 test('scatter keeps zeros and omits only missing values; whisky focus includes repeat pours',()=>{
   const result=buildChart(rows,{type:'scatter',x:'votes',y:'avg',whisky:'Repeat'});
@@ -37,11 +37,23 @@ test('family and descriptor groups overlap without duplicating a tasting within 
 test('region and region-to-distillery dimensions preserve geographic hierarchy',()=>{
   assert.deepEqual(chartValues(rows[0],'region'),['Islay']);
   assert.deepEqual(chartValues(rows[0],'regionDistillery'),['Islay → A']);
-  assert.deepEqual(chartValues(rows[2],'regionDistillery'),['Unassigned region → Unassigned distillery']);
+  assert.deepEqual(chartValues(rows[2],'regionDistillery'),['Unassigned → Unassigned distillery']);
   const result=buildChart(rows,{type:'bar',x:'regionDistillery',y:'count'});
   assert.deepEqual(result.points.map(p=>[p.label,p.count]),[
-    ['Islay → A',2],['Manitoba → B',1],['Unassigned region → Unassigned distillery',1]
+    ['Islay → A',2],['Canada → B',1],['Unassigned → Unassigned distillery',1]
   ]);
+});
+test('geography uses Scotch regions, Bourbon for US bourbon, and countries elsewhere',()=>{
+  const bucket=(country,region,category,origin='')=>geographyBucket({country,region,category,origin});
+  assert.equal(bucket('Scotland','Speyside','single-malt'),'Speyside');
+  assert.equal(bucket('Scotland','','blended'),'Scotland');
+  assert.equal(bucket('United States','Kentucky','bourbon'),'Bourbon');
+  assert.equal(bucket('United States','Kentucky','unknown','Bourbon'),'Bourbon');
+  assert.equal(bucket('United States','Kentucky','rye'),'United States');
+  assert.equal(bucket('United States','Washington','single-malt'),'United States');
+  assert.equal(bucket('Canada','Manitoba','blended'),'Canada');
+  assert.equal(bucket('India','','single-malt'),'India');
+  assert.equal(bucket('Japan','Tohoku','single-malt'),'Japan');
 });
 test('date and year lines are chronological regardless of bar sorting; limits are explicit',()=>{
   const result=buildChart(rows,{type:'line',x:'date',y:'avg',limit:1});
