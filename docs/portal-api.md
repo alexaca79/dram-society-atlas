@@ -87,6 +87,7 @@ SameSite cookies. The browser never receives automation credentials.
 
 | Method/path | Body | Response |
 | --- | --- | --- |
+| POST `/api/chart-intent` | `{prompt}` | `{chart, explanation}` for the public chart controls |
 | GET `/api/session` | - | `{authenticated: boolean}` |
 | POST `/api/login` | `{password}` | `{authenticated: true}` and session cookie |
 | POST `/api/logout` | `{}` | `{authenticated: false}` |
@@ -112,6 +113,12 @@ similar names. Existing canonical names and aliases cannot be added again.
 Ambiguous same-name releases require selection by ID, not an arbitrary match.
 Catalog lists include only authenticated data and are small enough
 for in-memory browser filtering.
+
+`/api/chart-intent` is the exception to session authentication. It accepts only a
+240-character chart request from the configured public Pages origin, calls
+Workers AI, and returns one strictly validated workbench configuration. The
+prompt contains no archive or member data. A global daily counter caps public
+calls; the Worker reserves a request before invoking the model.
 
 ## Automation API
 

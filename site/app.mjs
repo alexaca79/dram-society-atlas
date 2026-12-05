@@ -191,7 +191,9 @@ async function init() {
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
   families=ledger.families; rows=ledger.tastings.map((r,index)=>({...r,index})); dates=[...new Set(rows.map(r=>r.date))].sort();
-  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named});
+  const portalLink=$('portal-link');
+  const chartIntentURL=!portalLink.hidden ? new URL('/api/chart-intent',portalLink.href).href : '';
+  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named,chartIntentURL});
   const years=[...new Set(dates.map(d=>d.slice(0,4)))].reverse(), latest=dates.at(-1), flight=rows.filter(r=>r.date===latest);
   if (ledger.schema===1) {
     sourceCSV=`${ledger.sheet}/export?format=csv&gid=0`; $('csv-source').href=sourceCSV;

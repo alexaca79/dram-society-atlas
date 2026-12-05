@@ -2,6 +2,7 @@ import {HttpError, check, text, nameKey, meetingDate, validateMeeting, validateS
 import {catalogProduct} from "./public/entities.mjs";
 import {saveDraftResearch, researchStatus, runResearch, stripPrivate} from "./research.mjs";
 import {planFacts} from "./facts.mjs";
+import {chartIntent} from "./chart-intent.mjs";
 
 const encoder = new TextEncoder();
 const now = () => Math.floor(Date.now() / 1000);
@@ -24,9 +25,9 @@ export async function passwordVerifier(password, pepper) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(pepper), {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
   return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(password))), byte => byte.toString(16).padStart(2, "0")).join("");
 }
-async function body(request) {
+async function body(request, limit = 2_000_000) {
   check(request.headers.get("content-type")?.split(";")[0] === "application/json", "Use JSON content type.", 415);
-  check(Number(request.headers.get("content-length") ?? 0) <= 2_000_000, "Request is too large.", 413);
+  check(Number(request.headers.get("content-length") ?? 0) <= limit, "Request is too large.", 413);
   const reader = request.body?.getReader(), chunks = [];
   let size = 0;
   if (reader) {
@@ -34,7 +35,7 @@ async function body(request) {
       const {done, value} = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > 2_000_000) { await reader.cancel(); throw new HttpError(413, "too_large", "Request is too large."); }
+      if (size > limit) { await reader.cancel(); throw new HttpError(413, "too_large", "Request is too large."); }
       chunks.push(value);
     }
   }
@@ -44,6 +45,18 @@ async function body(request) {
   catch { throw new HttpError(400, "invalid_json", "Malformed JSON."); }
   check(parsed !== null && typeof parsed === "object" && !Array.isArray(parsed), "Expected a JSON object.");
   return parsed;
+}
+function chartOrigin(request, env) {
+  const origin = request.headers.get("origin"), allowed = env.PUBLIC_SITE_ORIGIN;
+  check(typeof allowed === "string" && allowed && origin === allowed,
+    "The chart assistant is available only from the public whisky site.", 403, "origin");
+  return {
+    "access-control-allow-origin": allowed,
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "86400",
+    vary: "Origin",
+  };
 }
 function browserOrigin(request, url) {
   check(request.headers.get("origin") === url.origin, "This request must come from the portal.", 403, "origin");
@@ -127,6 +140,19 @@ async function route(request, env, ctx) {
   const url = new URL(request.url), path = url.pathname, method = request.method;
   if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
   check(env.DB, "Database is not configured.", 503, "not_configured");
+  if (path === "/api/chart-intent") {
+    try {
+      const cors = chartOrigin(request, env);
+      if (method === "OPTIONS") return new Response(null, {status: 204, headers: cors});
+      check(method === "POST", "Use POST for chart requests.", 405, "method");
+      return json(await chartIntent(env, await body(request, 2048)), 200, cors);
+    } catch (error) {
+      if (!(error instanceof HttpError)) throw error;
+      let cors = {};
+      try { cors = chartOrigin(request, env); } catch {}
+      return json({error: error.message, code: error.code}, error.status, cors);
+    }
+  }
   if (path.startsWith("/api/automation/")) {
     const importing = path === "/api/automation/import";
     await machine(request, env, importing ? "IMPORT_TOKEN" : "PIPELINE_TOKEN");

@@ -13,7 +13,10 @@
       "migrations_dir": "migrations"
     }
   ],
-  "vars": {"GITHUB_REPOSITORY": "alexaca79/dram-society-atlas"},
+  "vars": {
+    "GITHUB_REPOSITORY": "alexaca79/dram-society-atlas",
+    "PUBLIC_SITE_ORIGIN": "https://alexaca79.github.io"
+  },
   "triggers": {"crons": ["*/10 * * * *"]},
   "observability": {"enabled": false}
 }
