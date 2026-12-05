@@ -29,7 +29,7 @@ test("chart intent validation rejects fields and combinations the workbench cann
   const intent={chart:{...chartDefaults,type:"bar",x:"regionDistillery",y:"avg"},explanation:"Scores by region and distillery."};
   assert.equal(validateChartIntent(intent).chart.x,"regionDistillery");
   const displayLabels=validateChartIntent({
-    chart:{...chartDefaults,type:"bar chart",x:"region → distillery",y:"average club score",aggregate:"average",limit:"20"},
+    chart:{...chartDefaults,type:"Grouped comparison bar chart",x:"region → distillery",y:"average club score",aggregate:"average",limit:"20"},
   }).chart;
   assert.deepEqual([displayLabels.type,displayLabels.x,displayLabels.y,displayLabels.aggregate,displayLabels.limit],
     ["bar","regionDistillery","avg","mean",20]);

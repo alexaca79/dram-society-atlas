@@ -53,7 +53,14 @@ function choice(key,value) {
   if (typeof value === "number" && ["limit","minimum","bins"].includes(key)) return value;
   if (typeof value === "string" && ["limit","minimum","bins"].includes(key) && /^\d+$/.test(value.trim())) return Number(value);
   const normalized=token(value), exact=choices[key]?.find(item=>token(item)===normalized);
-  return exact ?? aliases[key]?.[normalized] ?? value;
+  if (exact || aliases[key]?.[normalized]) return exact ?? aliases[key][normalized];
+  if (key === "type" && typeof normalized === "string") {
+    if (normalized.includes("scatter")) return "scatter";
+    if (normalized.includes("histogram") || normalized.includes("distribution")) return "histogram";
+    if (normalized.includes("line") || normalized.includes("trend") || normalized.includes("time")) return "line";
+    if (normalized.includes("bar") || normalized.includes("column") || normalized.includes("compare") || normalized.includes("comparison")) return "bar";
+  }
+  return value;
 }
 
 export function validateChartIntent(value) {
