@@ -1,4 +1,4 @@
-import {sourceKind,toCSV} from './insights.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {sourceKind,toCSV} from './insights.mjs?v=63cc7526d732b1eabd189f693d4cdc0c5b2dc1c2';
 
 export const chartVariables=[
   {key:'avg',label:'Club score',numeric:true},

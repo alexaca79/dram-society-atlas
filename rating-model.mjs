@@ -1,4 +1,4 @@
-import {toCSV} from './insights.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {toCSV} from './insights.mjs?v=63cc7526d732b1eabd189f693d4cdc0c5b2dc1c2';
 
 export const minimumRatingRows=20;
 
@@ -42,6 +42,15 @@ export function buildRatingDataset(records, field, families) {
   rows.sort((a,b)=>String(a.id).localeCompare(String(b.id))||a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
   const features=columns.filter(feature=>new Set(rows.map(row=>row.values[feature.key])).size>1);
   return {field,columns,features,rows,unscored,unprofiled,excluded:records.length-rows.length};
+}
+
+export function ratingDatasetKey(dataset) {
+  return JSON.stringify([
+    dataset.field,
+    dataset.excluded,
+    dataset.features.map(feature=>feature.key),
+    dataset.rows.map(row=>[row.id,row.score,Object.values(row.values)]),
+  ]);
 }
 
 function hash(text) {

@@ -1,6 +1,6 @@
-import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
-import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
-import {analyzeRatings,ratingDatasetCSV,ratingImportanceSVG} from './rating-model.mjs?v=76a1730a2c5575419f93c31d97ef9d39db5341f6';
+import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=63cc7526d732b1eabd189f693d4cdc0c5b2dc1c2';
+import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=63cc7526d732b1eabd189f693d4cdc0c5b2dc1c2';
+import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from './rating-model.mjs?v=63cc7526d732b1eabd189f693d4cdc0c5b2dc1c2';
 
 const defaults={query:'',whisky:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
@@ -30,14 +30,31 @@ function histogram(records,field) {
   return `<div class="histogram">${bins.map((n,i)=>`<button title="${i*10} to ${i===9?'100':'under '+(i+1)*10}: ${n} tastings" aria-label="Filter scores ${i*10} to ${i===9?'100':'under '+(i+1)*10}, ${n} tastings" data-bin="${i}" ${n?'':'disabled'}><span class="hist-num">${n}</span><i style="height:${Math.round(88*n/max)}px"></i><small>${i*10}+</small></button>`).join('')}</div><p class="fine">Select a bar to isolate its score band. The last includes 100.</p>`;
 }
 
-function ratingModelCard(analysis,mine,esc) {
-  const count=analysis.dataset.rows.length, noun=count===1?'rating':'ratings';
+function ratingModelCard(analysis,mine,esc,{dataset,runKey,key,busy,error}) {
+  const currentCount=dataset.rows.length, selectedCount=dataset.rows.length+dataset.excluded;
+  const stale=analysis && runKey!==key;
+  const state=busy?'running':error?'error':!currentCount?'empty':stale?'stale':analysis?'current':'idle';
+  const status=busy?'Building the tree model from the current selection…':
+    error?`Could not run the model: ${error}`:
+    !currentCount?'No scored, profiled tastings are available. Broaden the filters to run a model.':
+    stale?'Selection changed. Run the updated model to replace the previous tree.':
+    analysis?'Model matches the current selection.':
+    'Ready to run. Use the filters above, then build the tree for this selection.';
+  const button=busy?'Running…':!currentCount?'No model rows':stale?'Run updated model':analysis?'Run again':'Run model';
   const subject=mine?'your':'the club’s';
-  const download=count?`<a class="quiet" data-model-download download="${mine?'my':'club'}-rating-model-data.csv" href="#">Download model dataset (CSV)</a>`:'';
-  const heading=`<div class="eyebrow accent">Tree-based rating model</div><h3>What matters to ${subject} score?</h3><p class="sub">A quick, local analysis of the scored, profiled tastings in this selection. It is an association guide, not a claim about cause.</p>`;
-  const summary=`<div class="rating-model-meta"><span>${count} of ${count+analysis.dataset.excluded} selected ${noun} can be modelled</span>${download}</div>`;
+  const heading=`<div class="eyebrow accent">Tree-based rating model</div><h3>What matters to ${subject} score?</h3><p class="sub">Run an on-demand, local analysis of the current scored, profiled tastings. It is an association guide, not a claim about cause.</p>`;
+  const controls=`<div class="rating-model-controls" data-model-state="${state}"><div><strong>${currentCount} of ${selectedCount}</strong> selected tastings can be modelled<p class="rating-model-state" role="status">${esc(status)}</p></div><button type="button" class="primary" data-run-model ${busy||!currentCount?'disabled':''}>${button}</button></div>`;
+  if (!analysis) {
+    return `<article class="card chart-card rating-model-card" ${busy?'aria-busy="true"':''}>${heading}${controls}<div class="model-idle"><b>${busy?'Running the current selection':'No model run yet'}</b><p>${busy?'The button will show the result when the browser finishes.':'Press “Run model” to build variable importance and a one-tree snapshot for these filters.'}</p></div>`+
+      `<p class="fine">The model only uses sourced whisky details and flavour families as predictors. Missing ratings and unprofiled pours are excluded, never treated as zero.</p></article>`;
+  }
+  const count=analysis.dataset.rows.length, noun=count===1?'rating':'ratings';
+  const download=count?`<a class="quiet" data-model-download download="${mine?'my':'club'}-rating-model-data.csv" href="#">Download last-run dataset (CSV)</a>`:'';
+  const warning=stale?'<p class="rating-model-stale">Previous run shown below · the current filters have not been modelled yet.</p>':'';
+  const summary=`<div class="rating-model-meta"><span>Last run: ${count} of ${count+analysis.dataset.excluded} selected ${noun} can be modelled</span>${download}</div>${warning}`;
+  const bodyStart=`<article class="card chart-card rating-model-card" ${busy?'aria-busy="true"':''}>${heading}${controls}${summary}`;
   if (analysis.status!=='ready') {
-    return `<article class="card chart-card rating-model-card">${heading}${summary}<p class="empty">${esc(analysis.reason)}</p>`+
+    return `${bodyStart}<p class="empty">${esc(analysis.reason)}</p>`+
       `<p class="fine">The model only uses sourced whisky details and flavour families as predictors. Missing ratings and unprofiled pours are excluded, never treated as zero.</p></article>`;
   }
   const chart=ratingImportanceSVG(analysis,esc);
@@ -49,7 +66,7 @@ function ratingModelCard(analysis,mine,esc) {
     const comparison=split?`${esc(split.left.label)}: ${tick(split.left.mean)} (n=${split.left.count}) vs ${esc(split.right.label)}: ${tick(split.right.mean)} (n=${split.right.count})`:'No eligible split';
     return `<tr><td>${esc(variable.label)}</td><td>${variable.importance.toFixed(1)}%</td><td>${comparison}</td></tr>`;
   }).join('');
-  return `<article class="card chart-card rating-model-card">${heading}${summary}
+  return `${bodyStart}
     <div class="rating-model-grid"><div><h4>Relative variable importance</h4>${chart||'<p class="empty">No variable produced a repeatable positive held-out error increase.</p>'}
       <p class="fine">Bar length is relative to the positive increase in held-out root-mean-square error after one variable is shuffled. The percentages sum to 100 across the useful variables. Correlated variables can share the signal.</p></div>
       <figure class="tree-snapshot"><figcaption>A single-tree snapshot</figcaption>
@@ -90,8 +107,15 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     </div></details></form>
     <div class="lens-summary" role="status"></div><div class="lens-output"></div>`;
   const form=root.querySelector('form'), output=root.querySelector('.lens-output');
-  let page=0, ref='', current=[], ratingAnalysis;
+  let page=0, ref='', current=[], ratingAnalysis, ratingRunKey='', modelBusy=false, modelError='';
   const set=(key,v)=>{f[key]=v; const control=form.elements.namedItem(key); if(control) control.value=String(v);};
+  const ratingDataset=()=>buildRatingDataset(current,field,families);
+  function renderRatingModel() {
+    const slot=output.querySelector('.rating-model-slot');
+    if (!slot) return;
+    const dataset=ratingDataset(), key=ratingDatasetKey(dataset);
+    slot.innerHTML=ratingModelCard(ratingAnalysis,mine,esc,{dataset,runKey:ratingRunKey,key,busy:modelBusy,error:modelError});
+  }
   function draw() {
     const filtered=selection(base,field,f).filter(r=>(!f.date||r.date===f.date)&&(!f.source||sourceKind(r)===f.source)&&
       (!f.term||Object.values(r.profile).some(terms=>terms.includes(f.term)))&&(!f.vs||(gap(r)!=null&&
@@ -102,8 +126,8 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     const label=mine?'Your mean score':'Club mean score', n=current.length;
     root.querySelector('.lens-summary').textContent=`${n.toLocaleString()} of ${base.filter(r=>Number.isFinite(r[field])).length.toLocaleString()} scored tastings · ${profiles.length} with a sourced flavour profile`;
     const baseline=scoreSummary(current,'avg');
-    let html=`<div class="dials">${gauge(label,s.mean,'Each tasting counts once','#426c5c')}${gauge('Median score',s.median,'Middle of the selection','#ba8551')}${gauge('Highest score',s.high,'Best single tasting','#9c665f')}${mine?gauge('Club comparison',baseline.mean,`${baseline.count} matching club averages`,'#698d91'):gauge('Flavour coverage',n?profiles.length*100/n:null,'With sourced descriptors','#698d91',true)}</div>`;
-    if (!n) {output.innerHTML=html+empty('No scored whiskies match these controls. Broaden the score range or reset the controls.'); return;}
+    let html=`<div class="dials">${gauge(label,s.mean,'Each tasting counts once','#426c5c')}${gauge('Median score',s.median,'Middle of the selection','#ba8551')}${gauge('Highest score',s.high,'Best single tasting','#9c665f')}${mine?gauge('Club comparison',baseline.mean,`${baseline.count} matching club averages`,'#698d91'):gauge('Flavour coverage',n?profiles.length*100/n:null,'With sourced descriptors','#698d91',true)}</div><div class="rating-model-slot"></div>`;
+    if (!n) {output.innerHTML=html+empty('No scored whiskies match these controls. Broaden the score range or reset the controls.'); renderRatingModel(); return;}
     const ranks=distilleryRanks(current.map(r=>({...r,mine:r[field]})),Number(f.sample));
     const flav=families.map(name=>({name,...scoreSummary(profiles.filter(r=>Object.hasOwn(r.profile,name)),field)}))
       .filter(g=>g.count>=Number(f.sample)).sort((a,b)=>b.mean-a.mean || b.count-a.count);
@@ -118,17 +142,16 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
       const gaps=pairs.map(gap),mean=gaps.reduce((a,b)=>a+b)/pairs.length;
       html+=`<div class="meeting-story"><strong>You versus the table</strong><p>On ${pairs.length} comparable tasting${pairs.length===1?'':'s'}, your average difference was <b>${signed(mean)} points</b>. Higher on ${gaps.filter(d=>d>0).length}, lower on ${gaps.filter(d=>d<0).length}, tied on ${gaps.filter(d=>d===0).length}. The club average includes your score.</p></div>`;
     }
-    ratingAnalysis=analyzeRatings(current,field,families);
     html+=`<div class="chart-grid">${card('By year','Score over time','Annual mean / 100, with one vote per scored tasting.',trend(current,field))}
       ${card('By score band','Score distribution','Number of scored tastings in each ten-point band.',histogram(current,field))}
       ${card('Rank and drill down','Highest-rated distilleries','Mean score / 100 · select a distillery to filter all charts.',bars(ranks,'distillery'))}
       ${card('Rank and drill down','Highest-rated flavours','Mean score / 100 · select a family to find the bottles behind it.',bars(flav,'family'))}
       ${card('Palate map',f.scope==='bottom'?'Flavours of the lowest quarter':mine?'Your favourite flavours':'Flavours of the favourites',`${seedLabel}, ties included: ${seedGroup.length} tasting${seedGroup.length===1?'':'s'}.`,wheel(seedGroup,false))}
-      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'} Matches reflect the selected reference, even if it is low-rated.</p><label>Match flavours from<select class="reference"><option value="">${seedLabel}</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article>
-      ${ratingModelCard(ratingAnalysis,mine,esc)}</div>`;
+      <article class="card chart-card discovery"><div class="eyebrow accent">Flavour discovery</div><h3>${mine?'What to try next':'Find similar whiskies'}</h3><p class="sub">${mine?'Other profiled whiskies you have not scored under the same bottle name.':'Explore the whole archive for bottles with similar sourced flavours.'} Matches reflect the selected reference, even if it is low-rated.</p><label>Match flavours from<select class="reference"><option value="">${seedLabel}</option>${profiles.map(r=>`<option value="${r.index}">${esc(r.name)} · ${r.date}</option>`).join('')}</select></label><div class="matches"></div></article></div>`;
     const ordered=compareRows(current,field,f.order);
     html+=`<div class="section-title"><div><div class="eyebrow accent">${mine?'Your scores':'Club averages'} · ${esc(form.elements.namedItem('order').selectedOptions[0].text)}</div><h2>${mine?'Your whisky ratings':'Whiskies in this selection'}</h2></div>${mine?'<a class="quiet" data-download download="my-filtered-ratings.csv" href="#">Download these ratings (CSV)</a>':''}</div>${table(ordered.slice(page*20,(page+1)*20),mine)}${n>20?`<div class="pager"><button data-turn="-1" ${page?'':'disabled'}>Previous</button><span>Page ${page+1} of ${Math.ceil(n/20)}</span><button data-turn="1" ${(page+1)*20>=n?'disabled':''}>Next</button></div>`:''}`;
     output.innerHTML=html;
+    renderRatingModel();
     const reference=output.querySelector('.reference');
     if (!profiles.some(r=>String(r.index)===ref)) ref='';
     reference.value=ref;
@@ -164,7 +187,23 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
       link.href=url; setTimeout(()=>URL.revokeObjectURL(url),30000); return;
     }
     const b=e.target.closest('button'); if (!b) return;
-    if (b.dataset.set) {set(b.dataset.set,b.dataset.value); page=0; sync(); form.elements.namedItem(b.dataset.set).focus();}
+    if (b.hasAttribute('data-run-model')) {
+      if (modelBusy) return;
+      const snapshot=[...current], key=ratingDatasetKey(buildRatingDataset(snapshot,field,families));
+      modelBusy=true; modelError=''; renderRatingModel();
+      setTimeout(()=>{
+        try {
+          ratingAnalysis=analyzeRatings(snapshot,field,families);
+          ratingRunKey=key;
+        } catch (error) {
+          modelError=error instanceof Error?error.message:'Unexpected model error.';
+        } finally {
+          modelBusy=false; renderRatingModel();
+        }
+        output.querySelector('[data-run-model]')?.focus();
+      },0);
+    }
+    else if (b.dataset.set) {set(b.dataset.set,b.dataset.value); page=0; sync(); form.elements.namedItem(b.dataset.set).focus();}
     else if (b.dataset.bin!==undefined) {
       set('band',b.dataset.bin); page=0; sync(); form.elements.namedItem('band').focus();
     } else if (b.dataset.turn) {page+=Number(b.dataset.turn); draw(); const heading=output.querySelector('h2'); heading.tabIndex=-1; heading.focus();}
