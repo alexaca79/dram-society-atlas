@@ -44,6 +44,15 @@ export function buildRatingDataset(records, field, families) {
   return {field,columns,features,rows,unscored,unprofiled,excluded:records.length-rows.length};
 }
 
+export function ratingDatasetKey(dataset) {
+  return JSON.stringify([
+    dataset.field,
+    dataset.excluded,
+    dataset.features.map(feature=>feature.key),
+    dataset.rows.map(row=>[row.id,row.score,Object.values(row.values)]),
+  ]);
+}
+
 function hash(text) {
   let value=2166136261;
   for (let i=0;i<text.length;i++) {

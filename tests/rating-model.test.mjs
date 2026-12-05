@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingImportanceSVG} from '../site/rating-model.mjs';
+import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from '../site/rating-model.mjs';
 
 const row=(index,smoke,score)=>({
   id:`t${index}`,name:smoke?'Smoky whisky':'Fruit whisky',date:'2025-06-01',
@@ -54,4 +54,11 @@ test('tree analysis is deterministic and reports samples that cannot support a m
   );
   assert.equal(analyzeRatings(rows.slice(0,19),'avg',['Smoke']).status,'insufficient');
   assert.equal(analyzeRatings(rows.map((r,index)=>({...r,avg:80+index*0})),'avg',['Smoke']).status,'constant');
+});
+
+test('model dataset keys stay current only while the model input is unchanged',()=>{
+  const original=buildRatingDataset(rows,'avg',['Smoke']);
+  assert.equal(ratingDatasetKey(original),ratingDatasetKey(buildRatingDataset([...rows].reverse(),'avg',['Smoke'])));
+  assert.notEqual(ratingDatasetKey(original),ratingDatasetKey(buildRatingDataset(rows.map((row,index)=>index?row:{...row,avg:89}),'avg',['Smoke'])));
+  assert.notEqual(ratingDatasetKey(original),ratingDatasetKey(buildRatingDataset([...rows,{...row(40,true,91),profile:{}}],'avg',['Smoke'])));
 });
