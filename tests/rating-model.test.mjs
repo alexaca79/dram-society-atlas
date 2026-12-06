@@ -6,7 +6,8 @@ const row=(index,smoke,score)=>({
   id:`t${index}`,name:smoke?'Smoky whisky':'Fruit whisky',date:'2025-06-01',
   avg:score,mine:score,abv:46,ageStatement:'nas',ageYears:null,origin:'Scotland',
   distillery:'Example',category:'single-malt',bottlingType:'official',cask:'',finish:'',
-  profile:smoke?{Smoke:['peat'],Other:['note']}:{Fruit:['pear'],Other:['note']}
+  profile:smoke?{Smoke:['peat'],Other:['note']}:{Fruit:['pear'],Other:['note']},
+  blind:Math.floor(index/2)%2===0
 });
 const rows=Array.from({length:40},(_,index)=>row(index,index%2===0,index%2===0?90:60));
 
@@ -20,10 +21,20 @@ test('rating dataset retains real zero scores and excludes only unscored or unpr
   assert.equal(dataset.rows.length,1);
   assert.equal(dataset.rows[0].score,0);
   assert.equal(dataset.rows[0].values['flavour:Smoke'],0);
+  assert.equal(dataset.rows[0].values.blind,1);
   assert.deepEqual([dataset.unscored,dataset.unprofiled],[1,1]);
   const csv=ratingDatasetCSV(dataset);
   assert.match(csv,/\"Zero, \"\"Pour\"\"\"/);
   assert.match(csv,/,0,/);
+  assert.match(csv,/"Blind tasting flag"/);
+  assert.match(csv,/"No","Yes",2025/);
+});
+
+test('blind flag participates in the model dataset when it varies',()=>{
+  const dataset=buildRatingDataset(rows,'avg',['Smoke']);
+  assert.ok(dataset.columns.find(feature=>feature.key==='blind'));
+  assert.ok(dataset.features.find(feature=>feature.key==='blind'));
+  assert.deepEqual(new Set(dataset.rows.map(row=>row.values.blind)),new Set([0,1]));
 });
 
 test('random forest finds the variable that separates held-out ratings',()=>{

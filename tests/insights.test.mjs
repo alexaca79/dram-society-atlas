@@ -32,5 +32,6 @@ test('download is a standalone CSV of the selected records without other ballots
   const text=ratingsCSV([row(0,85,{name:'=Example, "Batch 2"'})]);
   assert.equal(text.split('\r\n').length,2);
   assert.match(text,/"'=Example, ""Batch 2"""/);
-  assert.match(text,/,0,85,-85,/);
+  assert.match(text,/"No","unflagged",0,85,-85,/);
+  assert.match(text,/"Blind","Blind basis"/);
 });

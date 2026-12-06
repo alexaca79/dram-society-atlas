@@ -59,11 +59,13 @@ test('chart controls intersect; bin drill-down preserves decimal boundaries and 
 });
 test('tasting year range is inclusive and can isolate one year',()=>{
   const rows=['2012-09-27','2020-11-07','2026-06-26'].map((date,index)=>({
-    name:`Flight ${index}`,avg:80,mine:70,date,origin:'Islay',votes:5,distillery:'A',profile:{}
+    name:`Flight ${index}`,avg:80,mine:70,date,origin:'Islay',votes:5,distillery:'A',profile:{},blind:index===2
   }));
-  const filters={low:0,high:100,votes:0,year:'',yearLow:2020,yearHigh:2026,origin:'',distillery:'',family:'',query:'',band:''};
+  const filters={low:0,high:100,votes:0,year:'',yearLow:2020,yearHigh:2026,origin:'',distillery:'',family:'',blind:'',query:'',band:''};
   assert.deepEqual(selection(rows,'avg',filters).map(r=>r.date.slice(0,4)),['2020','2026']);
   assert.deepEqual(selection(rows,'avg',{...filters,yearLow:2020,yearHigh:2020}).map(r=>r.date.slice(0,4)),['2020']);
+  assert.deepEqual(selection(rows,'avg',{...filters,blind:'true'}).map(r=>r.date.slice(0,4)),['2026']);
+  assert.deepEqual(selection(rows,'avg',{...filters,blind:'false'}).map(r=>r.date.slice(0,4)),['2020']);
 });
 test('exact whisky focus keeps repeat tastings and excludes partial name matches',()=>{
   const rows=['Ardbeg 10','Ardbeg 10','Ardbeg 10 (committee release)'].map((name,i)=>({

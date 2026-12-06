@@ -4,10 +4,10 @@ import {buildChart,chartValues,chartVariables,geographyBucket,groupStats,metricL
 import {toCSV} from '../site/insights.mjs';
 
 const rows=[
-  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']}},
-  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak']}},
-  {name:'Other',date:'2025-02-03',avg:100,votes:20,distillery:null,origin:'',profile:{}},
-  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',country:'Canada',region:'Manitoba',category:'single-malt',origin:'Canada',profile:{}}
+  {name:'Repeat',date:'2025-01-03',avg:0,votes:0,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak','honey'],Sweet:['honey']},blind:true},
+  {name:'Repeat',date:'2024-01-03',avg:80,votes:10,distillery:'A',country:'Scotland',region:'Islay',category:'single-malt',origin:'Islay',profile:{Oak:['oak']},blind:true},
+  {name:'Other',date:'2025-02-03',avg:100,votes:20,distillery:null,origin:'',profile:{},blind:true},
+  {name:'Unscored',date:'2025-02-03',avg:null,votes:0,distillery:'B',country:'Canada',region:'Manitoba',category:'single-malt',origin:'Canada',profile:{},blind:false}
 ];
 test('scatter keeps zeros and omits only missing values; whisky focus includes repeat pours',()=>{
   const result=buildChart(rows,{type:'scatter',x:'votes',y:'avg',whisky:'Repeat'});
@@ -81,6 +81,15 @@ test('all recorded axis variables work with appropriate chart types',()=>{
   assert.throws(()=>buildChart(rows,{type:'line',x:'family'}),/numeric or date/);
   assert.throws(()=>buildChart(rows,{type:'histogram',x:'source'}),/numeric/);
   assert.throws(()=>buildChart(rows,{limit:0}),/positive/);
+});
+
+test('blind flag is a two-state chart grouping with explicit labels',()=>{
+  assert.deepEqual(chartValues(rows[0],'blind'),['Blind']);
+  assert.deepEqual(chartValues(rows[3],'blind'),['Not flagged blind']);
+  const result=buildChart(rows,{type:'bar',x:'blind',y:'count',sort:'axis'});
+  assert.deepEqual(result.points.map(point=>[point.label,point.y]),[
+    ['Blind',3],['Not flagged blind',1],
+  ]);
 });
 
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);

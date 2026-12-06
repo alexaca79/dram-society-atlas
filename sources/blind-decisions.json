@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "cutoverDate": "2023-03-03",
+  "explicitDates": [
+    "2016-01-28"
+  ],
+  "caveat": "Blind is an analytical flag. The 2016-01-28 flight is explicit in the original labels; meetings on or after 2023-03-03 use the club-confirmed all-blind cutover, supported by the sample-number Form but not a bottle-by-bottle audit. An unflagged meeting is unknown, not proven not blind."
+}

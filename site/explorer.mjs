@@ -2,7 +2,7 @@ import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions
 import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs';
 import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from './rating-model.mjs';
 
-const defaults={query:'',whisky:'',year:'',yearLow:0,yearHigh:9999,origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
+const defaults={query:'',whisky:'',year:'',yearLow:0,yearHigh:9999,origin:'',distillery:'',family:'',blind:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
 const empty=s=>`<p class="empty">${s}</p>`;
 const card=(over,title,sub,body)=>`<article class="card chart-card"><div class="eyebrow accent">${over}</div><h3>${title}</h3><p class="sub">${sub}</p>${body}</article>`;
@@ -80,19 +80,20 @@ function ratingModelCard(analysis,mine,esc,{dataset,runKey,key,busy,error}) {
     </details></article>`;
 }
 
-export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel,onSelection}) {
+export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel,onSelection,blind=null}) {
   const unique=fn=>[...new Set(base.map(fn).filter(Boolean))].sort();
   const tastingYears=unique(r=>r.date.slice(0,4)).map(Number).sort((a,b)=>a-b);
   const yearLow=tastingYears[0]??0, yearHigh=tastingYears.at(-1)??0;
   const initial={...defaults,yearLow,yearHigh}, f={...initial}, mine=field==='mine';
   const opts=(items,all)=>`<option value="">${all}</option>${items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
   const choices=(key,label,html)=>`<label>${label}<select name="${key}">${html}</select></label>`;
-  root.innerHTML=`<form class="lens" aria-label="${mine?'Personal':'Club'} chart filters"><div class="lens-title"><div><span class="eyebrow gold">Interactive controls</span><h3>Set your tasting flight</h3></div><button type="reset">Reset controls</button></div><div class="lens-grid">
+  root.innerHTML=`<form class="lens" aria-label="${mine?'Personal':'Club'} chart filters"><div class="lens-title"><div><span class="eyebrow gold">Interactive controls</span><h3>Set your tasting flight</h3></div><button type="reset">Reset controls</button></div>${blind?.caveat?`<p class="blind-caveat"><b>Blind tasting flag.</b> ${esc(blind.caveat)}</p>`:''}<div class="lens-grid">
     <label>Whisky search<input name="query" type="search" placeholder="Bottle or distillery"></label>
     ${choices('whisky','Focus on one whisky',opts(unique(r=>r.name),'All whiskies'))}
     ${choices('distillery','Distillery',opts(unique(r=>r.distillery),'All distilleries'))}
     ${choices('family','Flavour family',opts(families,'All flavours'))}
     ${choices('origin','Origin / style',opts(unique(r=>r.origin),'All origins'))}
+    ${choices('blind','Blind tasting flag','<option value="">All tasting formats</option><option value="true">Flagged blind</option><option value="false">Not flagged blind</option>')}
     <div class="year-range-control" role="group" aria-label="Tasting year range"><div class="range-title"><span>Tasting year</span><strong><output data-read="yearLow">${yearLow}</output>–<output data-read="yearHigh">${yearHigh}</output></strong></div><div class="year-range-inputs">
       <label>From<input name="yearLow" type="range" min="${yearLow}" max="${yearHigh}" value="${yearLow}" step="1" aria-label="Earliest tasting year"></label>
       <label>Through<input name="yearHigh" type="range" min="${yearLow}" max="${yearHigh}" value="${yearHigh}" step="1" aria-label="Latest tasting year"></label>

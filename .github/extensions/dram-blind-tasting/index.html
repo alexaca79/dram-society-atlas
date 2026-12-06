@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Blind tasting evidence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to analysis</a>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">Dram Society archive analysis</p>
+      <h1>When did the samples become blind?</h1>
+      <p class="lede">
+        The archive distinguishes an explicitly labeled blind flight from the
+        club-confirmed cutover to an all-blind scoring format.
+      </p>
+      <div class="legend" aria-label="Evidence legend">
+        <span><i class="legend__dot legend__dot--confirmed"></i>Confirmed label</span>
+        <span><i class="legend__dot legend__dot--process"></i>Cutover flag</span>
+        <span><i class="legend__dot legend__dot--gap"></i>Coverage gap</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section id="summary" class="summary-grid" aria-label="Evidence summary">
+      <p class="loading">Loading the approved archive…</p>
+    </section>
+
+    <section class="method panel" aria-labelledby="method-heading">
+      <div>
+        <p class="section-kicker">How to read this</p>
+        <h2 id="method-heading">Evidence, not guesswork</h2>
+      </div>
+      <ol class="method__steps">
+        <li><strong>Confirmed:</strong> the original sample label literally says “Blind.”</li>
+        <li><strong>Cutover:</strong> the owner-confirmed all-blind flag applies from the recorded date; sample-number Form evidence corroborates it.</li>
+        <li><strong>Gap:</strong> the meeting is flagged blind but has no accepted Form provenance.</li>
+      </ol>
+      <p id="caveat" class="method__caveat"></p>
+    </section>
+
+    <section class="explorer" aria-label="Meeting evidence explorer">
+      <aside class="panel timeline" aria-labelledby="timeline-heading">
+        <div class="panel__heading">
+          <div>
+            <p class="section-kicker">Archive timeline</p>
+            <h2 id="timeline-heading">Meetings</h2>
+          </div>
+          <button id="refresh" class="button button--quiet" type="button">Refresh</button>
+        </div>
+        <div class="filters">
+          <label>
+            Evidence
+            <select id="status-filter">
+              <option value="all">All meetings</option>
+              <option value="confirmed-blind">Confirmed blind</option>
+              <option value="cutover-blind">Blind by cutover</option>
+              <option value="coverage-gap">Coverage gaps</option>
+              <option value="no-process-evidence">Before process evidence</option>
+            </select>
+          </label>
+          <label>
+            Search
+            <input id="meeting-search" type="search" placeholder="Date or whisky">
+          </label>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="meeting-list" class="meeting-list"></div>
+      </aside>
+
+      <article id="meeting-detail" class="panel detail" aria-labelledby="detail-heading" aria-live="polite">
+        <p class="loading">Choose a meeting to inspect its evidence.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="source-note">Sources: approved frozen archive and accepted rating provenance.</p>
+  </footer>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="/client.mjs"></script>
+</body>
+</html>

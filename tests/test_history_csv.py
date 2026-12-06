@@ -25,6 +25,7 @@ class HistoryCsvTests(unittest.TestCase):
         self.assertEqual(list(table[0]), list(COLUMNS))
         self.assertEqual([(row["member"], row["score"]) for row in table], [("Example A", "0"), ("Example B", "90")])
         self.assertEqual({(row["whisky"], row["abv"], row["ageYears"], row["clubAverage"], row["ballots"]) for row in table}, {("Example 12", "46", "12", "45.0", "2")})
+        self.assertEqual({(row["blind"], row["blindBasis"]) for row in table}, {("True", "cutover")})
 
     def test_unrated_tastings_are_kept_with_a_blank_ballot(self):
         data = fixture()

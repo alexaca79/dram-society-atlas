@@ -164,7 +164,9 @@ Python generates:
   while adding stable `id`, `meetingId`, `sample` and shared `revision`. Individual
   ratings and member names are still excluded from this aggregate.
   Its `entities` contains separate `distilleries`, `brands`, `organizations` and
-  `whiskies` dimensions. Tasting rows include `whiskyId` and display metadata.
+  `whiskies` dimensions. Tasting rows include `whiskyId`, display metadata,
+  the boolean `blind` analytical flag and `blindBasis`. The ledger's
+  `analytics.blind` object carries the confirmed cutover and its caveat.
   The legacy schema-1 importer exposes the same product dimension and keeps
   `sourceLabel` for exact legacy member matching during the transition.
 - `site/data/members.json`: `{schema: 1, revision, members: [{id,name}],
@@ -172,11 +174,13 @@ Python generates:
   request; reject mismatched ledger/member revisions.
 - `sources/archive.json`: a portable, public schema-2 snapshot of approved history,
   with notes replaced by derived short profiles and secrets/drafts excluded.
+  Published samples carry the derived `blind` and `blindBasis` fields.
 - `site/data/history.csv`: the whole approved history in one flat, spreadsheet-safe
   file (UTF-8 with BOM; one row per ballot, plus one row per unrated tasting; text
   that a spreadsheet could run as a formula is prefixed with an apostrophe). It is
   linked from the site footer and, like the other read models, includes meetings
-  added after the archive was frozen.
+  added after the archive was frozen. The `blind` and `blindBasis` columns expose
+  the same analytical decision.
 
 Every publication is built from `reviewed(snapshot)`: `sources/history-decisions.json`
 is layered over whatever snapshot the pipeline received, whether the Worker's export

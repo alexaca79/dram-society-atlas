@@ -4,7 +4,7 @@ import csv
 import io
 
 COLUMNS = (
-    "date", "sample", "whiskyId", "whisky", "originalLabel", "distillery", "brand", "bottler", "bottledFor", "bottlingType",
+    "date", "sample", "blind", "blindBasis", "whiskyId", "whisky", "originalLabel", "distillery", "brand", "bottler", "bottledFor", "bottlingType",
     "category", "ageStatement", "ageYears", "abv", "country", "region", "clubOrigin", "cask", "finish", "batch", "release",
     "caskNumber", "distilledYear", "bottledYear", "volumeMl", "clubAverage", "ballots", "member", "score",
     "openIdentityIssues", "factSources",
@@ -27,7 +27,8 @@ def history_rows(ledger, member_data):
         ballots.setdefault(rating["tastingId"], []).append((names[rating["memberId"]], rating["score"]))
     for tasting in sorted(ledger["tastings"], key=lambda row: (row["date"], row["sample"], row["id"])):
         facts = {
-            "date": tasting["date"], "sample": tasting["sample"], "whiskyId": tasting["whiskyId"], "whisky": tasting["name"],
+            "date": tasting["date"], "sample": tasting["sample"], "blind": tasting.get("blind", False),
+            "blindBasis": tasting.get("blindBasis", "unflagged"), "whiskyId": tasting["whiskyId"], "whisky": tasting["name"],
             "originalLabel": tasting.get("sourceLabel", ""), "distillery": "; ".join(tasting.get("distilleries", [])),
             "brand": tasting.get("brand"), "bottler": tasting.get("bottler"), "bottledFor": tasting.get("bottledFor"),
             "bottlingType": tasting.get("bottlingType"), "category": tasting.get("category"), "ageStatement": tasting.get("ageStatement"),

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from scripts.archive import public_snapshot, read_models, validate
+from scripts.blind import blind_flag, blind_metadata
 
 
 def fixture():
@@ -26,12 +27,32 @@ class ArchiveTests(unittest.TestCase):
         sample.update(averagePolicy="legacy", legacyAvg=44.9)
         self.assertEqual(read_models(data)[0]["tastings"][0]["avg"], 44.9)
 
+    def test_blind_flag_uses_explicit_event_and_confirmed_cutover(self):
+        self.assertEqual(blind_flag("2016-01-28", "Caol Ila (Blind)"), (True, "explicit"))
+        self.assertEqual(blind_flag("2023-03-02", "Caol Ila"), (False, "unflagged"))
+        self.assertEqual(blind_flag("2023-03-03", "Caol Ila"), (True, "cutover"))
+        self.assertEqual(blind_flag("2026-11-27", "Caol Ila"), (True, "cutover"))
+
+        ledger, _ = read_models(fixture())
+        row = ledger["tastings"][0]
+        self.assertTrue(row["blind"])
+        self.assertEqual(row["blindBasis"], "cutover")
+        self.assertEqual(ledger["analytics"]["blind"], blind_metadata())
+        public = public_snapshot(fixture())
+        sample = public["meetings"][0]["samples"][0]
+        self.assertTrue(sample["blind"])
+        self.assertEqual(sample["blindBasis"], "cutover")
+
     def test_invalid_ballots_and_references(self):
         for value in (True, -1, 101, float("nan"), "80"):
             data = fixture()
             data["meetings"][0]["samples"][0]["ratings"][0]["score"] = value
             with self.assertRaises(ValueError):
                 validate(data)
+        data = fixture()
+        data["meetings"][0]["samples"][0].update(blind=False, blindBasis="cutover")
+        with self.assertRaisesRegex(ValueError, "Blind flag disagrees|Blind flag and basis"):
+            validate(data)
         for change in ("member", "sample", "date", "age"):
             data = fixture()
             meeting = data["meetings"][0]

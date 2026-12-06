@@ -37,6 +37,9 @@ test("chart intent validation rejects fields and combinations the workbench cann
   assert.deepEqual([regional.type,regional.x,regional.y],["bar","regionDistillery","avg"]);
   const timeline=validateChartIntent({chart:{...chartDefaults,type:"line",x:"name"}},"Show Glenmorangie Signet scores over time").chart;
   assert.deepEqual([timeline.type,timeline.x,timeline.variation],["line","date","none"]);
+  const blind=validateChartIntent({chart:{...chartDefaults}},"Compare average scores for blind and non-blind tastings").chart;
+  assert.deepEqual([blind.type,blind.x,blind.y],["bar","blind","avg"]);
+  assert.equal(validateChartIntent({chart:{...chartDefaults,x:"Blind tasting flag"}}).chart.x,"blind");
   assert.throws(()=>validateChartIntent({...intent,unexpected:true}),/unsupported response/);
   assert.throws(()=>validateChartIntent({chart:{...chartDefaults,type:"scatter",x:"name",y:"avg"}}),/numeric axes/);
 });

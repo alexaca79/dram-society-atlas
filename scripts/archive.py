@@ -6,6 +6,7 @@ import math
 from datetime import date
 from urllib.parse import urlsplit
 
+from scripts.blind import blind_flag, blind_metadata
 from scripts.refresh import BACKFILL, EXPRESSIONS, FAMILIES, REPEAT_EXPRESSIONS, WORDS, profile
 from scripts.entities import BOTTLING_TYPES, CATEGORIES, PRODUCT_FIELDS, TEXT_FIELDS, public_entities, public_evidence
 
@@ -63,6 +64,16 @@ def validate(snapshot):
             _text(sample.get("id"), "sample ID")
             if "sourceLabel" in sample:
                 _text(sample["sourceLabel"], "original whisky label")
+            has_blind = "blind" in sample or "blindBasis" in sample
+            if has_blind:
+                _require("blind" in sample and "blindBasis" in sample, "Blind flag and basis must be supplied together")
+                _require(type(sample["blind"]) is bool, "Invalid blind flag")
+                expected_blind, expected_basis = blind_flag(
+                    meeting["date"],
+                    sample.get("sourceLabel", sample.get("bottle", {}).get("name", "")),
+                )
+                _require((sample["blind"], sample["blindBasis"]) == (expected_blind, expected_basis),
+                         "Blind flag disagrees with the confirmed cutover")
             _require(sample["id"] not in sample_ids, "Duplicate sample ID")
             sample_ids.add(sample["id"])
             number = sample.get("number")
@@ -190,11 +201,13 @@ def read_models(snapshot):
             average = sum(row["score"] for row in ballots) / len(ballots) if ballots else None
             if sample.get("averagePolicy") == "legacy":
                 average = sample.get("legacyAvg")
+            blind, blind_basis = blind_flag(meeting["date"], sample.get("sourceLabel", bottle["name"]))
             tasting = {
                 "id": sample["id"], "meetingId": meeting["id"], "sample": sample["number"],
                 "name": bottle["name"], "date": meeting["date"], "origin": bottle.get("origin", ""),
                 "distillery": distilleries.get(bottle.get("distilleryId")),
                 "avg": average, "votes": len(ballots), "profile": tags,
+                "blind": blind, "blindBasis": blind_basis,
                 "ageStatement": bottle["ageStatement"], "ageYears": bottle["ageYears"],
                 "abv": bottle.get("abv"),
                 "whiskyId": bottle["id"], "sourceLabel": sample.get("sourceLabel", bottle["name"]),
@@ -225,6 +238,7 @@ def read_models(snapshot):
             donor = donors[row["name"]]
             row.update(profile=copy.deepcopy(donor["profile"]), sourceKind="Other club tasting", sourceDate=donor["date"])
     ledger = {"schema": 2, "revision": snapshot["revision"], "families": list(FAMILIES), "tastings": tastings}
+    ledger["analytics"] = {"blind": blind_metadata()}
     ledger["entities"] = public_entities(snapshot, [sample["bottle"] for meeting in snapshot["meetings"] for sample in meeting["samples"]])
     member_data = {
         "schema": 1, "revision": snapshot["revision"],
@@ -266,6 +280,7 @@ def public_snapshot(snapshot):
                 "ratings": [{"memberId": row["memberId"], "score": row["score"]} for row in sample["ratings"]],
                 "averagePolicy": sample.get("averagePolicy", "ballots"),
                 "legacyAvg": sample.get("legacyAvg"),
+                "blind": enriched["blind"], "blindBasis": enriched["blindBasis"],
             })
             if "sourceLabel" in sample:
                 _text(sample["sourceLabel"], "source label")

@@ -47,8 +47,8 @@ export function toCSV(rows) {
 }
 
 export function ratingsCSV(records) {
-  return toCSV([['Whisky','Meeting','Distillery','My score','Club average','Difference','Families','Profile source'],
-    ...records.map(r=>[r.name,r.date,r.distillery,r.mine,r.avg,gap(r)==null?null:Number(gap(r).toFixed(2)),Object.keys(r.profile).join('; '),sourceKind(r)])]);
+  return toCSV([['Whisky','Meeting','Distillery','Blind','Blind basis','My score','Club average','Difference','Families','Profile source'],
+    ...records.map(r=>[r.name,r.date,r.distillery,r.blind?'Yes':'No',r.blindBasis||'unflagged',r.mine,r.avg,gap(r)==null?null:Number(gap(r).toFixed(2)),Object.keys(r.profile).join('; '),sourceKind(r)])]);
 }
 
 export function compareRows(rows, field, sort) {
