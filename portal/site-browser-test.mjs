@@ -17,11 +17,14 @@ try {
   await page.getByRole("button", {name: "Load member list", exact: true}).click();
   await page.waitForFunction(() => !document.getElementById("member-wrap").hidden);
   await page.locator("#member").selectOption("0");
-  await page.getByRole("heading", {name: "Example A’s notebook", exact: true}).waitFor();
+  await page.getByRole("heading", {name: /’s notebook/, exact: true}).waitFor();
   await page.getByRole("heading", {name: "What matters to your score?", exact: true}).waitFor();
+  assert.equal(await page.locator("#member-explorer input[name=\"yearLow\"]").getAttribute("type"), "range");
+  assert.equal(await page.locator("#member-explorer select[name=\"year\"]").count(), 0);
   await page.getByRole("button", {name: "Run model", exact: true}).click();
-  await page.locator("#member-explorer .rating-model-card").getByText(/Need 20 scored, profiled tastings/).waitFor();
-  await page.locator("#member-explorer input[name=\"query\"]").fill("Example");
+  await page.waitForFunction(() => document.querySelector("#member-explorer .rating-model-state")?.textContent.includes("matches the current"));
+  const yearLow = page.locator("#member-explorer input[name=\"yearLow\"]");
+  await yearLow.evaluate(input => { input.value = input.max; input.dispatchEvent(new Event("input", {bubbles: true})); });
   assert.match(await page.locator("#member-explorer .rating-model-state").innerText(), /Selection changed/);
   assert.equal(await page.locator("#member-explorer").getByRole("button", {name: "Run updated model", exact: true}).count(), 1);
   assert.equal(requests.filter(url => /members\.json/.test(url)).length, 1);
@@ -31,12 +34,14 @@ try {
   await page.getByRole("link", {name: "Whisky analytics", exact: true}).click();
   await page.waitForFunction(() => document.getElementById("club-explorer").children.length > 0);
   await page.getByRole("heading", {name: "What matters to the club’s score?", exact: true}).waitFor();
+  assert.equal(await page.locator("#club-explorer input[name=\"yearHigh\"]").getAttribute("type"), "range");
+  assert.equal(await page.locator("#club-explorer select[name=\"year\"]").count(), 0);
   await page.locator("#club-explorer").getByRole("button", {name: "Run model", exact: true}).click();
-  await page.locator("#club-explorer .rating-model-card").getByText(/Need 20 scored, profiled tastings/).waitFor();
+  await page.waitForFunction(() => document.querySelector("#club-explorer .rating-model-state")?.textContent.includes("matches the current"));
   await page.getByRole("link", {name: "Whisky archive", exact: true}).click();
-  await page.locator("#catalogue").getByRole("button", {name: "Example 12", exact: true}).click();
+  await page.locator("#catalogue .name").first().click();
   await page.locator("#detail[open]").waitFor();
-  assert.match(await page.locator("#detail-body").innerText(), /Club meeting record/);
+  assert.match(await page.locator("#detail-body").innerText(), /Club average \/ 100/);
   assert.deepEqual(errors, []);
   console.log("Static browser verified: canonical overview/archive/charts, lazy member load, zero ballot, no Google requests.");
 } finally { await browser.close(); }

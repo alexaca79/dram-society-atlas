@@ -103,12 +103,18 @@ export function scoreSummary(records, field) {
   }
 
 export function selection(records, field, f) {
-    return records.filter(r=>Number.isFinite(r[field]) && r[field]>=f.low && r[field]<=f.high &&
-      (f.band==='' || f.band==null || Math.min(9,Math.floor(r[field]/10))===Number(f.band)) &&
-      r.votes>=f.votes && (!f.year || r.date.startsWith(f.year)) && (!f.origin || r.origin===f.origin) &&
-      (!f.distillery || r.distillery===f.distillery) && (!f.family || Object.hasOwn(r.profile,f.family)) &&
-      (!f.whisky || r.name===f.whisky) &&
-      (!f.query || productSearchText(r).includes(f.query.trim().toLowerCase())));
+    return records.filter(r=>{
+      const year=Number(r.date.slice(0,4));
+      return Number.isFinite(r[field]) && r[field]>=f.low && r[field]<=f.high &&
+        (f.band==='' || f.band==null || Math.min(9,Math.floor(r[field]/10))===Number(f.band)) &&
+        r.votes>=f.votes && (!f.year || r.date.startsWith(f.year)) &&
+        (f.yearLow==null || f.yearLow==='' || year>=Number(f.yearLow)) &&
+        (f.yearHigh==null || f.yearHigh==='' || year<=Number(f.yearHigh)) &&
+        (!f.origin || r.origin===f.origin) &&
+        (!f.distillery || r.distillery===f.distillery) && (!f.family || Object.hasOwn(r.profile,f.family)) &&
+        (!f.whisky || r.name===f.whisky) &&
+        (!f.query || productSearchText(r).includes(f.query.trim().toLowerCase()));
+    });
   }
 
 export function scoreBins(records, field) {

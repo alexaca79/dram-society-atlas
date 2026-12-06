@@ -2,7 +2,7 @@ import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions
 import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs';
 import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from './rating-model.mjs';
 
-const defaults={query:'',whisky:'',year:'',origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
+const defaults={query:'',whisky:'',year:'',yearLow:0,yearHigh:9999,origin:'',distillery:'',family:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
 const empty=s=>`<p class="empty">${s}</p>`;
 const card=(over,title,sub,body)=>`<article class="card chart-card"><div class="eyebrow accent">${over}</div><h3>${title}</h3><p class="sub">${sub}</p>${body}</article>`;
@@ -22,7 +22,7 @@ function trend(records, field) {
   const coords=points.map(p=>`${x(Number(p.year))},${y(p.mean)}`);
   const lines=[low,(low+high)/2,high].map(v=>`<text x="0" y="${y(v)+4}">${v}</text><path d="M32 ${y(v)} H450" stroke="#deded1" stroke-dasharray="3 4"/>`).join('');
   const circles=points.map(p=>`<circle cx="${x(Number(p.year))}" cy="${y(p.mean)}" r="4" fill="#ad703e"><title>${p.year}: ${tick(p.mean)}, ${p.count} tastings</title></circle>`).join('');
-  return `<svg class="trend" viewBox="0 0 465 148" role="img" aria-label="Average score by year; exact values in year details below">${lines}<polyline fill="none" stroke="#38695a" stroke-width="3" points="${coords.join(' ')}"/>${circles}<text x="32" y="142">${points[0].year}</text>${points.length>1?`<text x="450" y="142" text-anchor="end">${points.at(-1).year}</text>`:''}</svg><details><summary>Year details and drill-down</summary><div class="mini-buttons">${points.map(p=>`<button data-set="year" data-value="${p.year}">${p.year}: ${tick(p.mean)} · n=${p.count}</button>`).join('')}</div></details>`;
+  return `<svg class="trend" viewBox="0 0 465 148" role="img" aria-label="Average score by year; exact values in year details below">${lines}<polyline fill="none" stroke="#38695a" stroke-width="3" points="${coords.join(' ')}"/>${circles}<text x="32" y="142">${points[0].year}</text>${points.length>1?`<text x="450" y="142" text-anchor="end">${points.at(-1).year}</text>`:''}</svg><details><summary>Year details and drill-down</summary><div class="mini-buttons">${points.map(p=>`<button data-year-range="${p.year}">${p.year}: ${tick(p.mean)} · n=${p.count}</button>`).join('')}</div></details>`;
 }
 
 function histogram(records,field) {
@@ -81,9 +81,11 @@ function ratingModelCard(analysis,mine,esc,{dataset,runKey,key,busy,error}) {
 }
 
 export function mountExplorer(root, base, archive, field, {families,esc,named,table,wheel,onSelection}) {
-  const mine=field==='mine', f={...defaults};
-  const opts=(items,all)=>`<option value="">${all}</option>${items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
   const unique=fn=>[...new Set(base.map(fn).filter(Boolean))].sort();
+  const tastingYears=unique(r=>r.date.slice(0,4)).map(Number).sort((a,b)=>a-b);
+  const yearLow=tastingYears[0]??0, yearHigh=tastingYears.at(-1)??0;
+  const initial={...defaults,yearLow,yearHigh}, f={...initial}, mine=field==='mine';
+  const opts=(items,all)=>`<option value="">${all}</option>${items.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
   const choices=(key,label,html)=>`<label>${label}<select name="${key}">${html}</select></label>`;
   root.innerHTML=`<form class="lens" aria-label="${mine?'Personal':'Club'} chart filters"><div class="lens-title"><div><span class="eyebrow gold">Interactive controls</span><h3>Set your tasting flight</h3></div><button type="reset">Reset controls</button></div><div class="lens-grid">
     <label>Whisky search<input name="query" type="search" placeholder="Bottle or distillery"></label>
@@ -91,7 +93,10 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     ${choices('distillery','Distillery',opts(unique(r=>r.distillery),'All distilleries'))}
     ${choices('family','Flavour family',opts(families,'All flavours'))}
     ${choices('origin','Origin / style',opts(unique(r=>r.origin),'All origins'))}
-    ${choices('year','Tasting year',opts(unique(r=>r.date.slice(0,4)).reverse(),'All years'))}
+    <div class="year-range-control" role="group" aria-label="Tasting year range"><div class="range-title"><span>Tasting year</span><strong><output data-read="yearLow">${yearLow}</output>–<output data-read="yearHigh">${yearHigh}</output></strong></div><div class="year-range-inputs">
+      <label>From<input name="yearLow" type="range" min="${yearLow}" max="${yearHigh}" value="${yearLow}" step="1" aria-label="Earliest tasting year"></label>
+      <label>Through<input name="yearHigh" type="range" min="${yearLow}" max="${yearHigh}" value="${yearHigh}" step="1" aria-label="Latest tasting year"></label>
+    </div></div>
     <label>Minimum score <output data-read="low">0</output><input name="low" type="range" min="0" max="100" value="0" step="0.1"></label>
     <label>Maximum score <output data-read="high">100</output><input name="high" type="range" min="0" max="100" value="100" step="0.1"></label>
     ${choices('votes','Votes per tasting',[0,3,5,10,15].map(n=>`<option value="${n}">${n?n+'+ votes':'Any vote count'}</option>`).join(''))}
@@ -163,18 +168,20 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
     reference.onchange=()=>{ref=reference.value;discovery();}; discovery();
   }
   function sync() {
-    for (const k of ['low','high']) root.querySelector(`[data-read="${k}"]`).textContent=f[k];
+    for (const k of ['yearLow','yearHigh','low','high']) root.querySelector(`[data-read="${k}"]`).textContent=f[k];
     draw();
   }
   form.onsubmit=e=>e.preventDefault();
   form.oninput=e=>{
     const {name,value}=e.target; if (!(name in defaults)) return;
     set(name,typeof defaults[name]==='number'?Number(value):value);
+    if (name==='yearLow' && f.yearLow>f.yearHigh) set('yearHigh',f.yearLow);
+    if (name==='yearHigh' && f.yearHigh<f.yearLow) set('yearLow',f.yearHigh);
     if (name==='low' && f.low>f.high) set('high',f.low);
     if (name==='high' && f.high<f.low) set('low',f.high);
     page=0; sync();
   };
-  form.onreset=e=>{e.preventDefault(); for (const [k,v] of Object.entries(defaults)) set(k,v); ref=''; page=0; sync();};
+  form.onreset=e=>{e.preventDefault(); for (const [k,v] of Object.entries(initial)) set(k,v); ref=''; page=0; sync();};
   output.onclick=e=>{
     const modelLink=e.target.closest('a[data-model-download]');
     if (modelLink&&ratingAnalysis?.dataset.rows.length) {
@@ -202,6 +209,10 @@ export function mountExplorer(root, base, archive, field, {families,esc,named,ta
         }
         output.querySelector('[data-run-model]')?.focus();
       },0);
+    }
+    else if (b.dataset.yearRange!==undefined) {
+      set('year',''); set('yearLow',Number(b.dataset.yearRange)); set('yearHigh',Number(b.dataset.yearRange));
+      page=0; sync(); form.elements.namedItem('yearLow').focus();
     }
     else if (b.dataset.set) {set(b.dataset.set,b.dataset.value); page=0; sync(); form.elements.namedItem(b.dataset.set).focus();}
     else if (b.dataset.bin!==undefined) {
