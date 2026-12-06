@@ -1,8 +1,8 @@
-import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
-import {matchMembers} from './member-data.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
-import {mountExplorer} from './explorer.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
-import {mountChartBuilder} from './chart-builder.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
+import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
+import {matchMembers} from './member-data.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
+import {mountExplorer} from './explorer.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
+import {mountChartBuilder} from './chart-builder.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,6 +15,7 @@ const colours = ['#b26861','#dda34c','#b97345','#987253','#586761','#65949a','#9
 const addOptions = (el, values) => values.forEach(v => el.add(new Option(v, v)));
 const named = r => `<button class="name" data-detail="${r.index}">${esc(r.name)}</button>`;
 let ledger, rows, families, dates, sourceCSV, memberSheet, personalRows = [];
+let blindAnalysis = null;
 let page = 0, flightDate = '';
 let updateChartSelection;
 const pageSize = 20;
@@ -29,7 +30,7 @@ function route() {
   });
   if (view === 'archive') archive();
   if (view === 'analytics' && !$('club-explorer').hasChildNodes())
-    mountExplorer($('club-explorer'),rows,rows,'avg',{families,esc,named,table,wheel,onSelection:updateChartSelection});
+    mountExplorer($('club-explorer'),rows,rows,'avg',{families,esc,named,table,wheel,onSelection:updateChartSelection,blind:blindAnalysis});
   document.title = `${{overview:'The Dram Ledger', analytics:'Whisky analytics', archive:'Whisky archive', members:'My favourites'}[view]} · Dram Society Canada`;
   window.scrollTo(0,0);
 }
@@ -85,7 +86,7 @@ function wheel(group, interactive) {
 }
 
 function clearFilters() {
-  for (const id of ['search','origin','family','archive-year']) $(id).value = '';
+  for (const id of ['search','origin','family','archive-year','blind-filter']) $(id).value = '';
   $('order').value = 'recent'; flightDate = ''; page = 0;
 }
 function openArchive({year='',family='',order='recent',flight=''} = {}) {
@@ -101,10 +102,11 @@ function pagination(current,n,prefix) {
   return `<button data-paging="${prefix}-prev" ${current===0?'disabled':''}>Previous</button><span>Page ${current+1} of ${pages}</span><button data-paging="${prefix}-next" ${current+1>=pages?'disabled':''}>Next</button>`;
 }
 function archive() {
-  const q = $('search').value.toLowerCase().trim(), origin = $('origin').value, family = $('family').value, year = $('archive-year').value;
+  const q = $('search').value.toLowerCase().trim(), origin = $('origin').value, family = $('family').value, year = $('archive-year').value, blind = $('blind-filter').value;
   const records = rows.filter(r => (!q || productSearchText(r).includes(q)) &&
     (!origin || r.origin===origin) && (!family || Object.hasOwn(r.profile,family)) &&
-    (!year || r.date.startsWith(year)) && (!flightDate || r.date===flightDate));
+    (!year || r.date.startsWith(year)) && (!blind || String(Boolean(r.blind))===blind) &&
+    (!flightDate || r.date===flightDate));
   const sort = $('order').value;
   records.sort((a,b) => (sort === 'score' ? (b.avg ?? -1)-(a.avg ?? -1) || b.votes-a.votes : sort==='name' ? a.name.localeCompare(b.name) : b.date.localeCompare(a.date)) || a.index-b.index);
   $('results').textContent = `${tally(records.length,'tasting')}${flightDate?` · Flight of ${day(flightDate)}`:''}`;
@@ -126,6 +128,7 @@ function tastingCard(r) {
     ['Contributing distilleries',(r.distilleries || []).length > 1 ? r.distilleries.join(', ') : ''],
     ['Cask',r.cask],['Finish',r.finish],['Batch',r.batch],['Release',r.release],['Cask number',r.caskNumber],
     ['Distilled',r.distilledYear],['Bottled',r.bottledYear],['Size',r.volumeMl ? `${r.volumeMl} ml` : ''],
+    ['Blind tasting flag',r.blind ? r.blindBasis==='explicit' ? 'Yes · explicit label' : 'Yes · cutover rule' : 'Not flagged'],
     ['Original label',r.sourceLabel && r.sourceLabel !== r.name ? r.sourceLabel : '']
   ].filter(([,value])=>value).map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(String(value))}</dd></div>`).join('');
   const identityNotes = r.identityIssues?.length ? `<p class="fine">Identity review: ${r.identityIssues.map(esc).join(' ')}</p>` : '';
@@ -134,13 +137,15 @@ function tastingCard(r) {
     `<a href="${ledger.sheet}/edit?gid=0">${r.sourceDate?`Other club tasting of this expression, ${day(r.sourceDate)}`:'Club worksheet · this tasting'} ↗</a>`;
   const neighbours=!entries.length && r.distillery?rows.filter(x=>x.distillery===r.distillery && x.name!==r.name && Object.keys(x.profile).length):[];
   const peers=neighbours.length?`<h3 class="profile-title">Explore the distillery instead</h3><p>These are different pours from ${esc(r.distillery)} with sourced notes. Their flavours are <b>not</b> assigned to this bottle.</p><ul>${neighbours.slice(0,4).map(n=>`<li>${named(n)} · ${esc(Object.keys(n.profile).join(', '))}</li>`).join('')}</ul>`:'';
-  showDialog('From the tasting ledger', `<h2>${esc(r.name)}</h2><p>${day(r.date)} · ${esc(r.origin || 'Origin not listed')}</p><dl><div><dt>Club average / 100</dt><dd>${avg(r.avg)}</dd></div><div><dt>Member votes</dt><dd>${r.votes}</dd></div><div><dt>Distillery</dt><dd>${esc(r.distillery || 'Not confirmed')}</dd></div>${facts}${mine?`<div><dt>Selected member / 100</dt><dd>${avg(mine.mine)}</dd></div>`:''}</dl>${identityNotes}<h3 class="profile-title">Flavour profile</h3>${entries.length ? `<div class="tags">${entries.map(([f,terms])=>`<span class="tag"><i style="background:${colours[families.indexOf(f)]}"></i>${esc(f)}: ${terms.map(esc).join(', ')}</span>`).join('')}</div><p class="fine">Source: ${source}. Tags indicate mentions, not intensity.</p>` : `<p class="empty">No sourced descriptors for this tasting. It is not counted in the flavour wheel.</p>${peers}`}`);
+  const blindCaveat=blindAnalysis?.caveat?`<p class="fine"><b>Blind flag caveat:</b> ${esc(blindAnalysis.caveat)}</p>`:'';
+  showDialog('From the tasting ledger', `<h2>${esc(r.name)}</h2><p>${day(r.date)} · ${esc(r.origin || 'Origin not listed')}</p><dl><div><dt>Club average / 100</dt><dd>${avg(r.avg)}</dd></div><div><dt>Member votes</dt><dd>${r.votes}</dd></div><div><dt>Distillery</dt><dd>${esc(r.distillery || 'Not confirmed')}</dd></div>${facts}${mine?`<div><dt>Selected member / 100</dt><dd>${avg(mine.mine)}</dd></div>`:''}</dl>${identityNotes}${blindCaveat}<h3 class="profile-title">Flavour profile</h3>${entries.length ? `<div class="tags">${entries.map(([f,terms])=>`<span class="tag"><i style="background:${colours[families.indexOf(f)]}"></i>${esc(f)}: ${terms.map(esc).join(', ')}</span>`).join('')}</div><p class="fine">Source: ${source}. Tags indicate mentions, not intensity.</p>` : `<p class="empty">No sourced descriptors for this tasting. It is not counted in the flavour wheel.</p>${peers}`}`);
 }
 function methodology() {
   const scoring=ledger.schema===2?'Reviewed ballots determine club averages; explicitly retained historical averages keep their source values.':'The archive uses the unadjusted <b>AVG</b> out of 100.';
   const updates=ledger.schema===2?'Steve publishes completed meetings through the meeting portal. Named ratings are public GitHub-hosted data, loaded separately only when you request them.':'GitHub Actions checks the public worksheet weekly. Named ballots are fetched separately, on request, into this tab. Anyone with access to the underlying public worksheet can read them.';
   const link=ledger.schema===1?`<p><a href="${ledger.sheet}/edit?gid=0">Open the source worksheet ↗</a></p>`:'';
-  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting. ${scoring} A meeting’s score is the mean of its scored pours, not of all ballots. Missing scores never count as zero.</p><p><b>Flavour wheels:</b> coloured sectors on a bottle mark families mentioned. On group wheels, radius shows the share of profiled pours mentioning a family. Multiple families can occur together. Notes from the tasting take precedence over a reviewed external expression match. A note from a repeat club tasting is explicitly dated. No source means no profile.</p><p><b>Favourites:</b> by default your top quarter, including ties, feeds the wheel. Use the rating group and order controls to explore your top ten, lowest quarter or differences from the club. The club score includes your vote; comparisons omit missing club scores.</p><p><b>Rating drivers:</b> the club and member explorers rebuild a small random forest in your browser from at least 20 scored pours with sourced profiles. Relative importance is the held-out rating error increase when each variable is shuffled; the one-tree snapshot shows the strongest full-data split. The score is only a target, never a predictor, and personal models exclude the club average. Importance is association, not cause; correlated bottle details and flavour tags can share the signal.</p><p><b>Updates:</b> ${updates}</p>${link}`);
+  const blindNote=blindAnalysis?.caveat?`<p><b>Blind tasting flag:</b> ${esc(blindAnalysis.caveat)}</p>`:'';
+  showDialog('Reading guide', `<h2>Behind the ledger</h2><p>Each row is a dated tasting. ${scoring} A meeting’s score is the mean of its scored pours, not of all ballots. Missing scores never count as zero.</p>${blindNote}<p><b>Flavour wheels:</b> coloured sectors on a bottle mark families mentioned. On group wheels, radius shows the share of profiled pours mentioning a family. Multiple families can occur together. Notes from the tasting take precedence over a reviewed external expression match. A note from a repeat club tasting is explicitly dated. No source means no profile.</p><p><b>Favourites:</b> by default your top quarter, including ties, feeds the wheel. Use the rating group and order controls to explore your top ten, lowest quarter or differences from the club. The club score includes your vote; comparisons omit missing club scores.</p><p><b>Rating drivers:</b> the club and member explorers rebuild a small random forest in your browser from at least 20 scored pours with sourced profiles. Relative importance is the held-out rating error increase when each variable is shuffled; the one-tree snapshot shows the strongest full-data split. The score is only a target, never a predictor, and personal models exclude the club average. Importance is association, not cause; correlated bottle details and flavour tags can share the signal.</p><p><b>Updates:</b> ${updates}</p>${link}`);
 }
 
 function setSheet(text) {
@@ -156,7 +161,7 @@ async function loadMembers(file) {
   $('load').disabled=true; $('csv-file').disabled=true; $('member-status').textContent='Reading member ratings…';
   try {
     if (ledger.schema === 2 && !file) {
-      const response = await fetch('./data/members.json?v=205482f1a5bc92adb161f5ae7902b008328719b9',{credentials:'omit',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./data/members.json?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248',{credentials:'omit',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error(`Member archive returned HTTP ${response.status}`);
       setMemberSheet(matchMembers(await response.json(),rows,ledger.revision));
       return;
@@ -182,18 +187,19 @@ function personal() {
   $('personal').hidden=false;
   if (!group.length) { $('personal').innerHTML=`<h2>${title}’s notebook</h2><p class="empty">No numeric ratings in the matched archive for this column.</p>`; return; }
   $('personal').innerHTML=`<div class="section-title"><div><div class="eyebrow accent">${tally(group.length,'personal rating')}</div><h2>${title}’s notebook</h2></div></div><div id="member-explorer"></div>`;
-  mountExplorer($('member-explorer'),group,rows,'mine',{families,esc,named,table,wheel});
+  mountExplorer($('member-explorer'),group,rows,'mine',{families,esc,named,table,wheel,blind:blindAnalysis});
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=205482f1a5bc92adb161f5ae7902b008328719b9');
+  const res=await fetch('./data/ledger.json?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
   families=ledger.families; rows=ledger.tastings.map((r,index)=>({...r,index})); dates=[...new Set(rows.map(r=>r.date))].sort();
+  blindAnalysis=ledger.analytics?.blind||null;
   const portalLink=$('portal-link');
   const chartIntentURL=!portalLink.hidden ? new URL('/api/chart-intent',portalLink.href).href : '';
-  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named,chartIntentURL});
+  updateChartSelection=mountChartBuilder($('chart-workbench'),rows,{esc,named,chartIntentURL,blind:blindAnalysis});
   const years=[...new Set(dates.map(d=>d.slice(0,4)))].reverse(), latest=dates.at(-1), flight=rows.filter(r=>r.date===latest);
   if (ledger.schema===1) {
     sourceCSV=`${ledger.sheet}/export?format=csv&gid=0`; $('csv-source').href=sourceCSV;
@@ -208,7 +214,7 @@ async function init() {
   $('coverage-jump').onclick=()=>{const heading=$('coverage').closest('article').querySelector('h2'); heading.tabIndex=-1; heading.focus();};
   $('all-scores').onclick=e=>{e.preventDefault();openArchive({year:$('year').value,order:'score'});};
   $('year').onchange=overview;
-  for (const id of ['search','family','origin','archive-year','order']) $(id).addEventListener(id==='search'?'input':'change',()=>{page=0;archive();});
+  for (const id of ['search','family','origin','archive-year','blind-filter','order']) $(id).addEventListener(id==='search'?'input':'change',()=>{page=0;archive();});
   $('reset').onclick=()=>{clearFilters();archive();};
   $('load').onclick=()=>loadMembers(); $('csv-file').onchange=e=>{const file=e.target.files[0]; if(file) loadMembers(file);};
   $('member').onchange=()=>{

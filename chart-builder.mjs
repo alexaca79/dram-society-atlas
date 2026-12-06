@@ -1,4 +1,4 @@
-import {sourceKind,toCSV} from './insights.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
+import {sourceKind,toCSV} from './insights.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
 
 export const chartVariables=[
   {key:'avg',label:'Club score',numeric:true},
@@ -11,6 +11,7 @@ export const chartVariables=[
   {key:'region',label:'Region / country'},
   {key:'regionDistillery',label:'Region / country → Distillery'},
   {key:'origin',label:'Origin / style'},
+  {key:'blind',label:'Blind tasting flag'},
   {key:'family',label:'Flavour family'},
   {key:'descriptor',label:'Tasting descriptor'},
   {key:'source',label:'Flavour evidence'}
@@ -36,7 +37,8 @@ const presets={
   history:{label:'Whisky over time',type:'line',x:'date',y:'avg',variation:'none',axis:'fit'},
   flavours:{label:'Flavour score spread',type:'bar',x:'family',y:'avg',aggregate:'median',variation:'box',axis:'fit'},
   spread:{label:'Most variable distilleries',type:'bar',x:'distillery',y:'avg',sort:'sd-desc',minimum:3,axis:'fit'},
-  regions:{label:'Region / country → distillery',type:'bar',x:'regionDistillery',y:'avg',sort:'axis',axis:'fit'}
+  regions:{label:'Region / country → distillery',type:'bar',x:'regionDistillery',y:'avg',sort:'axis',axis:'fit'},
+  blind:{label:'Blind vs not flagged',type:'bar',x:'blind',y:'avg',sort:'axis',axis:'fit'}
 };
 const number=n=>Number.isInteger(n)?String(n):n.toFixed(2);
 const label=(key,value)=>key==='date'?new Date(value).toISOString().slice(0,10):typeof value==='number'?number(value):String(value);
@@ -101,6 +103,7 @@ export function chartValues(r,key) {
   if (key==='source') return [sourceKind(r)];
   if (key==='region') return [geographyBucket(r)];
   if (key==='regionDistillery') return [`${geographyBucket(r)} → ${r.distillery || 'Unassigned distillery'}`];
+  if (key==='blind') return [r.blind?'Blind':'Not flagged blind'];
   if (variable(key)?.numeric) return Number.isFinite(r[key])?[r[key]]:[];
   return [r[key] || 'Unassigned'];
 }
@@ -256,13 +259,14 @@ export function chartSVG(result,c,esc) {
   return svg(380,body);
 }
 
-export function mountChartBuilder(root,archive,{esc,named,chartIntentURL=''}) {
+export function mountChartBuilder(root,archive,{esc,named,chartIntentURL='',blind=null}) {
   const c={...defaults};
   let filtered=archive, result, detailPage=0, detailRecords=[];
   const options=items=>items.map(([value,title])=>`<option value="${esc(value)}">${esc(title)}</option>`).join('');
   const select=(key,title,items)=>`<label>${title}<select name="${key}">${options(items)}</select></label>`;
   root.innerHTML=`<div class="section-title"><div><div class="eyebrow accent">Your tasting workbench</div><h2>Build your own chart</h2></div></div>
     <article class="card chart-builder"><p class="sub">Choose your axes, compare each group's typical score with its spread, sort by value or consistency, or focus on a whisky and its repeat pours. Every point starts with a recorded tasting.</p>
+    ${blind?.caveat?`<p class="blind-caveat"><b>Blind tasting flag.</b> ${esc(blind.caveat)}</p>`:''}
     <form class="builder-ai" aria-label="Describe a whisky chart" ${chartIntentURL?'':'data-unavailable'}>
       <label for="chart-request">Describe the chart you want</label>
       <div class="builder-ai-row"><input id="chart-request" name="prompt" type="text" maxlength="240" required placeholder="e.g. Compare average club scores by region and distillery" ${chartIntentURL?'':'disabled'}><button type="submit" class="primary" ${chartIntentURL?'':'disabled'}>Build chart</button></div>

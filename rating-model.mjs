@@ -1,4 +1,4 @@
-import {toCSV} from './insights.mjs?v=205482f1a5bc92adb161f5ae7902b008328719b9';
+import {toCSV} from './insights.mjs?v=b2078ec2f87e8a7fd01b98cb4ec34960bb9df248';
 
 export const minimumRatingRows=20;
 
@@ -16,6 +16,7 @@ const featureColumns=families=>[
   {key:'category',label:'Whisky type',kind:'category',value:r=>typeLabel(r.category)},
   {key:'bottlingType',label:'Bottling type',kind:'category',value:r=>typeLabel(r.bottlingType)},
   {key:'caskFinish',label:'Named cask / finish',kind:'boolean',value:r=>r.cask||r.finish?1:0},
+  {key:'blind',label:'Blind tasting flag',kind:'boolean',value:r=>r.blind?1:0},
   {key:'year',label:'Tasting year',kind:'number',value:r=>Number(r.date?.slice(0,4))||-1},
   {key:'familyCount',label:'Flavour family count',kind:'number',value:r=>Object.keys(r.profile||{}).length},
   ...[...new Set(families)].map(family=>({

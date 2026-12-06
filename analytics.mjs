@@ -110,6 +110,7 @@ export function selection(records, field, f) {
         r.votes>=f.votes && (!f.year || r.date.startsWith(f.year)) &&
         (f.yearLow==null || f.yearLow==='' || year>=Number(f.yearLow)) &&
         (f.yearHigh==null || f.yearHigh==='' || year<=Number(f.yearHigh)) &&
+        (!f.blind || String(Boolean(r.blind))===f.blind) &&
         (!f.origin || r.origin===f.origin) &&
         (!f.distillery || r.distillery===f.distillery) && (!f.family || Object.hasOwn(r.profile,f.family)) &&
         (!f.whisky || r.name===f.whisky) &&
