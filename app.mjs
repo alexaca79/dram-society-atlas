@@ -1,8 +1,8 @@
-import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {matchMembers} from './member-data.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {mountExplorer} from './explorer.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {mountChartBuilder} from './chart-builder.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
+import {ballots, matchSheet, profileCounts, productSearchText} from './analytics.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {matchMembers} from './member-data.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {mountExplorer} from './explorer.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {mountChartBuilder} from './chart-builder.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {gap, historicalCoverage, meetingRecap, signed, sourceKind, sourceKinds} from './insights.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -161,7 +161,7 @@ async function loadMembers(file) {
   $('load').disabled=true; $('csv-file').disabled=true; $('member-status').textContent='Reading member ratings…';
   try {
     if (ledger.schema === 2 && !file) {
-      const response = await fetch('./data/members.json?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30',{credentials:'omit',signal:AbortSignal.timeout(30000)});
+      const response = await fetch('./data/members.json?v=2125b57ba96d10d43da5e6422a7253c4166d77b3',{credentials:'omit',signal:AbortSignal.timeout(30000)});
       if (!response.ok) throw new Error(`Member archive returned HTTP ${response.status}`);
       setMemberSheet(matchMembers(await response.json(),rows,ledger.revision));
       return;
@@ -191,7 +191,7 @@ function personal() {
 }
 
 async function init() {
-  const res=await fetch('./data/ledger.json?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30');
+  const res=await fetch('./data/ledger.json?v=2125b57ba96d10d43da5e6422a7253c4166d77b3');
   if (!res.ok) throw new Error(`Archive returned HTTP ${res.status}`);
   ledger=await res.json();
   if (![1,2].includes(ledger.schema) || !ledger.tastings?.length) throw new Error('Unsupported or empty archive.');
@@ -208,7 +208,7 @@ async function init() {
   [...dates].reverse().forEach(d=>$('meeting').add(new Option(day(d),d)));
   $('meeting').onchange=drawMeeting; drawMeeting(); drawCoverage();
   const stats=[[rows.length,'Tastings logged'],[rows.reduce((n,r)=>n+r.votes,0),'Individual ratings'],[dates.length,'Tasting dates'],[new Set(rows.map(r=>r.distillery).filter(Boolean)).size,'Identified distilleries']];
-  $('stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${fmt(v)}</strong><span>${l}</span></div>`).join('');
+  $('stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${fmt(v)}</strong><span ${l==='Identified distilleries'?'title="Unique primary distilleries; contributing-only distilleries are shown on tasting cards."':''}>${l}</span></div>`).join('');
   addOptions($('year'),years); addOptions($('archive-year'),years); addOptions($('origin'),[...new Set(rows.map(r=>r.origin).filter(Boolean))].sort()); addOptions($('family'),families);
   $('latest-link').onclick=e=>{e.preventDefault();$('meeting').value=latest;drawMeeting();$('recap').focus();};
   $('coverage-jump').onclick=()=>{const heading=$('coverage').closest('article').querySelector('h2'); heading.tabIndex=-1; heading.focus();};

@@ -1,6 +1,6 @@
-import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
-import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from './rating-model.mjs?v=d2889d25e8fb9d60410de2db98d7cd6dbff47a30';
+import {byYear, distilleryRanks, scoreBins, scoreSummary, selection, suggestions, topQuarter} from './analytics.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {compareRows,gap,rankedSlice,ratingsCSV,signed,sourceKind,sourceKinds} from './insights.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
+import {analyzeRatings,buildRatingDataset,ratingDatasetCSV,ratingDatasetKey,ratingImportanceSVG} from './rating-model.mjs?v=2125b57ba96d10d43da5e6422a7253c4166d77b3';
 
 const defaults={query:'',whisky:'',year:'',yearLow:0,yearHigh:9999,origin:'',distillery:'',family:'',blind:'',low:0,high:100,votes:0,sample:2,band:'',scope:'all',order:'highest',term:'',source:'',date:'',vs:''};
 const tick=n=>n==null?'—':n.toFixed(1);
