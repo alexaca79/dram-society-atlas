@@ -197,3 +197,31 @@ test("cleaned whisky facts are written back to D1: facts only, published jobs on
 
   assert.deepEqual((await write()).data, {revision: job, meetings: 0, samples: 0, distilleries: 0, unchanged: true});
 });
+
+test("an explicit distillery alias removes the duplicate and remaps stored references safely", async t => {
+  const {request, env} = await setup(t);
+  const importer = {authorization: `Bearer ${env.IMPORT_TOKEN}`}, pipeline = {authorization: `Bearer ${env.PIPELINE_TOKEN}`};
+  const raw = fixture(), canonical = raw.distilleries[0];
+  const legacy = {id: "distillery-legacy", name: "Legacy Example Distillery", aliases: []};
+  raw.distilleries.push(legacy);
+  const bottle = raw.meetings[0].samples[0].bottle;
+  bottle.distilleryId = legacy.id; bottle.distilleryIds = [legacy.id];
+  const imported = await request("/api/automation/import", "POST", {snapshot: raw, review: {approved: true, unresolved: 0}}, importer);
+  assert.equal(imported.status, 200);
+  const job = imported.data.revision;
+  await request(`/api/automation/jobs/${job}/status`, "POST", {status: "published"}, pipeline);
+  const cleaned = structuredClone(raw);
+  cleaned.revision = job;
+  cleaned.distilleries = [{...canonical, aliases: [legacy.name]}];
+  const fresh = cleaned.meetings[0].samples[0].bottle;
+  fresh.distilleryId = canonical.id; fresh.distilleryIds = [canonical.id];
+  const write = () => request(`/api/automation/jobs/${job}/facts`, "POST", {snapshot: cleaned}, pipeline);
+  const first = await write();
+  assert.equal(first.status, 200, JSON.stringify(first.data));
+  assert.equal(first.data.unchanged, false);
+  const exported = (await request(`/api/automation/export?revision=${job}`, "GET", undefined, pipeline)).data;
+  assert.deepEqual(exported.distilleries.map(item => item.id), [canonical.id]);
+  assert.deepEqual(exported.meetings[0].samples[0].ratings, raw.meetings[0].samples[0].ratings);
+  assert.equal(exported.meetings[0].samples[0].bottle.distilleryId, canonical.id);
+  assert.equal((await write()).data.unchanged, true);
+});

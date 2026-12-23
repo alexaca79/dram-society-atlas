@@ -76,6 +76,33 @@ test("a distillery that already exists under another ID is refused, not duplicat
   w.existing.distilleries.push({id: "distillery-other", name: "brand new", aliases: []});
   rejects(() => plan(w));
 });
+test("explicit distillery aliases merge catalog IDs and remap stored drafts without touching ballots", () => {
+  const w = world(), old = "distillery-example", canonical = "distillery-canonical";
+  const raw = w.raw.distilleries[0];
+  w.cleaned.distilleries[0] = {id: canonical, name: "Canonical Distillery", aliases: [raw.name]};
+  w.existing.distilleries.push({id: canonical, name: "Canonical Distillery", aliases: []});
+  for (const meeting of w.cleaned.meetings) for (const sample of meeting.samples) {
+    if (sample.bottle.distilleryId === old) sample.bottle.distilleryId = canonical;
+    sample.bottle.distilleryIds = (sample.bottle.distilleryIds ?? []).map(id => id === old ? canonical : id);
+  }
+  w.rows[0].data.samples[0].bottle.manualFields = ["distilleryId"];
+  w.rows[1].data.revision = 5; w.rows[1].revision = 5;
+  const result = plan(w);
+  assert.deepEqual(result.removed, [old]);
+  assert.deepEqual(result.catalogUpdates.map(item => item.id), [canonical]);
+  assert.ok(result.catalogUpdates[0].aliases.includes(raw.name));
+  const manual = result.patches.find(patch => patch.id === "meeting-example").data.samples[0].bottle;
+  assert.equal(manual.distilleryId, canonical);
+  assert.deepEqual(manual.manualFields, ["distilleryId"]);
+  const latest = result.patches.find(patch => patch.id === "meeting-two").data;
+  assert.equal(latest.revision, 5);
+  assert.equal(latest.samples[0].bottle.distilleryId, canonical);
+  assert.deepEqual(latest.samples[0].ratings, w.rows[1].data.samples[0].ratings);
+  const second = plan(w, {before: result.snapshot, existing: {members: w.existing.members, distilleries: [result.catalogUpdates[0], ...result.created], brands: [], organizations: []},
+    rows: w.rows.map(row => ({...row, data: result.patches.find(patch => patch.id === row.id)?.data ?? row.data,
+      published: result.patches.find(patch => patch.id === row.id)?.published ?? row.published}))});
+  assert.equal(second.stats.unchanged, true);
+});
 test("hand-edited fields and private fields in the portal survive; unedited copies only", () => {
   const w = world();
   Object.assign(w.rows[0].data.samples[0].bottle, {manualFields: ["ageStatement"], ageStatement: "nas", ageYears: null, quote: "kept", research: {run: 1}});

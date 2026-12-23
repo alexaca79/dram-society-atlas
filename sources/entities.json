@@ -4,6 +4,7 @@
   "distilleries": {
     "Asaka":{"source":"https://www.sasanokawa.co.jp/asaka-distillery/index.html","country":"Japan"},
     "Glenburgie":{},
+    "Midleton":{"aliases":["Midleton Distillery","New Midleton","New Midleton Distillery"],"source":"https://en.wikipedia.org/wiki/New_Midleton_Distillery"},
     "St. Magdalene":{"aliases":["Linlithgow"],"source":"https://whiskyauctioneer.com/learn/explore-whisky/bottles/st-magdalene-linlithgow-1975-silent-stills-22-year-old"}
   },
   "spellings": {

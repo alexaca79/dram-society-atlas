@@ -65,7 +65,8 @@ export async function createBlindTastingInstance({ workspaceRoot, extensionDirec
   async function refresh() {
     const nextReport = await loadBlindTastingAnalysis(workspaceRoot);
     report = nextReport;
-    if (selectedDate && !report.meetings.some(meeting => meeting.date === selectedDate))
+    if (selectedDate && !report.meetings.some(meeting => meeting.date === selectedDate)
+      && !report.possibleEvents.some(event => event.date === selectedDate))
       selectedDate = selectionFor(report);
     return {
       refreshed: true,

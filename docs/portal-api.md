@@ -144,6 +144,10 @@ Use Bearer `PIPELINE_TOKEN`, never a browser cookie, for the following routes:
   copy whose revision still equals the snapshot's, never bumps revisions, and validates the
   whole result before the single transaction. Repeating it changes nothing
   (`unchanged: true`). The response is `{revision, meetings, samples, distilleries, unchanged}`.
+  Explicit reviewed distillery aliases may consolidate a duplicate catalog ID: the
+  surviving entry retains the old name as an alias, all stored references are
+  remapped, and ballots and manual ownership are preserved. Unlisted renames or
+  removals are still rejected.
 
 Use a separate Bearer `IMPORT_TOKEN` for one-time initialization:
 

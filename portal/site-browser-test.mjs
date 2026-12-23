@@ -12,6 +12,10 @@ await page.route("**/docs.google.com/**", route => route.abort());
 try {
   await page.goto(baseURL);
   await page.waitForFunction(() => document.getElementById("stats").children.length > 0);
+  const ledger = await page.evaluate(async () => (await fetch("./data/ledger.json")).json());
+  const displayedDistilleries = await page.locator("#stats .stat").nth(3).locator("strong").innerText();
+  assert.equal(Number(displayedDistilleries.replace(/,/g, "")), new Set(ledger.tastings.map(row => row.distillery).filter(Boolean)).size);
+  assert.equal(new Set(ledger.entities.distilleries.map(row => row.name)).size, ledger.entities.distilleries.length);
   await page.getByRole("link", {name: "My favourites", exact: true}).click();
   assert.equal(requests.some(url => /members\.json/.test(url)), false);
   await page.getByRole("button", {name: "Load member list", exact: true}).click();

@@ -6,6 +6,7 @@ const SOURCE_FILES = Object.freeze({
   snapshot: ['archive', 'baseline', 'approved-snapshot.json'],
   ratingSources: ['archive', 'baseline', 'rating_sources.csv'],
   responses: ['archive', 'baseline', 'sources', 'responses.csv'],
+  legacy: ['archive', 'baseline', 'sources', 'legacy.csv'],
   decision: ['sources', 'blind-decisions.json'],
 });
 
@@ -188,17 +189,31 @@ function percent(numerator, denominator) {
   return denominator ? Math.round((numerator / denominator) * 1000) / 10 : null;
 }
 
+function legacyDate(value) {
+  const match = value?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!match) return null;
+  const [, first, second, year] = match;
+  const [month, day] = Number(first) > 12 || (Number(second) <= 12 && Number(year) <= 2024)
+    ? [second, first] : [first, second];
+  const date = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
+}
+
 export function analyzeBlindTasting({
   snapshotText,
   ratingSourcesText,
   responsesText,
   decisionText,
+  legacyText = '',
   generatedAt = new Date().toISOString(),
 }) {
   const snapshot = parseApprovedSnapshot(snapshotText);
   const ratingSources = parseCsvTable(ratingSourcesText);
   const responses = parseCsvTable(responsesText);
   const decision = parseBlindDecision(decisionText);
+  const legacy = legacyText ? parseCsvTable(legacyText) : null;
+  if (legacy) requireHeaders(legacy, ['WHISKY', 'DATE', 'NOTES'], 'legacy.csv');
 
   requireHeaders(
     ratingSources,
@@ -355,6 +370,16 @@ export function analyzeBlindTasting({
         .map(sample => sample.sourceLabel)
         .sort((left, right) => left.localeCompare(right)),
     }));
+  const possibleEvents = (legacy?.records ?? []).flatMap((row, index) => {
+    const date = legacyDate(row.DATE), note = row.NOTES.trim(), name = row.WHISKY.trim();
+    if (!date || !/\b(?:mystery|blind)\b/i.test(note) || (name && /\bblind\b/i.test(name))) return [];
+    const approved = meetings.find(meeting => meeting.date === date);
+    return [{
+      date, sourceRow: index + 2, name: name || null, note, approvedMeeting: Boolean(approved),
+      reason: name ? 'Raw worksheet note; it does not establish bottle concealment.'
+        : 'Raw worksheet note; the blank whisky label was not an approved tasting and does not establish bottle concealment.',
+    }];
+  });
 
   const postCutoverMeetings = cutoffDate
     ? meetings.filter(meeting => meeting.date >= cutoffDate)
@@ -411,11 +436,13 @@ export function analyzeBlindTasting({
       snapshot: SOURCE_FILES.snapshot.join('/'),
       ratingSources: SOURCE_FILES.ratingSources.join('/'),
       responses: SOURCE_FILES.responses.join('/'),
+      legacy: SOURCE_FILES.legacy.join('/'),
       decision: SOURCE_FILES.decision.join('/'),
       responseHeaders: responses.headers,
       rawResponseRecords: responses.records.length,
     },
     confirmedEvents,
+    possibleEvents,
     decision,
     cutover: cutoffDate
       ? {
@@ -456,6 +483,7 @@ export function summarizeEvidence(report) {
       sampleCount: event.sampleCount,
       labels: event.labels,
     })),
+    possibleBlindEvents: report.possibleEvents ?? [],
     blindCutover: report.cutover
       ? {
           date: report.cutover.date,
@@ -476,9 +504,14 @@ export function findMeeting(report, selector) {
   requiredRecord(report, 'Blind-tasting report');
   requiredString(selector, 'Meeting selector');
   const meeting = report.meetings.find(item => item.date === selector || item.id === selector);
-  if (!meeting)
-    throw dataError(`No archived meeting matches ${selector}.`);
-  return meeting;
+  if (meeting) return meeting;
+  const possible = (report.possibleEvents ?? []).find(item => item.date === selector);
+  if (possible) return {
+    id: `legacy-${possible.sourceRow}`, date: possible.date, status: 'possible-blind',
+    evidenceLabel: 'Raw worksheet lead', samples: [], totalRatings: 0, formBackedSampleCount: 0, formResponseRows: 0,
+    possible,
+  };
+  throw dataError(`No archived meeting matches ${selector}.`);
 }
 
 async function readRequiredFile(workspaceRoot, parts, label) {
@@ -491,16 +524,18 @@ async function readRequiredFile(workspaceRoot, parts, label) {
 }
 
 export async function loadBlindTastingAnalysis(workspaceRoot) {
-  const [snapshotText, ratingSourcesText, responsesText, decisionText] = await Promise.all([
+  const [snapshotText, ratingSourcesText, responsesText, decisionText, legacyText] = await Promise.all([
     readRequiredFile(workspaceRoot, SOURCE_FILES.snapshot, 'approved archive snapshot'),
     readRequiredFile(workspaceRoot, SOURCE_FILES.ratingSources, 'accepted rating provenance'),
     readRequiredFile(workspaceRoot, SOURCE_FILES.responses, 'Form response source'),
     readRequiredFile(workspaceRoot, SOURCE_FILES.decision, 'blind cutover decision'),
+    readRequiredFile(workspaceRoot, SOURCE_FILES.legacy, 'raw legacy worksheet'),
   ]);
   return analyzeBlindTasting({
     snapshotText,
     ratingSourcesText,
     responsesText,
     decisionText,
+    legacyText,
   });
 }

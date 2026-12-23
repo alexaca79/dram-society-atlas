@@ -23,6 +23,7 @@ const STATUS_LABELS = {
   'cutover-blind': 'Blind by cutover',
   'coverage-gap': 'Coverage gap',
   'no-process-evidence': 'No blind marker',
+  'possible-blind': 'Possible blind lead',
 };
 
 function node(tag, className, text) {
@@ -112,13 +113,22 @@ function renderSummary() {
         : 'No gaps after the blind cutover.',
     ),
   );
+  const possible = report.possibleEvents?.[0];
+  if (possible) {
+    const card = summaryCard('Possible earlier lead', formatDate(possible.date), 'Raw worksheet note only; not a confirmed blind tasting.');
+    const button = node('button', 'button button--quiet', 'Inspect raw note');
+    button.type = 'button';
+    button.addEventListener('click', () => selectMeeting(possible.date));
+    card.append(button);
+    ui.summary.append(card);
+  }
 
   ui.caveat.textContent = cutoff
     ? report.decision.caveat
     : report.limitations.join(' ');
   ui.sourceNote.textContent =
     `Sources: ${report.dataSources.snapshot}, ${report.dataSources.ratingSources}, ` +
-    `${report.dataSources.responses}; archive revision ${report.revision}.`;
+    `${report.dataSources.responses}, ${report.dataSources.legacy}; archive revision ${report.revision}.`;
 }
 
 function matchesMeeting(meeting) {
@@ -168,6 +178,8 @@ function renderMeetingList() {
 }
 
 function calloutText(meeting, report) {
+  if (meeting.status === 'possible-blind')
+    return `${meeting.possible.note} (legacy CSV record ${meeting.possible.sourceRow}). ${meeting.possible.reason}`;
   if (meeting.status === 'confirmed-blind')
     return `${meeting.directBlindSampleCount} of ${meeting.samples.length} original sample labels explicitly contain “Blind.” This is direct archive evidence.`;
   if (meeting.date === report.cutover?.date)
@@ -239,6 +251,12 @@ function renderDetail() {
   head.append(headingRow);
 
   const body = node('tbody');
+  if (meeting.status === 'possible-blind') {
+    const row = node('tr'), message = node('td', '', 'No named sample or accepted tasting is recorded for this raw note.');
+    message.colSpan = 4;
+    row.append(message);
+    body.append(row);
+  }
   for (const sample of [...meeting.samples].sort((left, right) => left.number - right.number)) {
     const row = node('tr');
     row.append(node('td', '', String(sample.number)));

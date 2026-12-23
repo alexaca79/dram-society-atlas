@@ -20,6 +20,10 @@ test('archive evidence identifies the explicit flight and club-confirmed cutover
   assert.equal(report.confirmedEvents.length, 1);
   assert.equal(report.confirmedEvents[0].date, '2016-01-28');
   assert.equal(report.confirmedEvents[0].sampleCount, 6);
+  assert.deepEqual(report.possibleEvents, [{
+    date: '2017-01-26', sourceRow: 111, name: null, note: 'Mystery bottle tasting event, no new bottles',
+    approvedMeeting: false, reason: 'Raw worksheet note; the blank whisky label was not an approved tasting and does not establish bottle concealment.',
+  }]);
   assert.equal(report.cutover.date, '2023-03-03');
   assert.equal(report.cutover.confidence, 'club-confirmed');
   assert.equal(report.cutover.firstFormDate, '2023-03-03');
@@ -40,6 +44,7 @@ test('archive evidence identifies the explicit flight and club-confirmed cutover
   ]);
   assert.equal(summary.blindCutover.date, '2023-03-03');
   assert.match(summary.interpretation, /not direct proof/i);
+  assert.equal(summary.possibleBlindEvents[0].date, '2017-01-26');
 });
 
 test('meeting lookup exposes explicit, cutover, and gap evidence states', async () => {
@@ -60,6 +65,7 @@ test('meeting lookup exposes explicit, cutover, and gap evidence states', async 
   assert.equal(gap.formResponseRows, 0);
   assert.ok(gap.samples.every(sample => sample.blind && sample.blindBasis === 'cutover'));
   assert.throws(() => findMeeting(report, '1900-01-01'), /No archived meeting/);
+  assert.equal(findMeeting(report, '2017-01-26').status, 'possible-blind');
 });
 
 test('CSV parsing preserves quoted commas, quotes, and embedded newlines', () => {

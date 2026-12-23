@@ -28,7 +28,7 @@ if __package__ in (None, ""):
 
 from scripts.archive import dumps, validate
 from scripts.catalogue import title_key
-from scripts.entities import BOTTLING_TYPES, CATEGORIES, tidy, uid
+from scripts.entities import BOTTLING_TYPES, CATEGORIES, normalize_distillery_catalog, tidy, uid
 from scripts.refresh import FAMILIES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -241,6 +241,7 @@ def apply(snapshot, decisions):
     """Return (cleaned snapshot, one log entry per whisky field decided). The revision is kept, so a
     cleaned portal snapshot still names the publication it came from."""
     result = copy.deepcopy(snapshot)
+    normalize_distillery_catalog(result)
     log, seen = [], set()
     keep = decisions.get("keepClub", [])
     for meeting in result["meetings"]:

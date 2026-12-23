@@ -208,7 +208,7 @@ async function init() {
   [...dates].reverse().forEach(d=>$('meeting').add(new Option(day(d),d)));
   $('meeting').onchange=drawMeeting; drawMeeting(); drawCoverage();
   const stats=[[rows.length,'Tastings logged'],[rows.reduce((n,r)=>n+r.votes,0),'Individual ratings'],[dates.length,'Tasting dates'],[new Set(rows.map(r=>r.distillery).filter(Boolean)).size,'Identified distilleries']];
-  $('stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${fmt(v)}</strong><span>${l}</span></div>`).join('');
+  $('stats').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${fmt(v)}</strong><span ${l==='Identified distilleries'?'title="Unique primary distilleries; contributing-only distilleries are shown on tasting cards."':''}>${l}</span></div>`).join('');
   addOptions($('year'),years); addOptions($('archive-year'),years); addOptions($('origin'),[...new Set(rows.map(r=>r.origin).filter(Boolean))].sort()); addOptions($('family'),families);
   $('latest-link').onclick=e=>{e.preventDefault();$('meeting').value=latest;drawMeeting();$('recap').focus();};
   $('coverage-jump').onclick=()=>{const heading=$('coverage').closest('article').querySelector('h2'); heading.tabIndex=-1; heading.focus();};

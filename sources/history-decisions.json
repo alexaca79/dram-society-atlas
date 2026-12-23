@@ -17923,13 +17923,13 @@
     "distillery": {
      "kind": "single",
      "names": [
-      "New Midleton Distillery"
+      "Midleton"
      ],
-     "reason": "Wikipedia says Redbreast production consolidated at New Midleton Distillery"
+     "reason": "Redbreast production moved to New Midleton Distillery, the same modern facility as Midleton, not Old Midleton."
     }
    },
    "name": "Redbreast Irish Whisky",
-   "notes": "Stored label says 40% 12yo; matches the standard 12 Year Old.",
+   "notes": "Stored label says 40% 12yo; matches the standard 12 Year Old. New Midleton Distillery is an alias of Midleton; Old Midleton is a separate historic site.",
    "status": "partial",
    "unresolved": [
     {

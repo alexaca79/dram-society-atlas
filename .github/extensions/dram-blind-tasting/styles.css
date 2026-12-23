@@ -176,7 +176,7 @@ h3 {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
@@ -228,6 +228,12 @@ h3 {
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.45;
+}
+
+.summary-card .button {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.75rem;
 }
 
 .panel {
@@ -435,6 +441,12 @@ input {
   border-color: rgb(222 124 107 / 45%);
   color: #f0a79a;
   background: rgb(222 124 107 / 10%);
+}
+
+.badge--possible-blind {
+  border-color: rgb(216 168 78 / 45%);
+  color: var(--gold-soft);
+  background: rgb(216 168 78 / 10%);
 }
 
 .evidence-callout {

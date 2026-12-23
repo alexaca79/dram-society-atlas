@@ -29,6 +29,12 @@ class EntityTests(unittest.TestCase):
             self.assertEqual(self.name("distilleries", item["distilleryId"]), distillery)
             self.assertNotEqual(self.name("brands", item["brandId"]), distillery)
 
+    def test_midleton_aliases_share_the_modern_distillery_without_rewriting_bottle_names(self):
+        item = self.product("New Midleton Distillery 12")
+        self.assertEqual(item["name"], "New Midleton Distillery 12")
+        self.assertEqual(self.name("distilleries", item["distilleryId"]), "Midleton")
+        self.assertEqual(item["distilleryIds"], [item["distilleryId"]])
+
     def test_independent_bottler_relationships(self):
         for name, bottler_name, distillery in (
             ("G&M Glen Grant", "Gordon & MacPhail", "Glen Grant"),

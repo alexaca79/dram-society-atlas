@@ -33,10 +33,68 @@ def contains(label, name):
     return f" {title_key(name)} " in f" {title_key(label)} "
 
 
+def canonical_distillery_name(name):
+    key = title_key(name)
+    for canonical, rule in RULES.get("distilleries", {}).items():
+        if key in {title_key(value) for value in (canonical, *rule.get("aliases", []))}:
+            return canonical
+    return name
+
+
+def normalize_distillery_catalog(snapshot):
+    """Consolidate explicitly reviewed aliases; preserve an existing canonical ID and every tasting reference."""
+    groups = {}
+    for row in snapshot.get("distilleries", []):
+        canonical = canonical_distillery_name(row["name"])
+        groups.setdefault(title_key(canonical), []).append(row)
+    rows, redirects = [], {}
+    for key, group in groups.items():
+        canonical = canonical_distillery_name(group[0]["name"])
+        configured = RULES.get("distilleries", {}).get(canonical, {})
+        if len(group) > 1 and not configured.get("aliases"):
+            rows.extend(group)
+            continue
+        survivor = next((row for row in group if row["name"] == canonical), group[0])
+        survivor = next((row for row in group if row["name"] == canonical and row["id"] == uid("distillery", key)), survivor)
+        aliases = {alias for row in group for alias in row.get("aliases", [])}
+        aliases.update(configured.get("aliases", []))
+        aliases.update(row["name"] for row in group if title_key(row["name"]) != key)
+        aliases = sorted({alias for alias in aliases if title_key(alias) != key}, key=lambda alias: (alias.casefold(), alias))
+        row = {**survivor, "name": canonical}
+        if aliases or "aliases" in row:
+            row["aliases"] = aliases
+        if configured.get("source"):
+            row["source"] = configured["source"]
+        elif not row.get("source"):
+            source = next((item["source"] for item in group if item.get("source")), None)
+            if source:
+                row["source"] = source
+        rows.append(row)
+        for old in group:
+            if old["id"] != row["id"]:
+                redirects[old["id"]] = row["id"]
+    snapshot["distilleries"] = sorted(rows, key=lambda row: (row["name"].casefold(), row["id"]))
+    if redirects:
+        for meeting in snapshot.get("meetings", []):
+            for sample in meeting.get("samples", []):
+                bottle = sample["bottle"]
+                if bottle.get("distilleryId") in redirects:
+                    bottle["distilleryId"] = redirects[bottle["distilleryId"]]
+                if "distilleryIds" in bottle:
+                    original = bottle["distilleryIds"]
+                    bottle["distilleryIds"] = list(dict.fromkeys(redirects.get(value, value) for value in original))
+                    if len(original) > 1 and len(bottle["distilleryIds"]) == 1 and not bottle.get("distilleryId"):
+                        bottle["distilleryId"] = bottle["distilleryIds"][0]
+    return redirects
+
+
 class Entities:
     def __init__(self, catalogs=None):
         from scripts.refresh import ALIASES, DISTILLERIES
 
+        if catalogs and "distilleries" in catalogs:
+            catalogs = {**catalogs, "distilleries": copy.deepcopy(catalogs["distilleries"])}
+            normalize_distillery_catalog(catalogs)
         self.catalogs = {name: {} for name in ("distilleries", "brands", "organizations")}
         self.corrections = dict(RULES["spellings"])
         for name in DISTILLERIES:
@@ -214,6 +272,7 @@ class Entities:
 
 def enrich_snapshot(snapshot):
     result = copy.deepcopy(snapshot)
+    normalize_distillery_catalog(result)
     entities = Entities({field: result.get(field, []) for field in ("distilleries", "brands", "organizations")})
     for meeting in result["meetings"]:
         for sample in meeting["samples"]:

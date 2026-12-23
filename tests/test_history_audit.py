@@ -112,6 +112,31 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(self.after["meetings"][1]["samples"][1]["bottle"]["distilleryId"], created[0]["id"])
         self.assertEqual(audit.distillery_id(self.before, "Knowne"), "distillery-known")
 
+    def test_reviewed_distillery_aliases_consolidate_ids_without_touching_ballots(self):
+        snapshot = copy.deepcopy(self.before)
+        snapshot["distilleries"].extend([
+            {"id": "distillery-acf960fe96b871d364de", "name": "Midleton", "aliases": []},
+            {"id": "distillery-6eee7ffb55b734cb38fb", "name": "New Midleton Distillery", "aliases": []},
+            {"id": "distillery-old-midleton", "name": "Old Midleton Distillery", "aliases": []},
+        ])
+        first = snapshot["meetings"][0]["samples"][0]["bottle"]
+        second = snapshot["meetings"][1]["samples"][1]["bottle"]
+        first.update(distilleryId="distillery-6eee7ffb55b734cb38fb", distilleryIds=["distillery-6eee7ffb55b734cb38fb"])
+        second.update(distilleryId=None, distilleryIds=["distillery-acf960fe96b871d364de", "distillery-6eee7ffb55b734cb38fb"])
+        result, _ = audit.apply(snapshot, {"schema": 1, "whiskies": {}})
+        names = [row["name"] for row in result["distilleries"]]
+        self.assertEqual(names.count("Midleton"), 1)
+        self.assertNotIn("New Midleton Distillery", names)
+        self.assertIn("Old Midleton Distillery", names)
+        midleton = next(row for row in result["distilleries"] if row["name"] == "Midleton")
+        self.assertEqual(midleton["id"], "distillery-acf960fe96b871d364de")
+        self.assertIn("New Midleton Distillery", midleton["aliases"])
+        self.assertEqual(result["meetings"][0]["samples"][0]["bottle"]["distilleryId"], midleton["id"])
+        self.assertEqual(result["meetings"][1]["samples"][1]["bottle"]["distilleryIds"], [midleton["id"]])
+        self.assertEqual(result["meetings"][1]["samples"][1]["bottle"]["distilleryId"], midleton["id"])
+        self.assertEqual(read_models(snapshot)[1]["ratings"], read_models(result)[1]["ratings"])
+        self.assertEqual(audit.apply(result, {"schema": 1, "whiskies": {}})[0], result)
+
     def test_ballots_scores_and_ids_are_untouched_and_pinned(self):
         pins = audit.pin_ballots(self.before)
         self.assertEqual(audit.ballot_drift(self.after, pins), [])

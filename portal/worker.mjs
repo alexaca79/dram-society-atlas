@@ -198,11 +198,14 @@ async function route(request, env, ctx) {
       if (plan.stats.unchanged) return json(plan.stats);
       const statements = plan.created.map(item => query(env,
         "INSERT INTO catalog(kind,id,name_key,data) VALUES ('distillery',?,?,?) ON CONFLICT DO NOTHING", item.id, nameKey(item.name), JSON.stringify(item)));
+      for (const item of plan.catalogUpdates) statements.push(query(env,
+        "UPDATE catalog SET name_key=?,data=? WHERE kind='distillery' AND id=?", nameKey(item.name), JSON.stringify(item), item.id));
       for (const patch of plan.patches) {
         if (patch.data) statements.push(query(env, "UPDATE meetings SET data=? WHERE id=? AND revision=?", JSON.stringify(patch.data), patch.id, patch.revision));
         if (patch.published) statements.push(query(env, "UPDATE meetings SET published_data=? WHERE id=? AND json_extract(published_data,'$.revision')=?",
-          JSON.stringify(patch.published), patch.id, patch.revision));
+          JSON.stringify(patch.published), patch.id, patch.publishedRevision));
       }
+      for (const id of plan.removed) statements.push(query(env, "DELETE FROM catalog WHERE kind='distillery' AND id=?", id));
       statements.push(query(env, "UPDATE jobs SET snapshot=? WHERE id=?", JSON.stringify(plan.snapshot), job.id));
       await env.DB.batch(statements);
       return json(plan.stats);
